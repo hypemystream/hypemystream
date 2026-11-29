@@ -11,6 +11,9 @@ files:
   - out/**
   - package.json
 asar: true
+# No native production dependencies (keyboard.node is prebuilt): skip electron-builder's dependency install/rebuild,
+# which fails in an npm workspace on Windows (app-builder ENOENT).
+npmRebuild: false
 # The original game library (catalog, commands, artwork, gift catalogs) served by the local backend.
 # Mod packages are not bundled: they are downloaded on demand from the GitHub release mods-v1.
 extraResources:
