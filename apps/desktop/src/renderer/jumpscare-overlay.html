@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jumpscare Overlay</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    }
+    #overlay {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #image-wrapper {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.15s ease-out;
+    }
+    #image-wrapper.visible {
+      opacity: 1;
+    }
+    #image-wrapper.fade-out {
+      opacity: 0;
+      transition: opacity 0.3s ease-in;
+    }
+    #js-image {
+      max-width: 100vw;
+      max-height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <div id="image-wrapper">
+      <img id="js-image" src="" alt="">
+    </div>
+  </div>
+  <script>
+    const imageWrapper = document.getElementById('image-wrapper');
+    const imageEl = document.getElementById('js-image');
+    let currentTimeout = null;
+    const imageCache = new Map();
+
+    function loadImage(url) {
+      let img = imageCache.get(url);
+      if (!img) {
+        img = new Image();
+        // Evict on load failure so a transient error doesn't poison the cache permanently — the next
+        // fire of this URL then constructs a fresh Image and retries (matching the pre-cache behavior).
+        img.onerror = () => { imageCache.delete(url); };
+        img.src = url;
+        imageCache.set(url, img);
+      }
+      return img;
+    }
+
+    function hide() {
+      imageWrapper.classList.remove('visible', 'fade-out');
+      imageWrapper.style.display = 'none';
+      imageEl.src = '';
+      imageEl.style.transform = '';
+      if (currentTimeout) { clearTimeout(currentTimeout); currentTimeout = null; }
+      window.__jumpscareIPC.hideOverlay();
+    }
+
+    window.__jumpscareIPC.onShow((data) => {
+      if (currentTimeout) clearTimeout(currentTimeout);
+      imageWrapper.classList.remove('visible', 'fade-out');
+      imageWrapper.style.display = 'none';
+
+      const scale = (data.mediaSize || 100) / 100;
+      const duration = data.displayDurationMs || 3000;
+
+      if (!data.mediaUrl) return;
+
+      const show = () => {
+        imageEl.style.transform = 'scale(' + scale + ')';
+        imageEl.src = data.mediaUrl;
+        imageWrapper.style.display = 'flex';
+        void imageWrapper.offsetWidth;
+        imageWrapper.classList.add('visible');
+        currentTimeout = setTimeout(() => {
+          imageWrapper.classList.add('fade-out');
+          currentTimeout = setTimeout(() => hide(), 300);
+        }, duration);
+      };
+
+      const img = loadImage(data.mediaUrl);
+      if (img.complete && img.naturalWidth > 0) {
+        show();
+      } else {
+        img.onload = show;
+      }
+    });
+  </script>
+</body>
+</html>

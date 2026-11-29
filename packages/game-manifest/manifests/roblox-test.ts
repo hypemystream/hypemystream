@@ -1,0 +1,85 @@
+import type { GameManifest } from "../src/schema";
+
+const manifest: GameManifest = {
+  manifestVersion: 1,
+  slug: "roblox-test",
+  gameId: "ebeb913d-8aad-4bf7-8fd7-ad9a31693efa",
+  name: "Roblox Test",
+  engine: "roblox",
+  mod: {
+    port: 1024,
+    pathPrefix: "/api",
+    hmacRequired: false,
+    handlerSources: [],
+  },
+  footprint: {
+    archetype: "no-physical",
+  },
+  commands: [
+    {
+      code: "fingerpush",
+      name: "fingerpush",
+      description: "fingerpush",
+      category: "testing",
+      fields: [{ name: "steps", type: "number", defaultValue: "40" }],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+    {
+      code: "gokupush",
+      name: "gokupush",
+      description: "gokupush",
+      category: "testing",
+      fields: [{ name: "steps", type: "number", defaultValue: "20" }],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+    {
+      code: "jump",
+      name: "jump",
+      description: "jump",
+      category: "testing",
+      fields: [],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+    {
+      code: "nyan",
+      name: "nyan",
+      description: "nyan",
+      category: "testing",
+      fields: [{ name: "steps", type: "number", defaultValue: "15" }],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+    {
+      code: "pushback",
+      name: "pushback",
+      description: "pushback",
+      category: "testing",
+      fields: [{ name: "steps", type: "number", defaultValue: "15" }],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+    {
+      code: "rocket",
+      name: "rocket",
+      description: "rocket",
+      category: "testing",
+      fields: [{ name: "steps", type: "number", defaultValue: "25" }],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+    {
+      code: "superjump",
+      name: "superjump",
+      description: "superjump",
+      category: "testing",
+      fields: [{ name: "steps", type: "number", defaultValue: "50" }],
+      enabled: true,
+      verify: { kind: "none", reason: "stub — verify pending (mod source / live rig)" },
+    },
+  ],
+};
+
+export default manifest;

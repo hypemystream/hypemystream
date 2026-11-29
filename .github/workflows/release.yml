@@ -1,0 +1,41 @@
+name: Release
+
+# Builds the Windows installer for a version tag (v0.4.0, v0.4.1, …) and attaches it to that tag's GitHub release.
+# Only tags starting with "v" run this; the mod package release (mods-v1) is never touched.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build installer
+        run: npm run dist:win
+
+      - name: Upload to the GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          shopt -s nullglob
+          files=(apps/desktop/dist/*-setup.exe apps/desktop/dist/*-setup.exe.blockmap apps/desktop/dist/latest.yml)
+          [ -e "${files[0]}" ] || { echo "No installer found in apps/desktop/dist" >&2; exit 1; }
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "HypeMyStream ${TAG#v}" --generate-notes
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber

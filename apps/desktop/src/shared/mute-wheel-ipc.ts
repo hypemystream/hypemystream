@@ -1,0 +1,1 @@
+export const MUTE_WHEEL_HEARTBEAT_MS = 10000;

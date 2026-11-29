@@ -1,0 +1,1514 @@
+/* The Lucky "Copy OBS URL" guide (LuckyCopyGuide.tsx): the shared Quiet sheet (.qp-sheet, self-styled in both looks)
+   with the recommended size and the OBS Studio / TikTok LIVE Studio steps, plus the page's "How to add it" link. Every
+   rule is scoped under the sheet's own class (.lkcg) or the Lucky page root. */
+
+.qp-sheet.lkcg .lkcg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.qp-sheet.lkcg .lkcg-size {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--qp-border-strong);
+  background: rgba(255, 255, 255, 0.035);
+}
+.qp-sheet.lkcg .lkcg-size-l {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--qp-text-3);
+}
+.qp-sheet.lkcg .lkcg-size-v {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--qp-text);
+  font-variant-numeric: tabular-nums;
+}
+.qp-sheet.lkcg .lkcg-size-h {
+  font-size: 13px;
+  color: var(--qp-text-2);
+}
+.qp-sheet.lkcg .lkcg-apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.qp-sheet.lkcg .lkcg-app {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--qp-border);
+  background: var(--qp-surface);
+}
+.qp-sheet.lkcg .lkcg-app h3 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--qp-text);
+}
+.qp-sheet.lkcg .lkcg-app ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: decimal;
+  font-size: 13.5px;
+  color: var(--qp-text-2);
+}
+.qp-sheet.lkcg .lkcg-app li::marker {
+  color: var(--qp-text-3);
+}
+.qp-sheet.lkcg .lkcg-app b {
+  color: var(--qp-text);
+  font-weight: 650;
+}
+.qp-sheet.lkcg .lkcg-note {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--qp-text-3);
+}
+.qp-sheet.lkcg .lkcg-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--qp-text-2);
+}
+.qp-sheet.lkcg .lkcg-tip .qp-i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--qp-text-3);
+}
+.qp-sheet.lkcg .lkcg-foot .lkcg-chk {
+  margin-top: 0;
+  padding: 8px 12px;
+}
+
+.lucky-page .lkcg-how {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+.lucky-page .lkcg-how:hover {
+  text-decoration-color: currentColor;
+}
+.lucky-page .lkcg-how:focus-visible {
+  outline: 2px solid var(--ql-accent, var(--accent));
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.lucky-page .lkcg-how.lkq-band-how {
+  flex: none;
+  font-size: 13px;
+  color: var(--ql-text-2, inherit);
+  white-space: nowrap;
+}
+/*
+ * Lucky Wheel + Lucky Cards (docs/plans/2026-10-11-lucky-wheel-and-cards.md, "Desktop renderer").
+ * Only .lucky-* rules: the page reuses the app's quiet-*, toggle, btn, mapping-modal, cmd-picker and gift-picker
+ * styles. The page fits the fixed 1126 x 979 window: three panels that scroll inside themselves.
+ * This sheet can load BEFORE styles.css (the dashboard imports it from the main chunk), so every rule that
+ * overrides a shared class carries one extra class (`.lucky-page …`, `.toggle.lucky-toggle-sm`, …) instead of
+ * relying on source order.
+ * Photosafety: nothing here animates luminance; hover / selection states are static colour changes.
+ */
+
+/* ── Page frame ─────────────────────────────────────────────────────────── */
+
+.main-content:has(.lucky-page) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 16px 14px;
+}
+
+/* .main-body is MainContent's display: contents wrapper, so the chip is still a flex item of .main-content. */
+.main-content:has(.lucky-page) > .quiet-back,
+.main-content:has(.lucky-page) > .main-body > .quiet-back {
+  align-self: flex-start;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+
+.lucky-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lucky-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.lucky-page .lucky-page-title {
+  margin-bottom: 0;
+  font-size: 20px;
+}
+
+.lucky-page .lucky-page-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.lucky-page .lucky-emblem--wheel {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.lucky-page .lucky-emblem--cards {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.lucky-headctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.lucky-page .lucky-master {
+  padding-top: 0;
+  margin-right: 4px;
+}
+
+.lucky-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.lucky-subhead__sep {
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
+
+.lucky-subhead__lock {
+  margin-left: auto;
+}
+
+/* ── Readiness strip ────────────────────────────────────────────────────── */
+
+.lucky-readiness {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.lucky-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.lucky-ready__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lucky-ready__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-tertiary);
+}
+
+.lucky-ready--ok .lucky-ready__dot {
+  background: var(--green);
+}
+
+.lucky-ready--warn {
+  border-color: rgba(240, 178, 50, 0.3);
+  color: var(--orange);
+}
+
+.lucky-ready--warn .lucky-ready__dot {
+  background: var(--orange);
+}
+
+/* ── Three panels ───────────────────────────────────────────────────────── */
+
+.lucky-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 318px minmax(0, 1fr) 300px;
+  gap: 12px;
+}
+
+.lucky-panel {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lucky-grid--loading .lucky-panel {
+  opacity: 0.5;
+}
+
+.lucky-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--card-border);
+  flex-shrink: 0;
+}
+
+.lucky-panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lucky-panel--preview {
+  overflow-y: auto;
+  padding: 12px;
+  gap: 12px;
+}
+
+/* The app's floating bug-report button sits over the bottom-right corner: let the last setting scroll clear. */
+.lucky-panel--settings .lucky-panel__body {
+  padding-bottom: 60px;
+}
+
+.lucky-panel__head .quiet-status-text {
+  font-size: 12px;
+}
+
+.lucky-panel__body::-webkit-scrollbar,
+.lucky-panel--preview::-webkit-scrollbar,
+.lucky-game-picker__menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lucky-panel__body::-webkit-scrollbar-thumb,
+.lucky-panel--preview::-webkit-scrollbar-thumb,
+.lucky-game-picker__menu::-webkit-scrollbar-thumb {
+  background: #1a1b1e;
+  border-radius: 3px;
+}
+
+.lucky-section-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.lucky-save {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.lucky-save--saved {
+  color: var(--green-text);
+}
+
+.lucky-save--error {
+  color: #f87171;
+}
+
+/* ── Tabs (settings panel, designs, behaviour choices) ──────────────────── */
+
+.lucky-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--main-bg);
+}
+
+.lucky-tabs--panel {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Long labels (Déclencheurs, Comportement) size the tabs instead of three equal thirds. */
+.lucky-tabs--panel .lucky-tab {
+  flex: 1 1 auto;
+  padding: 5px 6px;
+  font-size: 12px;
+}
+
+.lucky-tab {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.lucky-tab:hover {
+  color: var(--text-primary);
+}
+
+.lucky-tab--active {
+  background: var(--accent-soft);
+  color: #a5adff;
+}
+
+.lucky-tab:focus-visible,
+.lucky-chip-btn:focus-visible,
+.lucky-swatch:focus-visible,
+.lucky-game-picker__button:focus-visible,
+.lucky-entry__grip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── Profile: game picker ───────────────────────────────────────────────── */
+
+.lucky-game-picker {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.lucky-game-picker__button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--surface-raised);
+  transition: border-color 0.15s;
+}
+
+.lucky-game-picker__button:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.lucky-game-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.lucky-game-icon--blank {
+  display: grid;
+  place-items: center;
+  background: var(--surface-overlay);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lucky-game-picker__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lucky-game-picker__chevron {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+.lucky-game-picker__menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.lucky-game-picker__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 7px;
+}
+
+.lucky-game-picker__option:hover {
+  background: var(--sidebar-hover);
+}
+
+.lucky-game-picker__option--selected {
+  background: var(--accent-soft);
+}
+
+.lucky-live-pill {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lucky-profile-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--green);
+}
+
+/* ── Profile: entries ───────────────────────────────────────────────────── */
+
+.lucky-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lucky-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lucky-chip-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.lucky-chip-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--sidebar-hover);
+}
+
+.lucky-chip-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lucky-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lucky-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+}
+
+.lucky-warning {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.lucky-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lucky-entry {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 7px 9px 8px 3px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    opacity 0.15s,
+    border-color 0.15s;
+}
+
+.lucky-entry--off {
+  opacity: 0.55;
+}
+
+.lucky-entry--dragging {
+  z-index: 2;
+  opacity: 0.95;
+  border-color: var(--accent);
+  background: var(--card-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: none;
+}
+
+.lucky-entry--drop-before::before,
+.lucky-entry--drop-after::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.lucky-entry--drop-before::before {
+  top: -4px;
+}
+
+.lucky-entry--drop-after::after {
+  bottom: -4px;
+}
+
+.lucky-entry__grip {
+  width: 16px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--text-tertiary);
+  cursor: grab;
+  touch-action: none;
+}
+
+.lucky-entry__grip:hover {
+  color: var(--text-secondary);
+  background: var(--sidebar-hover);
+}
+
+.lucky-entry--dragging .lucky-entry__grip {
+  cursor: grabbing;
+}
+
+.lucky-entry__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lucky-entry__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lucky-entry__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lucky-entry__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lucky-entry__actions .mapping-icon-btn,
+.lucky-trigger__actions .mapping-icon-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.toggle.lucky-toggle-sm {
+  width: 34px;
+  height: 20px;
+}
+
+.toggle.lucky-toggle-sm .toggle-knob {
+  width: 16px;
+  height: 16px;
+}
+
+.lucky-entry__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lucky-tag {
+  flex-shrink: 0;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lucky-tag--challenge {
+  background: rgba(168, 85, 247, 0.16);
+  color: #c4a1ff;
+}
+
+.lucky-tag--warn {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.lucky-tag--muted {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-tertiary);
+}
+
+.lucky-entry__weight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lucky-range {
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.lucky-range--full {
+  width: 100%;
+  flex: none;
+}
+
+.lucky-weight-input {
+  width: 50px;
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lucky-weight-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.lucky-weight-input--wide {
+  width: 84px;
+}
+
+.lucky-odds-chip {
+  min-width: 46px;
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #a5adff;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lucky-odds-chip--off {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-tertiary);
+}
+
+.lucky-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 10px;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.lucky-empty--compact {
+  padding: 14px 10px;
+}
+
+.lucky-empty__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lucky-empty__text {
+  max-width: 34ch;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.lucky-empty__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.lucky-empty-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+}
+
+/* ── Callouts, hints, results ───────────────────────────────────────────── */
+
+.lucky-callout {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.lucky-callout--warn {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.lucky-hint {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+}
+
+.lucky-result {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green-text);
+}
+
+.lucky-result--warn {
+  color: var(--orange);
+}
+
+/* ── Preview ────────────────────────────────────────────────────────────── */
+
+.lucky-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lucky-preview__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #101014;
+  background-image:
+    linear-gradient(45deg, #181820 25%, transparent 25%), linear-gradient(-45deg, #181820 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #181820 75%), linear-gradient(-45deg, transparent 75%, #181820 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.lucky-preview__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.lucky-preview__layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.lucky-preview__idle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.lucky-preview__idle-sub {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.lucky-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lucky-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.lucky-check input {
+  accent-color: var(--accent);
+}
+
+.lucky-check--disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── Queue ──────────────────────────────────────────────────────────────── */
+
+.lucky-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+.lucky-queue__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lucky-queue__head .lucky-section-title {
+  flex: none;
+}
+
+.lucky-state {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-tertiary);
+}
+
+.lucky-state--playing {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.lucky-state--paused {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.lucky-state--waiting {
+  background: var(--accent-soft);
+  color: #a5adff;
+}
+
+.lucky-queue__count {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lucky-queue__paused {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lucky-queue__now {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+.lucky-queue__label {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.lucky-queue__now-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lucky-queue__now-label {
+  color: var(--text-secondary);
+}
+
+.lucky-queue__empty {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.lucky-queue__waiting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 52px;
+  overflow: hidden;
+}
+
+.lucky-queue__person {
+  max-width: 140px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lucky-queue__more {
+  padding: 2px 4px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.lucky-queue__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.lucky-queue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Settings (style, behaviour) ────────────────────────────────────────── */
+
+.lucky-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lucky-setting-block,
+.lucky-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lucky-setting-block__label,
+.lucky-field__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* A slider's label with its current value on the right ("RESULT HOLD TIME   2.2s"): the value keeps its case. */
+.lucky-field__label--split {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lucky-field__value {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.lucky-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lucky-setting__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.lucky-setting__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lucky-setting__hint,
+.lucky-field__hint {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+
+.lucky-setting__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lucky-field__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lucky-field__unit {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.lucky-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lucky-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.lucky-swatch:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.lucky-swatch--active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lucky-swatch__chip {
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lucky-swatch__name {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.lucky-swatch--active .lucky-swatch__name {
+  color: var(--text-primary);
+}
+
+.lucky-color {
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lucky-link-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: #939dff;
+}
+
+.lucky-link-btn:hover {
+  color: var(--text-primary);
+}
+
+.lucky-shop-note {
+  margin-top: 12px;
+}
+
+/* ── Triggers ───────────────────────────────────────────────────────────── */
+
+.lucky-triggers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lucky-triggers__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lucky-triggers__head .lucky-field__hint {
+  flex: 1;
+}
+
+.lucky-trigger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lucky-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.lucky-trigger--off {
+  opacity: 0.55;
+}
+
+.lucky-trigger__icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #232428;
+  font-size: 15px;
+}
+
+.lucky-trigger__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lucky-trigger__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lucky-trigger__name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lucky-trigger__meta {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-tertiary);
+}
+
+.lucky-trigger__warn {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--orange);
+}
+
+.lucky-trigger__hint {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #939dff;
+}
+
+.lucky-trigger__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ── Modals (entry, add events, trigger) ────────────────────────────────── */
+
+.mapping-modal.lucky-modal--wide {
+  width: 780px;
+}
+
+.mapping-modal.lucky-modal .mapping-modal-body--columns {
+  padding: 0;
+  gap: 0;
+}
+
+.mapping-modal-column.lucky-modal-command {
+  overflow: hidden;
+}
+
+.mapping-modal-column.lucky-modal-side {
+  flex: 0 0 270px;
+  gap: 14px;
+}
+
+.mapping-modal-column.lucky-trigger-picker-col {
+  gap: 14px;
+}
+
+.mapping-modal-body.lucky-add-body {
+  overflow: hidden;
+}
+
+.cmd-picker.lucky-check-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+.lucky-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.lucky-check-row:hover {
+  background: var(--sidebar-hover);
+}
+
+.lucky-check-row--disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.lucky-check-row input {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.lucky-check-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lucky-check-row__name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lucky-check-row__desc {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lucky-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lucky-confirm__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.lucky-confirm__list {
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lucky-confirm__text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ── Dashboard cards ────────────────────────────────────────────────────── */
+
+.lucky-dash-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lucky-dash-card {
+  min-width: 0;
+}
+
+.lucky-dash-status {
+  justify-content: space-between;
+}
+
+/* Two more feature cards must still fit the fixed-height dashboard (it does not scroll): the features
+   column tightens a little while the Lucky pair is shown. */
+.dashboard-features:has(.lucky-dash-pair) {
+  gap: 8px;
+}
+
+.dashboard-features:has(.lucky-dash-pair) .dashboard-feature-card {
+  padding: 10px 14px;
+}
+
+.dashboard-features:has(.lucky-dash-pair) .dashboard-feature-header {
+  margin-bottom: 6px;
+}
+
+.lucky-dash-card .dashboard-feature-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lucky-dash-icon--wheel {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.lucky-dash-icon--cards {
+  background: rgba(139, 92, 246, 0.16);
+  color: #a78bfa;
+}
+
+/* The dashboard toggle before the widget has loaded: visibly inert, never a guessed on/off. */
+.lucky-dash-toggle--pending {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lucky-preview__overlay {
+  flex: none;
+}

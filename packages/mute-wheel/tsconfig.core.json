@@ -1,0 +1,10 @@
+{
+  "//": "The \".\" entry is pure (track maths, design metadata, fonts): keep it free of DOM, Node and React types.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/stage/**", "src/**/*.test.ts", "src/**/*.test.tsx"]
+}

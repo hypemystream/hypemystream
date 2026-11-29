@@ -1,0 +1,26 @@
+{
+  "name": "@hms/mod-engines",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hms/game-manifest": "*",
+    "@hms/i18n": "*",
+    "adm-zip": "^0.5.17",
+    "extract-zip": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/node": "^22.13.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "//": "The \".\" entry is imported by desktop main (lib ESNext, no DOM) and the API (lib ES2022): keep it free of DOM, Node and React types.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/designs/**", "src/**/*.test.ts", "src/**/*.test.tsx"]
+}

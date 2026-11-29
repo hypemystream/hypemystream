@@ -1,0 +1,15 @@
+{
+  "//": "Imported by the API (lib ES2022), desktop main (no DOM) and the renderer: keep it free of DOM, Node and React types.",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "types": [],
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}

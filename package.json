@@ -1,0 +1,18 @@
+{
+  "name": "hypemystream-monorepo",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=10"
+  },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "npm run build -w apps/desktop",
+    "dev": "npm run dev -w apps/desktop",
+    "test": "npm run test -w apps/desktop",
+    "test:packages": "npm run test -w packages --if-present",
+    "start": "npm run start -w apps/desktop",
+    "dist:win": "npm run dist:win -w apps/desktop"
+  }
+}

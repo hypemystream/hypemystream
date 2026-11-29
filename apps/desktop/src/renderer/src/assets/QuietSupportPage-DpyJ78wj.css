@@ -1,0 +1,2891 @@
+/* Quiet Launcher: Help & support (QuietSupportPage, flag `desktop.quiet-launcher`). Approved mock:
+   wow/concepts/_sup-final.src.html. One screen at every window size from the 1100×720 minimum up, no page scroll:
+   three columns (the doors: Discord, message the team, report a bug, quick fixes · your tickets · the open ticket as a
+   chat), the doors folding into one strip above tickets + chat at 1280 px and below. The page measures its own box
+   (the window minus the top bar and any notification bar) and sets size tokens: data-w ("le1700", "le1280") and
+   data-h ("le885", "le836", "le796", "le696"), so every fold below follows the space the page really has. */
+
+:root.quiet-launcher .qsp {
+  --qsp-pad: clamp(16px, 1.25vw, 24px);
+  --qsp-g: clamp(10px, 1.35vh, 14px);
+  --qsp-gap: clamp(12px, 1vw, 18px);
+  --qsp-r: 16px;
+  --qsp-glass: rgba(19, 20, 24, 0.86);
+  --qsp-hair: rgba(255, 255, 255, 0.075);
+  --qsp-cp: clamp(14px, 1.05vw, 20px);
+  --qsp-gW: clamp(300px, 21vw, 416px);
+  --qsp-lW: clamp(296px, 19.5vw, 380px);
+  --qsp-discord: #5865f2;
+  --qsp-danger: #ff8a8e;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ql-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+:root.quiet-launcher .qsp *,
+:root.quiet-launcher .qsp *::before,
+:root.quiet-launcher .qsp *::after {
+  box-sizing: border-box;
+}
+:root.quiet-launcher :where(.qsp) :is(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+}
+:root.quiet-launcher :where(.qsp) button {
+  padding: 0;
+  cursor: pointer;
+}
+:root.quiet-launcher :where(.qsp) button:disabled {
+  cursor: default;
+}
+:root.quiet-launcher :where(.qsp) :is(h1, h2, h3, h4, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+:root.quiet-launcher .qsp [hidden] {
+  display: none !important;
+}
+:root.quiet-launcher .qsp-i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root.quiet-launcher .qsp-i--fill {
+  fill: currentColor;
+  stroke: none;
+}
+:root.quiet-launcher .qsp-num {
+  font-variant-numeric: tabular-nums;
+}
+:root.quiet-launcher .qsp-sp {
+  flex: 1;
+}
+:root.quiet-launcher .qsp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Ambient: the live game's art as colour ───────────────────────────────────────────────────────────── */
+:root.quiet-launcher .qsp-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root.quiet-launcher .qsp-ambient img {
+  position: absolute;
+  left: -10%;
+  top: -25%;
+  width: 120%;
+  height: 95%;
+  object-fit: cover;
+  filter: blur(120px) saturate(1.4);
+  opacity: 0.32;
+}
+:root.quiet-launcher .qsp-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 21, 24, 0.15), rgba(20, 21, 24, 0.8) 72%);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────────────────────────────────── */
+:root.quiet-launcher .qsp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+:root.quiet-launcher .qsp-btn .qsp-i {
+  width: 17px;
+  height: 17px;
+}
+:root.quiet-launcher .qsp-btn--sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  gap: 7px;
+}
+:root.quiet-launcher .qsp-btn--sm .qsp-i {
+  width: 16px;
+  height: 16px;
+}
+:root.quiet-launcher .qsp-btn--lg {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 11px;
+  font-size: 14.5px;
+}
+:root.quiet-launcher .qsp-btn--sec {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ql-border-strong);
+}
+:root.quiet-launcher .qsp-btn--sec:hover:not(:disabled) {
+  background: var(--ql-hover);
+}
+:root.quiet-launcher .qsp-btn--pri {
+  background: var(--ql-accent);
+  color: var(--ql-on-accent);
+  box-shadow:
+    0 6px 14px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+:root.quiet-launcher .qsp-btn--pri:hover:not(:disabled) {
+  background: var(--ql-accent-hover);
+}
+:root.quiet-launcher .qsp-btn--ghost {
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-btn:disabled {
+  opacity: 0.5;
+}
+:root.quiet-launcher .qsp-onart {
+  background: rgba(14, 15, 18, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+}
+:root.quiet-launcher .qsp-glass {
+  background: var(--qsp-glass);
+  border: 1px solid var(--qsp-hair);
+  border-radius: var(--qsp-r);
+  box-shadow:
+    0 18px 40px -24px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px);
+}
+
+/* Lists that can outgrow their box scroll inside it; the scrollbar only shows while the pointer is over them. */
+:root.quiet-launcher .qsp-sc {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+:root.quiet-launcher .qsp-sc:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+/* a 24 px fade on whichever edge cuts content (useScrollCut) */
+:root.quiet-launcher .qsp-sc[data-cut="b"] {
+  mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
+:root.quiet-launcher .qsp-sc[data-cut="t"] {
+  mask-image: linear-gradient(transparent, #000 24px);
+}
+:root.quiet-launcher .qsp-sc[data-cut="tb"] {
+  mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+/* ═════════ page ═════════ */
+:root.quiet-launcher .qsp-help {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qsp-g);
+  padding: var(--qsp-g) var(--qsp-pad) var(--qsp-pad);
+}
+:root.quiet-launcher .qsp-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  height: 44px;
+}
+:root.quiet-launcher .qsp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px 0 9px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  flex: none;
+}
+:root.quiet-launcher .qsp-back:hover {
+  background: rgba(30, 31, 36, 0.8);
+}
+:root.quiet-launcher .qsp-back .qsp-i {
+  width: 17px;
+  height: 17px;
+}
+:root.quiet-launcher .qsp-head h1 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-sub {
+  font-size: 14px;
+  color: var(--ql-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-sub b {
+  color: var(--ql-text);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-appinfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 4px 0 14px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--qsp-hair);
+  white-space: nowrap;
+  flex: none;
+}
+:root.quiet-launcher .qsp-appinfo .qsp-k {
+  font-size: 13px;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-appinfo b {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:root.quiet-launcher .qsp-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--qsp-gW) var(--qsp-lW) minmax(0, 1fr);
+  gap: var(--qsp-gap);
+}
+
+/* ───────── column 1: the doors, fastest first ───────── */
+:root.quiet-launcher .qsp-guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qsp-g);
+  min-height: 0;
+}
+:root.quiet-launcher .qsp-door {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+:root.quiet-launcher .qsp-dbody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 12px;
+  padding: var(--qsp-cp);
+  align-items: start;
+}
+:root.quiet-launcher .qsp-dico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-dico .qsp-i {
+  width: 21px;
+  height: 21px;
+}
+:root.quiet-launcher .qsp-dtx h3 {
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+:root.quiet-launcher .qsp-dtx .qsp-eb {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ql-accent-text);
+  letter-spacing: 0.02em;
+  margin-bottom: 3px;
+}
+:root.quiet-launcher .qsp-dtx p {
+  font-size: 13.5px;
+  color: var(--ql-text-2);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+:root.quiet-launcher .qsp-dtx .qsp-short,
+:root.quiet-launcher .qsp-tl2 {
+  display: none;
+}
+:root.quiet-launcher .qsp-dact {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:root.quiet-launcher .qsp-chev {
+  display: none;
+}
+:root.quiet-launcher button.qsp-door {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+:root.quiet-launcher button.qsp-door .qsp-dbody {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+:root.quiet-launcher button.qsp-door .qsp-chev {
+  display: block;
+  width: 20px;
+  height: 20px;
+  color: var(--ql-text-2);
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+:root.quiet-launcher button.qsp-door:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(28, 29, 34, 0.9);
+}
+:root.quiet-launcher button.qsp-door:hover .qsp-chev {
+  transform: translateX(3px);
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-door.is-on {
+  border-color: rgba(240, 138, 36, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(240, 138, 36, 0.18),
+    0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+:root.quiet-launcher .qsp-door.is-on .qsp-dico {
+  background: rgba(240, 138, 36, 0.16);
+  border-color: rgba(240, 138, 36, 0.4);
+  color: var(--ql-accent-text);
+}
+
+/* Discord: the big door. The art band is a wall of posters of games in the app, with Discord's mark (no text on art). */
+:root.quiet-launcher .qsp-dc {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+:root.quiet-launcher .qsp-art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 110px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--qsp-hair);
+  container-type: size;
+}
+:root.quiet-launcher .qsp-mos {
+  position: absolute;
+  left: -14%;
+  top: -40%;
+  width: 128%;
+  height: 180%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  transform: rotate(-8deg);
+  opacity: 0.6;
+  filter: saturate(1.1);
+}
+:root.quiet-launcher .qsp-mos-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+:root.quiet-launcher .qsp-mos-col:nth-child(even) {
+  margin-top: -30%;
+}
+:root.quiet-launcher .qsp-mos img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+  background: rgba(255, 255, 255, 0.04);
+}
+:root.quiet-launcher .qsp-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(34% 58% at 50% 48%, rgba(88, 101, 242, 0.42), transparent 74%),
+    linear-gradient(
+      180deg,
+      rgba(19, 20, 24, 0) 0,
+      rgba(19, 20, 24, 0) 48%,
+      rgba(19, 20, 24, 0.7) 80%,
+      rgba(19, 20, 24, 0.97) 100%
+    );
+}
+:root.quiet-launcher .qsp-vg {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(8px, 8.5cqh, 17px);
+  display: flex;
+  align-items: center;
+}
+:root.quiet-launcher .qsp-dcmark {
+  width: 4.6em;
+  height: 4.6em;
+  border-radius: 1.3em;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--qsp-discord);
+  color: #fff;
+  box-shadow:
+    0 0 0 0.4em rgba(19, 20, 24, 0.55),
+    0 1.2em 2.6em -0.6em rgba(0, 0, 0, 0.8),
+    0 0 3em rgba(88, 101, 242, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+:root.quiet-launcher .qsp-dcmark .qsp-i {
+  width: 2.7em;
+  height: 2.7em;
+}
+:root.quiet-launcher .qsp-dc .qsp-dbody {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 14px;
+  flex: none;
+}
+:root.quiet-launcher .qsp-dc .qsp-dico {
+  display: none;
+}
+:root.quiet-launcher .qsp-dc .qsp-dact {
+  grid-column: 1;
+}
+:root.quiet-launcher .qsp-dc h3 {
+  font-size: clamp(18px, 1.15vw, 21px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+:root.quiet-launcher .qsp-dc-hit {
+  display: none;
+}
+:root.quiet-launcher .qsp-cpy {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--ql-text-2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ql-border-strong);
+  flex: none;
+}
+:root.quiet-launcher .qsp-cpy:hover {
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.09);
+}
+:root.quiet-launcher .qsp-cpy .qsp-i {
+  width: 17px;
+  height: 17px;
+}
+:root.quiet-launcher .qsp-cpy.is-done {
+  color: var(--ql-success);
+}
+/* Join: glass wherever the page has its own primary action (Send, Send to the team); filled only on the empty page */
+:root.quiet-launcher .qsp-dcj {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ql-text);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+:root.quiet-launcher .qsp-dcj:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+:root.quiet-launcher .qsp-dcj .qsp-i:last-child {
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp[data-view="empty"] .qsp-dcj {
+  background: var(--ql-accent);
+  color: var(--ql-on-accent);
+  border-color: transparent;
+  box-shadow:
+    0 6px 14px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: none;
+}
+:root.quiet-launcher .qsp[data-view="empty"] .qsp-dcj:hover {
+  background: var(--ql-accent-hover);
+}
+:root.quiet-launcher .qsp[data-view="empty"] .qsp-dcj .qsp-i:last-child {
+  color: inherit;
+}
+:root.quiet-launcher .qsp-url {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  margin-top: 2px;
+}
+
+/* quick fixes: open when there is height for it; on shorter windows the list opens as a panel over the doors */
+:root.quiet-launcher .qsp-fix {
+  flex: none;
+  position: relative;
+  overflow: visible;
+}
+:root.quiet-launcher .qsp-fhd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--qsp-cp);
+  width: 100%;
+  text-align: left;
+  border-radius: var(--qsp-r);
+}
+:root.quiet-launcher .qsp-fhd .qsp-dico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+:root.quiet-launcher .qsp-fhd .qsp-dico .qsp-i {
+  width: 17px;
+  height: 17px;
+}
+:root.quiet-launcher .qsp-fhd b {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-fhd .qsp-s {
+  font-size: 13px;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-fhd .qsp-cv {
+  margin-left: auto;
+  color: var(--ql-text-2);
+  transition: transform 0.2s;
+}
+:root.quiet-launcher .qsp-fix.is-open .qsp-fhd .qsp-cv {
+  transform: rotate(180deg);
+}
+:root.quiet-launcher .qsp-fl {
+  display: none;
+  list-style: none;
+  padding: 0 var(--qsp-cp) 6px;
+}
+:root.quiet-launcher .qsp-fix.is-open .qsp-fl {
+  display: block;
+}
+/* an open panel floats over the panels that come after it in the page */
+:root.quiet-launcher .qsp-fix.is-open {
+  z-index: 6;
+}
+:root.quiet-launcher .qsp-fl li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-fl b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-fl span {
+  display: block;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  line-height: 1.45;
+  margin-top: 1px;
+}
+
+/* ───────── column 2: your tickets, latest activity first ───────── */
+:root.quiet-launcher .qsp-tix {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+:root.quiet-launcher .qsp-thd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--qsp-cp) var(--qsp-cp) 12px;
+}
+:root.quiet-launcher .qsp-thd h2 {
+  font-size: 16px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0 var(--qsp-cp) 8px;
+  padding: 4px;
+  border: 1px solid var(--qsp-hair);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  min-inline-size: 0;
+}
+:root.quiet-launcher .qsp-seg label {
+  position: relative;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ql-text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+:root.quiet-launcher .qsp-seg label:hover {
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-seg input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+:root.quiet-launcher .qsp-seg .qsp-n {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-seg label:has(input:checked) {
+  background: var(--ql-surface-2);
+  color: var(--ql-text);
+  box-shadow: 0 0 0 1px var(--ql-border-strong) inset;
+}
+:root.quiet-launcher .qsp-seg label:has(input:checked) .qsp-n {
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-seg label:has(input:focus-visible) {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 1px;
+}
+:root.quiet-launcher .qsp-tl {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+/* a row reads like a chat list: subject + last activity on top, status + opened date below, unread count at the right */
+:root.quiet-launcher .qsp-tr {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: clamp(10px, 1.35vh, 14px) 12px clamp(10px, 1.35vh, 14px) 14px;
+  border-radius: 12px;
+  text-align: left;
+  border: 1px solid transparent;
+  width: 100%;
+  flex: none;
+}
+:root.quiet-launcher .qsp-tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+:root.quiet-launcher .qsp-tr.is-on {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+:root.quiet-launcher .qsp-tr.is-on::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--ql-accent);
+}
+:root.quiet-launcher .qsp-tr .qsp-s {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+:root.quiet-launcher .qsp-tr.is-unread .qsp-s {
+  color: #fff;
+}
+:root.quiet-launcher .qsp-tr.is-closed .qsp-s {
+  color: var(--ql-text-2);
+  font-weight: 550;
+}
+:root.quiet-launcher .qsp-tr .qsp-tm {
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+  padding-top: 1px;
+  text-align: right;
+}
+:root.quiet-launcher .qsp-tr.is-unread .qsp-tm {
+  color: var(--ql-accent-text);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-tr .qsp-m {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-tr .qsp-od {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root.quiet-launcher .qsp-tr.is-unread .qsp-m {
+  grid-column: 1;
+}
+:root.quiet-launcher .qsp-new {
+  justify-self: end;
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  background: var(--ql-accent);
+  color: var(--ql-on-accent);
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-tr.is-draft {
+  border: 1px dashed rgba(240, 138, 36, 0.55);
+  background: rgba(240, 138, 36, 0.07);
+}
+:root.quiet-launcher .qsp-tr.is-draft .qsp-s {
+  color: #ffe3c4;
+}
+:root.quiet-launcher .qsp-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-st > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: block;
+  flex: none;
+}
+:root.quiet-launcher .qsp-st .qsp-i {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+}
+:root.quiet-launcher .qsp-st.is-open {
+  color: #9fddb8;
+}
+:root.quiet-launcher .qsp-st.is-open > i {
+  background: var(--ql-success);
+}
+:root.quiet-launcher .qsp-st.is-prog {
+  color: #f2d08f;
+}
+:root.quiet-launcher .qsp-st.is-prog > i {
+  background: var(--ql-warning);
+}
+:root.quiet-launcher .qsp-st.is-wait {
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-st.is-wait > i {
+  background: var(--ql-accent);
+}
+:root.quiet-launcher .qsp-st.is-closed {
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-st.is-other > i {
+  background: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-st.is-draft {
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px 4px 14px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ql-text-3);
+  flex: none;
+}
+:root.quiet-launcher .qsp-grp::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--qsp-hair);
+  margin-left: 4px;
+}
+:root.quiet-launcher .qsp-grp .qsp-gn {
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+:root.quiet-launcher .qsp-fold {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  flex: none;
+  text-align: left;
+}
+:root.quiet-launcher .qsp-fold:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+:root.quiet-launcher .qsp-fold b {
+  color: var(--ql-text);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-fold .qsp-go {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ql-accent-text);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-fold .qsp-go .qsp-i {
+  width: 15px;
+  height: 15px;
+}
+:root.quiet-launcher .qsp-tl-empty {
+  padding: 18px 14px;
+  font-size: 13px;
+  color: var(--ql-text-3);
+  text-align: center;
+}
+:root.quiet-launcher .qsp-tl-empty b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+  margin-bottom: 2px;
+}
+/* one footer for both notes (Discord tickets live in Discord + where replies show), outside the scrolling list */
+:root.quiet-launcher .qsp-tf {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px var(--qsp-cp) 14px;
+  border-top: 1px solid var(--qsp-hair);
+  font-size: 13px;
+  color: var(--ql-text-2);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+:root.quiet-launcher .qsp-tf .qsp-ei {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(88, 101, 242, 0.18);
+  color: #c9cdfb;
+  flex: none;
+}
+:root.quiet-launcher .qsp-tf .qsp-ei .qsp-i {
+  width: 15px;
+  height: 15px;
+}
+
+/* ───────── column 3: the open ticket as a chat ───────── */
+:root.quiet-launcher .qsp-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+:root.quiet-launcher .qsp-ch {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: var(--qsp-cp) calc(var(--qsp-cp) + 4px) 14px;
+}
+:root.quiet-launcher .qsp-cht {
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-ch h2 {
+  font-size: clamp(17px, 1.05vw, 19px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+:root.quiet-launcher .qsp-meta {
+  font-size: 13px;
+  color: var(--ql-text-3);
+  margin-top: 3px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+:root.quiet-launcher .qsp-meta > i {
+  width: 3px;
+  height: 3px;
+  border-radius: 9px;
+  background: var(--ql-text-3);
+  display: block;
+}
+:root.quiet-launcher .qsp-meta .qsp-priv {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+:root.quiet-launcher .qsp-meta .qsp-i {
+  width: 14px;
+  height: 14px;
+}
+:root.quiet-launcher .qsp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  flex: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ql-border-strong);
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-badge > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  display: block;
+  background: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-badge .qsp-i {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+:root.quiet-launcher .qsp-badge.is-wait {
+  background: rgba(240, 138, 36, 0.14);
+  border-color: rgba(240, 138, 36, 0.45);
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-badge.is-wait > i {
+  background: var(--ql-accent);
+}
+:root.quiet-launcher .qsp-badge.is-open {
+  color: #9fddb8;
+  border-color: rgba(111, 211, 154, 0.35);
+  background: rgba(111, 211, 154, 0.1);
+}
+:root.quiet-launcher .qsp-badge.is-open > i {
+  background: var(--ql-success);
+}
+:root.quiet-launcher .qsp-badge.is-prog {
+  color: #f2d08f;
+  border-color: rgba(242, 196, 109, 0.35);
+  background: rgba(242, 196, 109, 0.1);
+}
+:root.quiet-launcher .qsp-badge.is-prog > i {
+  background: var(--ql-warning);
+}
+/* the header status (pill + its one line) only shows where the banner is dropped */
+:root.quiet-launcher .qsp-chs {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: none;
+}
+:root.quiet-launcher .qsp-chs .qsp-nl {
+  font-size: 12.5px;
+  color: var(--ql-text-2);
+  white-space: nowrap;
+}
+/* status in plain words, with the next step */
+:root.quiet-launcher .qsp-next {
+  flex: none;
+  margin: 0 calc(var(--qsp-cp) + 4px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: linear-gradient(90deg, rgba(240, 138, 36, 0.12), rgba(240, 138, 36, 0.04));
+  border: 1px solid rgba(240, 138, 36, 0.25);
+}
+:root.quiet-launcher .qsp-next .qsp-ni {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(240, 138, 36, 0.18);
+  color: var(--ql-accent-text);
+  flex: none;
+}
+:root.quiet-launcher .qsp-next .qsp-ni .qsp-i {
+  width: 18px;
+  height: 18px;
+}
+:root.quiet-launcher .qsp-next b {
+  font-size: 14px;
+  font-weight: 620;
+}
+:root.quiet-launcher .qsp-next p {
+  font-size: 13px;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-next.is-calm {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-next.is-calm .qsp-ni {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-next.is-closed {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-next.is-closed .qsp-ni {
+  background: rgba(111, 211, 154, 0.12);
+  color: var(--ql-success);
+}
+/* where the ticket is NOW: plain text, nothing pill-shaped (it must not read as a control next to the filter) */
+:root.quiet-launcher .qsp-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex: none;
+}
+:root.quiet-launcher .qsp-track .qsp-k {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-track .qsp-ds {
+  width: 3px;
+  height: 3px;
+  border-radius: 9px;
+  background: #5a5e68;
+  display: block;
+  flex: none;
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--ql-accent);
+  display: block;
+  flex: none;
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now.is-open {
+  color: #9fddb8;
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now.is-open > i {
+  background: var(--ql-success);
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now.is-prog {
+  color: #f2d08f;
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now.is-prog > i {
+  background: var(--ql-warning);
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now.is-closed {
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-track .qsp-k.is-now .qsp-i {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+}
+
+/* the thread never opens on a half bubble: older messages fold into "Show N earlier messages" until the rest fits */
+:root.quiet-launcher .qsp-thread {
+  --qsp-tg: clamp(10px, 1.35vh, 14px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qsp-tg);
+  padding: 12px calc(var(--qsp-cp) + 4px) 14px;
+}
+/* bottom-anchored: a spacer takes any leftover above the first item (and cancels its own gap) */
+:root.quiet-launcher .qsp-thread::before {
+  content: "";
+  flex: 1 0 0;
+  margin-bottom: calc(-1 * var(--qsp-tg));
+}
+:root.quiet-launcher .qsp-unit {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  flex: none;
+}
+:root.quiet-launcher .qsp-earlier {
+  /* first, above the spacer: any leftover height opens between it and the messages, not above it */
+  order: -1;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--qsp-hair);
+  flex: none;
+}
+:root.quiet-launcher .qsp-earlier:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-earlier .qsp-i {
+  width: 15px;
+  height: 15px;
+}
+:root.quiet-launcher .qsp-day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ql-text-3);
+  flex: none;
+}
+:root.quiet-launcher .qsp-day::before,
+:root.quiet-launcher .qsp-day::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-day.is-new {
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-day.is-new::before,
+:root.quiet-launcher .qsp-day.is-new::after {
+  background: rgba(240, 138, 36, 0.35);
+}
+:root.quiet-launcher .qsp-day.is-end {
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-day.is-end .qsp-i {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+  color: var(--ql-success);
+  margin-right: -6px;
+}
+:root.quiet-launcher .qsp-msg {
+  display: flex;
+  gap: 12px;
+  max-width: min(70%, 700px);
+  align-items: flex-end;
+  flex: none;
+}
+:root.quiet-launcher .qsp-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--ql-on-accent);
+  background: linear-gradient(145deg, #f7a452, #e9791a);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+:root.quiet-launcher .qsp-av .qsp-i {
+  width: 18px;
+  height: 18px;
+}
+:root.quiet-launcher .qsp-av-img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+/* a system line from the support desk ("Claimed by Sam", an on-hold notice): muted, centred, no bubble */
+:root.quiet-launcher .qsp-sys {
+  align-self: center;
+  max-width: min(80%, 700px);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex: none;
+}
+:root.quiet-launcher .qsp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-who {
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+:root.quiet-launcher .qsp-who b {
+  color: var(--ql-text-2);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-bb {
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+:root.quiet-launcher .qsp-msg.is-you {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+:root.quiet-launcher .qsp-msg.is-you .qsp-col {
+  align-items: flex-end;
+}
+:root.quiet-launcher .qsp-msg.is-you .qsp-bb {
+  border-radius: 18px 18px 6px 18px;
+  background: linear-gradient(180deg, rgba(240, 138, 36, 0.22), rgba(240, 138, 36, 0.15));
+  border-color: rgba(240, 138, 36, 0.36);
+  color: #fff4e8;
+}
+/* attachment: name on its own line, size under it, so the name is never cut short */
+:root.quiet-launcher .qsp-att {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 21, 24, 0.9);
+  width: clamp(200px, 11vw, 214px);
+}
+:root.quiet-launcher .qsp-msg.is-you .qsp-att {
+  border-color: rgba(240, 138, 36, 0.36);
+}
+:root.quiet-launcher .qsp-att-img {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+:root.quiet-launcher .qsp-att-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.04);
+}
+:root.quiet-launcher .qsp-att .qsp-ai {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 7px 7px 12px;
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-att .qsp-an {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+:root.quiet-launcher .qsp-att .qsp-an b {
+  font-size: 13px;
+  color: var(--ql-text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root.quiet-launcher .qsp-att .qsp-an span {
+  font-size: 12px;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-att .qsp-op {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ql-accent-text);
+  background: rgba(240, 138, 36, 0.12);
+  flex: none;
+}
+:root.quiet-launcher .qsp-att .qsp-op:hover {
+  background: rgba(240, 138, 36, 0.22);
+}
+:root.quiet-launcher .qsp-att .qsp-op .qsp-i {
+  width: 14px;
+  height: 14px;
+}
+
+:root.quiet-launcher .qsp-composer {
+  flex: none;
+  margin: 4px calc(var(--qsp-cp) + 4px) calc(var(--qsp-cp) + 2px);
+  border-radius: 16px;
+  background: rgba(10, 11, 13, 0.6);
+  border: 1px solid var(--ql-border-strong);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+:root.quiet-launcher .qsp-composer:focus-within,
+:root.quiet-launcher .qsp-composer.has-text {
+  border-color: rgba(240, 138, 36, 0.5);
+  box-shadow: 0 0 0 4px rgba(240, 138, 36, 0.07);
+}
+:root.quiet-launcher .qsp-composer textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  height: clamp(46px, 5vh, 52px);
+  padding: 14px 16px 4px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  outline: none;
+  color: var(--ql-text);
+  scrollbar-width: none;
+}
+:root.quiet-launcher .qsp-composer textarea::placeholder {
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-cbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+}
+:root.quiet-launcher .qsp-cbar .qsp-hint {
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-kbd {
+  display: inline-grid;
+  place-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0 2px;
+}
+:root.quiet-launcher .qsp-cbar .qsp-lim {
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+}
+/* inline notes that sit inside the composer, above its bar: errors next to what failed, the text kept */
+:root.quiet-launcher .qsp-cmsg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-cmsg .qsp-i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+:root.quiet-launcher .qsp-cmsg b {
+  color: var(--ql-text);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-cmsg .qsp-act {
+  color: var(--ql-accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: auto;
+}
+:root.quiet-launcher .qsp-cmsg .qsp-act:hover {
+  text-decoration: underline;
+}
+:root.quiet-launcher .qsp-cmsg.is-err {
+  background: rgba(255, 138, 142, 0.09);
+  border: 1px solid rgba(255, 138, 142, 0.3);
+}
+:root.quiet-launcher .qsp-cmsg.is-err .qsp-i {
+  color: var(--qsp-danger);
+}
+:root.quiet-launcher .qsp-cmsg.is-inf {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-cmsg.is-inf .qsp-i {
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-composer.is-err {
+  border-color: rgba(255, 138, 142, 0.5);
+  box-shadow: 0 0 0 4px rgba(255, 138, 142, 0.06);
+}
+:root.quiet-launcher .qsp-upl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--qsp-hair);
+  font-size: 13px;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-spin {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--ql-accent-text);
+  flex: none;
+  display: inline-block;
+  animation: qsp-spin 0.9s linear infinite;
+}
+@keyframes qsp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.quiet-launcher .qsp-spin {
+    animation: none;
+  }
+}
+
+/* closed: the notice takes the composer's place */
+:root.quiet-launcher .qsp-closedbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px calc(var(--qsp-cp) + 4px) calc(var(--qsp-cp) + 2px);
+  padding: 12px 12px 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ql-border-strong);
+}
+:root.quiet-launcher .qsp-closedbar .qsp-ci {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--qsp-hair);
+  color: var(--ql-text-2);
+  flex: none;
+}
+:root.quiet-launcher .qsp-closedbar .qsp-cbt {
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-closedbar b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 620;
+}
+:root.quiet-launcher .qsp-closedbar .qsp-cbt span {
+  display: block;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  margin-top: 1px;
+}
+
+/* loading / error inside a column */
+:root.quiet-launcher .qsp-wait {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-wait .qsp-spin {
+  width: 18px;
+  height: 18px;
+}
+:root.quiet-launcher .qsp-wait b {
+  display: block;
+  font-size: 15px;
+  color: var(--ql-text);
+  font-weight: 620;
+}
+
+/* ───────── new ticket ───────── */
+:root.quiet-launcher .qsp-newt {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+:root.quiet-launcher .qsp-nhd {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: var(--qsp-cp) calc(var(--qsp-cp) + 4px) 0;
+}
+:root.quiet-launcher .qsp-nhd h2 {
+  font-size: clamp(18px, 1.15vw, 21px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+:root.quiet-launcher .qsp-nhd p {
+  font-size: 13.5px;
+  color: var(--ql-text-2);
+  margin-top: 3px;
+}
+:root.quiet-launcher .qsp-nbody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(270px, 19vw, 360px);
+  gap: clamp(16px, 1.4vw, 26px);
+  padding: clamp(12px, 1.8vh, 20px) calc(var(--qsp-cp) + 4px) 0;
+}
+:root.quiet-launcher .qsp-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.9vh, 20px);
+  min-height: 0;
+}
+:root.quiet-launcher .qsp-fld {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+:root.quiet-launcher .qsp-fld.is-grow {
+  flex: 1;
+}
+:root.quiet-launcher .qsp-lab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-lab .qsp-no {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(240, 138, 36, 0.16);
+  color: var(--ql-accent-text);
+  border: 1px solid rgba(240, 138, 36, 0.35);
+  flex: none;
+}
+:root.quiet-launcher .qsp-lab .qsp-opt {
+  font-weight: 500;
+  color: var(--ql-text-3);
+  font-size: 13px;
+}
+:root.quiet-launcher .qsp-lab .qsp-cc {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-inp {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: rgba(10, 11, 13, 0.55);
+  border: 1px solid var(--ql-border-strong);
+  padding: 0 14px;
+  height: 44px;
+  font-size: 14.5px;
+  outline: none;
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-inp:focus {
+  border-color: rgba(240, 138, 36, 0.6);
+  box-shadow: 0 0 0 4px rgba(240, 138, 36, 0.08);
+}
+:root.quiet-launcher .qsp-inp::placeholder,
+:root.quiet-launcher .qsp-tbox textarea::placeholder {
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-tbox {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: rgba(10, 11, 13, 0.55);
+  border: 1px solid var(--ql-border-strong);
+  overflow: hidden;
+}
+:root.quiet-launcher .qsp-tbox:focus-within {
+  border-color: rgba(240, 138, 36, 0.6);
+  box-shadow: 0 0 0 4px rgba(240, 138, 36, 0.08);
+}
+:root.quiet-launcher .qsp-tbox textarea {
+  flex: 1;
+  min-height: 56px;
+  display: block;
+  width: 100%;
+  resize: none;
+  outline: none;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ql-text);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+:root.quiet-launcher .qsp-tbox textarea:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+:root.quiet-launcher .qsp-tbox .qsp-hints {
+  flex: none;
+  padding: 8px 10px;
+  border-top: 1px solid var(--qsp-hair);
+  background: rgba(255, 255, 255, 0.02);
+}
+:root.quiet-launcher .qsp-hints {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+:root.quiet-launcher .qsp-hints .qsp-hl {
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  margin-right: 2px;
+}
+:root.quiet-launcher .qsp-hc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px 0 7px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ql-text-2);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-hc:hover {
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+:root.quiet-launcher .qsp-hc .qsp-i {
+  width: 13px;
+  height: 13px;
+}
+:root.quiet-launcher .qsp-shots {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+:root.quiet-launcher .qsp-add {
+  width: clamp(150px, 10vw, 176px);
+  min-height: 92px;
+  border-radius: 12px;
+  border: 1.5px dashed #555a64;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px;
+  color: var(--ql-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  flex: none;
+  text-align: center;
+}
+:root.quiet-launcher .qsp-add:hover {
+  border-color: rgba(240, 138, 36, 0.6);
+  color: var(--ql-text);
+}
+:root.quiet-launcher .qsp-add .qsp-i {
+  width: 20px;
+  height: 20px;
+}
+:root.quiet-launcher .qsp-add small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-add.is-on {
+  border-style: solid;
+  border-color: rgba(240, 138, 36, 0.6);
+  background: rgba(240, 138, 36, 0.08);
+  color: #ffe3c4;
+}
+:root.quiet-launcher .qsp-add.is-on .qsp-i {
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp-shots .qsp-cap {
+  flex: 1 1 0;
+  align-self: center;
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  line-height: 1.5;
+  max-width: 320px;
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-shots {
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-add:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* picked screenshots, before sending: a strip of cards that scrolls sideways (no scrollbar at rest) */
+:root.quiet-launcher .qsp-shotlist {
+  flex: 0 1 auto;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:root.quiet-launcher .qsp-shotlist:hover {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+:root.quiet-launcher .qsp-shot {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: clamp(150px, 10vw, 176px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 11, 13, 0.6);
+}
+:root.quiet-launcher .qsp-shot img,
+:root.quiet-launcher .qsp-shot-ph {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+:root.quiet-launcher .qsp-shot-ph {
+  display: grid;
+  place-items: center;
+  color: var(--ql-text-3);
+  background: rgba(255, 255, 255, 0.04);
+}
+:root.quiet-launcher .qsp-shot-ph .qsp-i {
+  width: 22px;
+  height: 22px;
+}
+:root.quiet-launcher .qsp-shot-x {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ql-text);
+  background: rgba(10, 11, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background-color 0.15s ease;
+}
+:root.quiet-launcher .qsp-shot-x:hover {
+  background: rgba(40, 42, 48, 0.95);
+}
+:root.quiet-launcher .qsp-shot-x:focus-visible {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 1px;
+}
+:root.quiet-launcher .qsp-shot-x .qsp-i {
+  width: 14px;
+  height: 14px;
+}
+:root.quiet-launcher .qsp-shot-nm {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-shot-nm b {
+  font-weight: 600;
+  color: var(--ql-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root.quiet-launcher .qsp-shotnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #ffb4b6;
+}
+:root.quiet-launcher .qsp-shotnote .qsp-i {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.quiet-launcher .qsp-shot-x {
+    transition: none;
+  }
+}
+:root.quiet-launcher .qsp-nfoot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 1.8vh, 18px) calc(var(--qsp-cp) + 4px) calc(var(--qsp-cp) + 2px);
+}
+:root.quiet-launcher .qsp-nfoot .qsp-note {
+  font-size: 13px;
+  color: var(--ql-text-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+:root.quiet-launcher .qsp-nfoot .qsp-note .qsp-i {
+  width: 16px;
+  height: 16px;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-link {
+  color: var(--ql-accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+:root.quiet-launcher .qsp-link:hover {
+  text-decoration: underline;
+}
+:root.quiet-launcher .qsp-nfoot .qsp-cmsg {
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+:root.quiet-launcher .qsp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+:root.quiet-launcher .qsp-card2 {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--qsp-hair);
+  padding: 14px 16px;
+}
+:root.quiet-launcher .qsp-card2 h4 {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ql-text-3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+:root.quiet-launcher .qsp-pv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+:root.quiet-launcher .qsp-pv .qsp-bb {
+  font-size: 13.5px;
+  padding: 10px 13px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: normal;
+  border-radius: 16px 16px 5px 16px;
+  border: 1px dashed rgba(240, 138, 36, 0.6);
+  background: rgba(240, 138, 36, 0.1);
+  color: #fff4e8;
+}
+:root.quiet-launcher .qsp-pv .qsp-pt {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+:root.quiet-launcher .qsp-pv .qsp-pb {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+:root.quiet-launcher .qsp-pv .qsp-pe {
+  color: rgba(255, 244, 232, 0.6);
+  font-style: italic;
+}
+:root.quiet-launcher .qsp-pv .qsp-who {
+  font-size: 12.5px;
+}
+:root.quiet-launcher .qsp-pv .qsp-pimg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp-pv .qsp-pimg.is-img {
+  position: relative;
+  width: 120px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(240, 138, 36, 0.36);
+}
+:root.quiet-launcher .qsp-pv .qsp-pimg.is-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+:root.quiet-launcher .qsp-pv .qsp-pimg.is-img b {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ql-text);
+  background: rgba(10, 11, 13, 0.82);
+}
+:root.quiet-launcher .qsp-pv .qsp-pimg .qsp-i {
+  width: 15px;
+  height: 15px;
+  color: var(--ql-accent-text);
+}
+
+/* status legend: the four real statuses, one plain sentence each */
+:root.quiet-launcher .qsp-legend {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+:root.quiet-launcher .qsp-legend li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  position: relative;
+  padding: 0 0 12px;
+}
+:root.quiet-launcher .qsp-legend li:last-child {
+  padding-bottom: 0;
+}
+:root.quiet-launcher .qsp-legend li::before {
+  content: "";
+  position: absolute;
+  left: 11.5px;
+  top: 22px;
+  bottom: 0;
+  width: 1px;
+  background: var(--ql-border-strong);
+}
+:root.quiet-launcher .qsp-legend li:last-child::before {
+  display: none;
+}
+:root.quiet-launcher .qsp-lk {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--ql-surface-2);
+  border: 1px solid var(--ql-border-strong);
+  position: relative;
+  z-index: 1;
+}
+:root.quiet-launcher .qsp-lk > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  display: block;
+}
+:root.quiet-launcher .qsp-lk .qsp-i {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-lk.is-open > i {
+  background: var(--ql-success);
+}
+:root.quiet-launcher .qsp-lk.is-prog > i {
+  background: var(--ql-warning);
+}
+:root.quiet-launcher .qsp-lk.is-wait > i {
+  background: var(--ql-accent);
+}
+:root.quiet-launcher .qsp-legend b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 620;
+  margin-top: 2px;
+}
+:root.quiet-launcher .qsp-legend span {
+  display: block;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  line-height: 1.45;
+}
+:root.quiet-launcher .qsp-legend li.is-now .qsp-lk {
+  background: rgba(240, 138, 36, 0.16);
+  border-color: rgba(240, 138, 36, 0.5);
+}
+:root.quiet-launcher .qsp-tip {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+:root.quiet-launcher .qsp-tip > .qsp-i {
+  width: 20px;
+  height: 20px;
+  color: var(--ql-accent-text);
+  margin-top: 1px;
+}
+:root.quiet-launcher .qsp-tip b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-tip span {
+  display: block;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* ───────── empty: no tickets yet (spans the list + chat columns) ───────── */
+:root.quiet-launcher .qsp-welcome {
+  grid-column: 2 / -1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+:root.quiet-launcher .qsp-welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 60% at 74% 34%, rgba(240, 138, 36, 0.13), transparent 70%),
+    radial-gradient(40% 50% at 18% 20%, rgba(88, 101, 242, 0.07), transparent 70%);
+}
+:root.quiet-launcher .qsp-wgrid {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+  gap: clamp(16px, 2.6vh, 32px);
+  padding: clamp(20px, 4vh, 40px) clamp(20px, 2.2vw, 40px) clamp(16px, 1.6vw, 28px);
+}
+:root.quiet-launcher .qsp-whero {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 2.6vw, 52px);
+  align-items: center;
+}
+:root.quiet-launcher .qsp-wtext {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vh, 28px);
+}
+:root.quiet-launcher .qsp-eb2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ql-accent-text);
+  letter-spacing: 0.03em;
+}
+:root.quiet-launcher .qsp-eb2 .qsp-i {
+  width: 15px;
+  height: 15px;
+}
+:root.quiet-launcher .qsp-wtext h2 {
+  font-size: clamp(28px, 2.25vw, 42px);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 10px;
+}
+:root.quiet-launcher .qsp-wtext h2 span {
+  display: block;
+}
+:root.quiet-launcher .qsp-lead {
+  font-size: clamp(14px, 0.92vw, 16.5px);
+  color: var(--ql-text-2);
+  line-height: 1.6;
+  max-width: 560px;
+  margin-top: 12px;
+}
+:root.quiet-launcher .qsp-wcta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* a picture of what a ticket becomes: the conversation, as chat */
+:root.quiet-launcher .qsp-demo {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 13, 16, 0.72);
+  overflow: hidden;
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.9),
+    0 0 0 6px rgba(255, 255, 255, 0.02);
+}
+:root.quiet-launcher .qsp-demo .qsp-dh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--qsp-hair);
+  font-size: 13px;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-demo .qsp-dh .qsp-i {
+  width: 15px;
+  height: 15px;
+}
+:root.quiet-launcher .qsp-demo .qsp-dh b {
+  color: var(--ql-text);
+  font-weight: 600;
+}
+:root.quiet-launcher .qsp-demo .qsp-tag {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ql-text-3);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-demo .qsp-dt {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vh, 16px);
+  padding: clamp(18px, 2.2vh, 26px) clamp(16px, 1.4vw, 26px);
+}
+:root.quiet-launcher .qsp-demo .qsp-msg {
+  max-width: 86%;
+}
+:root.quiet-launcher .qsp-demo .qsp-bb {
+  font-size: clamp(14px, 0.8vw, 15.5px);
+  padding: 11px 15px;
+}
+:root.quiet-launcher .qsp-dimg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(240, 138, 36, 0.36);
+  background: rgba(20, 21, 24, 0.9);
+}
+:root.quiet-launcher .qsp-dimg > .qsp-dthumb {
+  width: 64px;
+  height: 38px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(240, 138, 36, 0.28), rgba(88, 101, 242, 0.22));
+  color: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+}
+:root.quiet-launcher .qsp-dimg > .qsp-dthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+:root.quiet-launcher .qsp-dimg > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  font-size: 12px;
+  color: var(--ql-text-3);
+}
+:root.quiet-launcher .qsp-dimg b {
+  font-size: 13px;
+  color: var(--ql-text);
+  font-weight: 600;
+}
+/* the follow-up exchange only shows where the window is tall enough to hold it */
+:root.quiet-launcher .qsp-demo .qsp-dy {
+  display: none;
+}
+:root.quiet-launcher .qsp:not([data-h~="le885"]) .qsp-demo .qsp-dy {
+  display: flex;
+}
+:root.quiet-launcher .qsp-wrow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: clamp(12px, 1vw, 18px);
+}
+:root.quiet-launcher .qsp-wrow .qsp-card2 {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px 18px;
+}
+:root.quiet-launcher .qsp-hsteps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  position: relative;
+}
+:root.quiet-launcher .qsp-hsteps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+:root.quiet-launcher .qsp-hsteps li::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: -8px;
+  top: 11.5px;
+  height: 1px;
+  background: var(--ql-border-strong);
+}
+:root.quiet-launcher .qsp-hsteps li:last-child::after {
+  display: none;
+}
+:root.quiet-launcher .qsp-hsteps b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 620;
+}
+:root.quiet-launcher .qsp-hsteps span {
+  display: block;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  line-height: 1.45;
+  margin-top: 1px;
+}
+:root.quiet-launcher .qsp-tchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:root.quiet-launcher .qsp-tchips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ql-text-2);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--qsp-hair);
+}
+:root.quiet-launcher .qsp-tchips .qsp-i {
+  width: 14px;
+  height: 14px;
+  color: var(--ql-accent-text);
+  stroke-width: 2.2;
+}
+:root.quiet-launcher .qsp-tnote {
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+/* ───────── confirm (Clear cache & reload with unsent text) ───────── */
+:root.quiet-launcher .qsp-dlg {
+  width: min(460px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 22px;
+  border-radius: 18px;
+  color: var(--ql-text);
+  background: rgba(28, 29, 34, 0.985);
+  border: 1px solid var(--ql-border-strong);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.95);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+:root.quiet-launcher .qsp-dlg[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+:root.quiet-launcher .qsp-dlg::backdrop {
+  background: rgba(8, 9, 11, 0.6);
+  backdrop-filter: blur(3px);
+}
+:root.quiet-launcher .qsp-dlg .qsp-ci2 {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 196, 109, 0.12);
+  border: 1px solid rgba(242, 196, 109, 0.32);
+  color: var(--ql-warning);
+}
+:root.quiet-launcher .qsp-dlg .qsp-ci2 .qsp-i {
+  width: 21px;
+  height: 21px;
+}
+:root.quiet-launcher .qsp-dlg h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+:root.quiet-launcher .qsp-dlg p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ql-text-2);
+  line-height: 1.55;
+}
+:root.quiet-launcher .qsp-dlg .qsp-q {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--qsp-hair);
+  font-size: 13.5px;
+  color: var(--ql-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root.quiet-launcher .qsp-dlg .qsp-bs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+:root.quiet-launcher :where(.qsp-dlg) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+:root.quiet-launcher .qsp-dlg .qsp-btn--sec {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ql-border-strong);
+}
+:root.quiet-launcher .qsp-dlg .qsp-btn--pri {
+  background: var(--ql-accent);
+  color: var(--ql-on-accent);
+}
+
+/* ═════════ fewer words where the window is narrower ═════════ */
+:root.quiet-launcher .qsp[data-w~="le1700"] .qsp-hints .qsp-hl {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1700"] .qsp-hints {
+  gap: 4px;
+}
+:root.quiet-launcher .qsp[data-w~="le1700"] .qsp-hc {
+  padding: 0 9px 0 6px;
+  gap: 4px;
+}
+:root.quiet-launcher .qsp[data-w~="le1700"] .qsp-next p {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1700"] .qsp-next {
+  padding: 10px 12px;
+}
+:root.quiet-launcher .qsp[data-w~="le1700"] .qsp-next .qsp-ni {
+  width: 30px;
+  height: 30px;
+}
+
+/* ═════════ fit by height: fold the quick fixes, the closed group and (in JS) older messages ═════════ */
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-att {
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+}
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-att-img {
+  width: 84px;
+  flex: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-att-img img {
+  aspect-ratio: 16 / 10;
+}
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-att .qsp-ai {
+  padding: 0 8px 0 12px;
+  gap: 14px;
+}
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-composer textarea {
+  height: 46px;
+}
+:root.quiet-launcher .qsp[data-h~="le836"][data-view="new"] .qsp-tl :is(.qsp-closed-row, .qsp-grp),
+:root.quiet-launcher .qsp[data-h~="le796"] .qsp-tl :is(.qsp-closed-row, .qsp-grp) {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le836"][data-view="new"] .qsp-fold,
+:root.quiet-launcher .qsp[data-h~="le796"] .qsp-fold {
+  display: flex;
+}
+/* "Show" on the folded group brings the closed tickets back (beats both folds above) */
+:root.quiet-launcher .qsp[data-h] .qsp-tl.is-closed-open .qsp-closed-row {
+  display: grid;
+}
+:root.quiet-launcher .qsp[data-h] .qsp-tl.is-closed-open .qsp-grp {
+  display: flex;
+}
+:root.quiet-launcher .qsp[data-h] .qsp-tl.is-closed-open .qsp-fold {
+  display: none;
+}
+/* the folded quick fixes open as a panel over the doors above them */
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-fix .qsp-fl {
+  position: absolute;
+  left: 0;
+  right: auto;
+  width: max(100%, 380px);
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  padding: 4px var(--qsp-cp) 6px;
+  border-radius: 14px;
+  background: #18191d;
+  border: 1px solid var(--ql-border-strong);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+}
+:root.quiet-launcher .qsp[data-h~="le836"] .qsp-fix .qsp-fl li:first-child {
+  border-top: 0;
+}
+:root.quiet-launcher .qsp[data-h~="le796"] .qsp-tip.is-t2 {
+  display: none;
+}
+/* the preview's screenshot only where the side column has room for it (the mock drops it at ≤ 860 px windows) */
+:root.quiet-launcher .qsp[data-h~="le796"] .qsp-pv .qsp-pimg {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-nhd {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-nbody {
+  padding-top: 12px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-form {
+  gap: 10px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-tbox textarea {
+  min-height: 48px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-nfoot .qsp-nl,
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-shots .qsp-cap,
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-hints .qsp-hl {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-add {
+  width: 136px;
+  min-height: 76px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-shot {
+  width: 136px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-tr {
+  padding: 8px 12px 8px 14px;
+  gap: 4px 12px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-thd {
+  padding-bottom: 10px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-seg {
+  margin-bottom: 6px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-tf {
+  padding: 10px var(--qsp-cp) 12px;
+  gap: 10px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-ch {
+  padding-bottom: 8px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-badge {
+  height: 30px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-thread {
+  padding: 2px calc(var(--qsp-cp) + 4px) 8px;
+  --qsp-tg: 8px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-msg {
+  max-width: 92%;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-earlier {
+  height: 28px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-att-img {
+  width: 64px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-att .qsp-ai {
+  gap: 10px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-bb {
+  padding: 10px 14px;
+}
+/* one-row composer: reply, image, Send */
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-composer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-composer textarea {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 13px 6px 13px 16px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-composer :is(.qsp-cmsg, .qsp-upl) {
+  order: 3;
+  flex-basis: calc(100% - 14px);
+  margin: 0 7px 7px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-cbar {
+  padding: 0 7px 0 0;
+  gap: 4px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-cbar :is(.qsp-lim, .qsp-hint, .qsp-atl, .qsp-sp) {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-cbar .qsp-atb {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-cbar .qsp-atb .qsp-i {
+  width: 18px;
+  height: 18px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-lead .qsp-l2 {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-demo .qsp-dh {
+  padding: 8px 14px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-demo .qsp-dt {
+  padding: 14px 16px;
+  gap: 10px;
+}
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-demo .qsp-dx {
+  display: none;
+}
+
+/* ═════════ ≤1280 wide (down to the 1100×720 minimum): the doors become one strip above tickets + chat ═════════ */
+:root.quiet-launcher .qsp[data-w~="le1280"] {
+  --qsp-lW: 300px;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-body {
+  grid-template-columns: var(--qsp-lW) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+/* the strip lines up with the panels under it: Discord over the ticket list, the other doors from the thread's edge */
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-guide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--qsp-lW) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--qsp-gap);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-welcome {
+  grid-column: 1 / -1;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] :is(.qsp-door, .qsp-fix) {
+  height: 68px;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-art {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-tint {
+  background: linear-gradient(90deg, rgba(19, 20, 24, 0.6), rgba(19, 20, 24, 0.94) 55%);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-vg {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dbody {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0 14px;
+  height: 100%;
+  row-gap: 0;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dc .qsp-dico {
+  display: grid;
+  background: var(--qsp-discord);
+  border-color: transparent;
+  color: #fff;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dico {
+  width: 38px;
+  height: 38px;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] :is(.qsp-dtx h3, .qsp-dc h3) {
+  font-size: 14.5px;
+  font-weight: 620;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] :is(.qsp-dtx .qsp-long, .qsp-dtx .qsp-eb, .qsp-dact) {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dtx .qsp-short {
+  display: block;
+  font-size: 12.5px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-chev {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--ql-text-2);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-tl1 {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-tl2 {
+  display: inline;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dc .qsp-chev {
+  color: var(--ql-accent-text);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dc-hit {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--qsp-r);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-dc:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-fix .qsp-fhd {
+  height: 100%;
+  padding: 0 14px;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-fix .qsp-fhd .qsp-s {
+  display: none;
+}
+/* in the strip the quick fixes drop down as a panel under the strip, right-aligned */
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-fix .qsp-fl {
+  position: absolute;
+  left: auto;
+  right: 0;
+  top: calc(100% + 8px);
+  bottom: auto;
+  width: 380px;
+  z-index: 5;
+  padding: 4px var(--qsp-cp) 6px;
+  border-radius: 14px;
+  background: #18191d;
+  border: 1px solid var(--ql-border-strong);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-fix .qsp-fl li:first-child {
+  border-top: 0;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-sub {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-msg {
+  max-width: 84%;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-meta .qsp-hide-n {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-nbody {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-newt .qsp-side {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-cbar .qsp-hint {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-closedbar .qsp-cbt span {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-nfoot .qsp-nl {
+  display: none;
+}
+/* status shows ONCE: on narrow or short windows the banner goes and the header pill carries its line */
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-next,
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-next {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-w~="le1280"] .qsp-chs,
+:root.quiet-launcher .qsp[data-h~="le696"] .qsp-chs {
+  display: flex;
+}
+
+/* ═════════ the shortest pages (the 1100×720 minimum under a notification bar): the empty page keeps its words, the
+   example chat goes ═════════ */
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-demo {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-whero {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-wgrid {
+  padding-top: 20px;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-tbox .qsp-hints {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-add {
+  flex-direction: row;
+  width: auto;
+  min-height: 40px;
+  padding: 0 14px;
+  gap: 8px;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-add small {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-shot {
+  flex-direction: row;
+  align-items: center;
+  width: 200px;
+  height: 40px;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-shot img,
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-shot-ph {
+  width: 64px;
+  height: 100%;
+  aspect-ratio: auto;
+  flex: none;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-shot-nm {
+  min-width: 0;
+  padding: 0 36px 0 8px;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-shot-nm .qsp-num {
+  display: none;
+}
+:root.quiet-launcher .qsp[data-h~="le600"] .qsp-shot-x {
+  top: 6px;
+}

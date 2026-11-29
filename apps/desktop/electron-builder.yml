@@ -1,0 +1,74 @@
+# electron-builder config for the self-hosted HypeMyStream release.
+# Windows: NSIS one-click per-user installer, x64, unsigned (no code-signing certificate is configured, so
+# Windows SmartScreen may warn on first run). Build with `npm run dist:win` (on Windows).
+appId: com.hypemystream.desktop
+productName: HypeMyStream
+copyright: Copyright © 2026 HypeMyStream
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**
+  - package.json
+asar: true
+# The original game library (catalog, commands, artwork, gift catalogs) served by the local backend.
+# Mod packages are not bundled: they are downloaded on demand from the GitHub release mods-v1.
+extraResources:
+  - from: resources/catalog
+    to: catalog
+    filter:
+      - "**/*"
+      - "!**/*.zip"
+protocols:
+  - name: HypeMyStream
+    schemes: [hypemystream]
+win:
+  icon: build/icon-256.png
+  # Windows-only native addon (SendInput) and Black Ops 3 PowerShell bridge
+  extraResources:
+    - from: native/keyboard/prebuilt/keyboard.node
+      to: keyboard.node
+    - from: resources/call-of-duty-zombies
+      to: call-of-duty-zombies
+  target:
+    - target: nsis
+      arch: [x64]
+  executableName: HypeMyStream
+  # Unsigned: electron-builder skips signing when no certificate (CSC_LINK / WIN_CSC_LINK) is provided.
+mac:
+  # Optional, not part of the release: unsigned build (no Developer ID / notarization).
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  category: public.app-category.entertainment
+  icon: build/icon.png
+  identity: null
+  hardenedRuntime: false
+  darkModeSupport: true
+dmg:
+  artifactName: HypeMyStream-${version}-${arch}.dmg
+  title: HypeMyStream ${version}
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: HypeMyStream-${version}-setup.exe
+  shortcutName: HypeMyStream
+  uninstallDisplayName: HypeMyStream
+# Update metadata (latest.yml) for GitHub Releases of the open-source repo. `npm run dist:win` passes
+# `--publish never`; the release workflow (.github/workflows/release.yml) uploads the installer itself.
+# The self-hosted (local) build does not run the auto-updater (src/main/auto-updater.ts); new versions are
+# downloaded from the Releases page by hand.
+publish:
+  provider: github
+  owner: hypemystream
+  repo: hypemystream
+  releaseType: release
+# Electron fuses are left at their defaults. Optional hardening:
+# electronFuses:
+#   runAsNode: false
+#   enableCookieEncryption: true
+#   enableNodeOptionsEnvironmentVariable: false
+#   enableNodeCliInspectArguments: false
+#   enableEmbeddedAsarIntegrityValidation: true
+#   onlyLoadAppFromAsar: true
+#   grantFileProtocolExtraPrivileges: false

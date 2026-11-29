@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; font-src 'self' data: https://fonts.bunny.net; img-src 'self' data: blob: https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com https://*.ggpht.com https://*.googleusercontent.com https://cdn.discordapp.com http://localhost:* http://127.0.0.1:*; media-src 'self' data: blob: http://127.0.0.1:*"
+    />
+    <title>HypeMyStream</title>
+    <style>
+      /*
+       * Pre-React boot splash. Inlined so it paints on the very first frame —
+       * before the bundled stylesheet loads (dev injects CSS via JS) and before
+       * React mounts. React clears #root on mount and AppLoadingSkeleton (the
+       * Quiet boot screen, launcher/system/screens.tsx) takes over on the same
+       * dark frame: its background, 64px caption strip and wordmark colours.
+       */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #141518;
+      }
+      .app-boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        background: #141518;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+      }
+      .app-boot__bar {
+        height: 64px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        padding-left: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #b4b7be;
+        -webkit-app-region: drag;
+      }
+      .app-boot__body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+      .app-boot__spinner {
+        width: 34px;
+        height: 34px;
+        border: 3px solid rgba(240, 138, 36, 0.25);
+        border-top-color: #f08a24;
+        border-radius: 50%;
+        animation: app-boot-spin 0.7s linear infinite;
+      }
+      .app-boot__caption {
+        font-size: 13px;
+        color: #80848e;
+      }
+      @keyframes app-boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-boot__spinner {
+          animation-duration: 1.6s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="app-boot">
+        <div class="app-boot__bar">HypeMyStream</div>
+        <div class="app-boot__body">
+          <div class="app-boot__spinner"></div>
+          <div class="app-boot__caption">Loading…</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1014 @@
+{
+  "protocolVersion": 3,
+  "defaultTarget": "streamer",
+  "events": {
+    "give_max_ammo": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "insta_kill": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "double_points": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "nuke": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "carpenter": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "fire_sale": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "death_machine": {
+      "arguments": []
+    },
+    "damage_player": {
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Damage",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 500,
+          "step": 1
+        }
+      ]
+    },
+    "critical_health": {
+      "arguments": []
+    },
+    "down_player": {
+      "fixedTarget": "streamer",
+      "arguments": []
+    },
+    "temporary_invulnerability": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "regeneration_boost": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "health_per_second",
+          "label": "Health per second",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 200,
+          "step": 10
+        }
+      ]
+    },
+    "heal_full": {
+      "arguments": []
+    },
+    "heal_everyone": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "revive": {
+      "arguments": []
+    },
+    "take_current_weapon": {
+      "arguments": []
+    },
+    "refill_current_weapon": {
+      "arguments": []
+    },
+    "empty_current_weapon": {
+      "arguments": []
+    },
+    "force_reload": {
+      "arguments": []
+    },
+    "pack_current_weapon": {
+      "arguments": []
+    },
+    "repack_current_weapon": {
+      "arguments": []
+    },
+    "give_random_pap_weapon": {
+      "arguments": []
+    },
+    "replace_every_weapon": {
+      "arguments": []
+    },
+    "swap_weapons_between_players": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "give_temporary_wonder_weapon": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "give_grenades": {
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Grenades",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 10,
+          "step": 1
+        }
+      ]
+    },
+    "give_monkey_bombs": {
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Monkey Bombs",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 5,
+          "step": 1
+        }
+      ]
+    },
+    "repair_player_shield": {
+      "arguments": []
+    },
+    "remove_equipment": {
+      "arguments": []
+    },
+    "give_random_item": {
+      "fixedTarget": "streamer",
+      "arguments": []
+    },
+    "remove_ammo": {
+      "arguments": []
+    },
+    "give_random_perk": {
+      "arguments": []
+    },
+    "remove_random_perk": {
+      "arguments": []
+    },
+    "remove_all_perks": {
+      "arguments": []
+    },
+    "give_all_perks": {
+      "arguments": []
+    },
+    "give_juggernog": {
+      "arguments": []
+    },
+    "give_speed_cola": {
+      "arguments": []
+    },
+    "give_double_tap": {
+      "arguments": []
+    },
+    "give_quick_revive": {
+      "arguments": []
+    },
+    "give_stamin_up": {
+      "arguments": []
+    },
+    "give_mule_kick": {
+      "arguments": []
+    },
+    "give_widows_wine": {
+      "arguments": []
+    },
+    "give_deadshot": {
+      "arguments": []
+    },
+    "give_electric_cherry": {
+      "arguments": []
+    },
+    "spawn_horde": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 1,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_walkers": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 1,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_runners": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 1,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_sprinters": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 1,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_crawlers": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 1,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_ambush": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "minimum_distance",
+          "label": "Distance from streamer",
+          "default": 512,
+          "minimum": 256,
+          "maximum": 2048,
+          "step": 64
+        }
+      ]
+    },
+    "spawn_horde_at_spawners": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 4,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_walkers_at_spawners": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 4,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_runners_at_spawners": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 4,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_sprinters_at_spawners": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to spawn",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "step": 1
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 4,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_map_tier_1": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Enemies to spawn",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 6,
+          "step": 1
+        },
+        {
+          "name": "health_percent",
+          "label": "Health scale (%)",
+          "default": 100,
+          "minimum": 25,
+          "maximum": 1000,
+          "step": 25
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 1,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_map_tier_2": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Enemies to spawn",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 3,
+          "step": 1
+        },
+        {
+          "name": "health_percent",
+          "label": "Health scale (%)",
+          "default": 100,
+          "minimum": 25,
+          "maximum": 1000,
+          "step": 25
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 2,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "spawn_map_tier_3": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Bosses to spawn",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 2,
+          "step": 1
+        },
+        {
+          "name": "health_percent",
+          "label": "Health scale (%)",
+          "default": 100,
+          "minimum": 25,
+          "maximum": 1000,
+          "step": 25
+        },
+        {
+          "name": "placement",
+          "label": "Where they appear",
+          "default": 2,
+          "options": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "cancel_pending_spawns": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "kill_nearest_zombie": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "kill_random_zombie": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "kill_all_zombies": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "damage_all_zombies": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Damage",
+          "default": 500,
+          "minimum": 1,
+          "maximum": 100000,
+          "step": 1
+        }
+      ]
+    },
+    "zombies_walk": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "zombies_run": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "zombies_sprint": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "zombies_ignore_streamer": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "zombies_target_streamer": {
+      "fixedTarget": "streamer",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "distract_zombies": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "friendly_zombie": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to turn",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 5,
+          "step": 1
+        }
+      ]
+    },
+    "leave_one_zombie": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "freeze_zombies": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "slow_zombies": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "give_points": {
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Amount",
+          "default": 500,
+          "minimum": 10,
+          "maximum": 5000,
+          "step": 10
+        }
+      ]
+    },
+    "take_points": {
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Amount",
+          "default": 500,
+          "minimum": 10,
+          "maximum": 5000,
+          "step": 10
+        }
+      ]
+    },
+    "bonus_points": {
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Amount",
+          "default": 500,
+          "minimum": 100,
+          "maximum": 5000,
+          "step": 100
+        }
+      ]
+    },
+    "set_points_zero": {
+      "arguments": []
+    },
+    "double_current_points": {
+      "arguments": []
+    },
+    "halve_current_points": {
+      "arguments": []
+    },
+    "give_points_poorest": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Amount",
+          "default": 500,
+          "minimum": 10,
+          "maximum": 5000,
+          "step": 10
+        }
+      ]
+    },
+    "balance_points": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "transfer_streamer_points": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "amount",
+          "label": "Maximum to transfer",
+          "default": 500,
+          "minimum": 10,
+          "maximum": 5000,
+          "step": 10
+        }
+      ]
+    },
+    "random_points": {
+      "arguments": [
+        {
+          "name": "minimum",
+          "label": "Lowest amount",
+          "default": 100,
+          "minimum": 0,
+          "maximum": 5000,
+          "step": 10
+        },
+        {
+          "name": "maximum",
+          "label": "Highest amount",
+          "default": 1000,
+          "minimum": 0,
+          "maximum": 5000,
+          "step": 10
+        }
+      ],
+      "argumentOrder": "ascending"
+    },
+    "player_speed_fast": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "percent",
+          "label": "Movement speed (%)",
+          "default": 150,
+          "minimum": 110,
+          "maximum": 300,
+          "step": 10
+        }
+      ]
+    },
+    "player_speed_slow": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "percent",
+          "label": "Movement speed (%)",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 90,
+          "step": 10
+        }
+      ]
+    },
+    "high_jump": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "percent",
+          "label": "Jump height (%)",
+          "default": 200,
+          "minimum": 110,
+          "maximum": 400,
+          "step": 10
+        }
+      ]
+    },
+    "low_jump": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "percent",
+          "label": "Jump height (%)",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 90,
+          "step": 10
+        }
+      ]
+    },
+    "low_gravity": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "percent",
+          "label": "Gravity (%)",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 90,
+          "step": 10
+        }
+      ]
+    },
+    "disable_sprint": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "unlimited_sprint": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "disable_jumping": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "faster_reload": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "slower_reload": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "faster_weapon_switching": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "melee_damage_boost": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        },
+        {
+          "name": "percent",
+          "label": "Melee damage (%)",
+          "default": 300,
+          "minimum": 150,
+          "maximum": 1000,
+          "step": 50
+        }
+      ]
+    },
+    "infinite_ammo": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "unlimited_grenades": {
+      "arguments": [
+        {
+          "name": "duration",
+          "label": "Duration (seconds)",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "step": 5
+        }
+      ]
+    },
+    "end_current_round": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "add_round_zombies": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to add",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 24,
+          "step": 1
+        }
+      ]
+    },
+    "remove_round_zombies": {
+      "fixedTarget": "all",
+      "arguments": [
+        {
+          "name": "count",
+          "label": "Zombies to remove",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 24,
+          "step": 1
+        }
+      ]
+    },
+    "open_nearest_door": {
+      "fixedTarget": "streamer",
+      "arguments": []
+    },
+    "open_random_door": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "open_all_doors": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "turn_power_on": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "activate_pack_a_punch": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "move_mystery_box": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "free_mystery_box_spin": {
+      "fixedTarget": "streamer",
+      "arguments": []
+    },
+    "repair_all_shields": {
+      "fixedTarget": "all",
+      "arguments": []
+    },
+    "activate_all_traps": {
+      "fixedTarget": "all",
+      "arguments": []
+    }
+  }
+}

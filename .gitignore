@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+release/
+*.tsbuildinfo
+apps/desktop/native/keyboard/build/
+
+# Mod packages are GitHub release assets (mods-v1), never committed.
+*.zip
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Screenshots and reports from the verify scripts (npm run test:local / test:obs)
+test-artifacts/
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Local tool settings
+.claude/settings.local.json

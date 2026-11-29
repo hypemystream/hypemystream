@@ -1,0 +1,555 @@
+import type { Command, Field, GameManifest, HandlerSource, Verify } from "../src/schema";
+
+const MOD_PATH = "games/unity/Get To Work/src/EmbeddedServer.Mod/EffectModule.cs";
+
+const handlerSource = (prefix: string): HandlerSource => ({
+  path: MOD_PATH,
+  prefix: `${prefix}/`,
+  pattern: `RegisterCommand\\("\\/api\\/${prefix}\\/([^"]+)"`,
+});
+
+const strengthField: Field = {
+  name: "strength",
+  label: "Strength",
+  type: "select",
+  defaultValue: "medium",
+  exampleValue: "high",
+  options: [
+    { label: "Low", value: "low" },
+    { label: "Medium", value: "medium" },
+    { label: "High", value: "high" },
+    { label: "Ultra", value: "ultra" },
+  ],
+};
+
+const durationField: Field = {
+  name: "duration",
+  label: "Duration (seconds)",
+  type: "number",
+  defaultValue: "6",
+  exampleValue: "4",
+  minimum: 1.5,
+  maximum: 10,
+  step: 0.5,
+};
+
+const shortDurationField: Field = {
+  ...durationField,
+  defaultValue: "3",
+  exampleValue: "2.5",
+};
+
+const hatDurationField: Field = {
+  ...durationField,
+  defaultValue: "8",
+  exampleValue: "4",
+};
+
+const dryRunField: Field = {
+  name: "dryRun",
+  label: "Dry run",
+  type: "boolean",
+  defaultValue: "false",
+  exampleValue: "true",
+};
+
+// Shown on the in-game work-order overlay next to the effect.
+const attributionField: Field = {
+  name: "attribution",
+  label: "Viewer attribution",
+  type: "select",
+  defaultValue: "{nickname}",
+  exampleValue: "TestViewer",
+  options: [
+    { label: "Display name", value: "{nickname}" },
+    { label: "@username", value: "@{username}" },
+    { label: "Hidden", value: "hidden" },
+  ],
+  ui: { control: "segmented" },
+};
+
+const propFields: Field[] = [
+  {
+    name: "from",
+    label: "Thrown from",
+    type: "select",
+    defaultValue: "random",
+    exampleValue: "left",
+    options: [
+      { label: "Random", value: "random" },
+      { label: "Left", value: "left" },
+      { label: "Right", value: "right" },
+      { label: "Front", value: "front" },
+      { label: "Behind", value: "behind" },
+      { label: "Above", value: "above" },
+    ],
+  },
+  {
+    name: "impact",
+    label: "Impact",
+    type: "select",
+    defaultValue: "visual",
+    exampleValue: "visual",
+    options: [
+      { label: "Visual only", value: "visual" },
+      { label: "Nudge", value: "nudge" },
+      { label: "Ragdoll", value: "ragdoll" },
+    ],
+  },
+  {
+    name: "count",
+    label: "Prop count",
+    type: "number",
+    defaultValue: "1",
+    exampleValue: "1",
+    minimum: 1,
+    maximum: 10,
+    step: 1,
+  },
+  strengthField,
+];
+
+function propVerification(prop: string): Verify {
+  return {
+    kind: "state-diff",
+    settleMs: 350,
+    assert: `after.lastThrownProp === "${prop}" && after.lastPropImpact === "visual" &&
+      Number(after.propsThrown) > Number(before.propsThrown) && Number(after.activeThrownProps) > 0 &&
+      Number(after.propNudges) === Number(before.propNudges) &&
+      Number(after.propRagdolls) === Number(before.propRagdolls)`,
+  };
+}
+
+function command(
+  code: string,
+  name: string,
+  description: string,
+  category: string,
+  fields: Field[],
+  verify: Verify,
+  intent: NonNullable<Command["design"]>["intent"],
+  intensity: NonNullable<Command["design"]>["intensity"],
+  streamerSensitive = false,
+): Command {
+  return {
+    code,
+    name,
+    description,
+    category,
+    fields: [...fields, attributionField],
+    enabled: true,
+    verify,
+    design: {
+      intent,
+      intensity,
+      viewerFacing: description,
+      streamerSensitive,
+    },
+  };
+}
+
+const manifest: GameManifest = {
+  manifestVersion: 1,
+  slug: "get-to-work",
+  gameId: "game-get-to-work",
+  name: "Get To Work",
+  engine: "unity",
+  steamAppId: "2706170",
+  mod: {
+    port: 6099,
+    pathPrefix: "/api",
+    hmacRequired: true,
+    stagingAutopublish: true,
+    handlerSources: [
+      handlerSource("chaos"),
+      handlerSource("movement"),
+      handlerSource("time"),
+      handlerSource("physics"),
+      handlerSource("camera"),
+      handlerSource("checkpoint"),
+      handlerSource("controls"),
+      handlerSource("visual"),
+      handlerSource("cosmetic"),
+      handlerSource("props"),
+    ],
+  },
+  footprint: {
+    archetype: "self-contained",
+    ownedFolder: "BepInEx/plugins/EmbeddedServer",
+    sharedRuntime: "bepinex",
+  },
+  desktop: {
+    detector: "steam:2706170",
+    ipcChannels: ["get-to-work:status"],
+  },
+  commands: [
+    command(
+      "props/throw-cone",
+      "Throw Cone",
+      "Throw traffic cones at the worker with optional knockback or ragdoll.",
+      "Props",
+      propFields,
+      propVerification("cone"),
+      "chaos",
+      "medium",
+      true,
+    ),
+    command(
+      "props/throw-ball",
+      "Throw Ball",
+      "Throw orange balls at the worker with optional knockback or ragdoll.",
+      "Props",
+      propFields,
+      propVerification("ball"),
+      "chaos",
+      "medium",
+      true,
+    ),
+    command(
+      "props/throw-bin",
+      "Throw Bin",
+      "Throw rubbish bins at the worker with optional knockback or ragdoll.",
+      "Props",
+      propFields,
+      propVerification("bin"),
+      "chaos",
+      "medium",
+      true,
+    ),
+    command(
+      "chaos/ragdoll",
+      "Ragdoll",
+      "Fold the office worker into a recoverable ragdoll.",
+      "Chaos",
+      [],
+      { kind: "state-diff", settleMs: 250, assert: 'after.isRagdoll === "true"' },
+      "chaos",
+      "medium",
+    ),
+    command(
+      "movement/launch-up",
+      "Launch Up",
+      "Fire the worker vertically off the current ramp.",
+      "Movement",
+      [strengthField],
+      {
+        kind: "state-diff",
+        settleMs: 150,
+        assert: "Number(after.upVelocity) > Number(before.upVelocity)",
+      },
+      "chaos",
+      "high",
+      true,
+    ),
+    command(
+      "movement/spinout",
+      "Spinout",
+      "Force the worker into a fast circular skid.",
+      "Movement",
+      [strengthField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.spinoutActive === "true" && Number(after.spinoutRotations) >= 1',
+      },
+      "chaos",
+      "medium",
+    ),
+    command(
+      "movement/push-left",
+      "Push Left",
+      "Shove the worker left relative to the camera.",
+      "Movement",
+      [strengthField],
+      {
+        kind: "state-diff",
+        settleMs: 150,
+        assert: 'after.lastPushDirection === "left" && after.lastCommandResult === "ok"',
+      },
+      "hinder",
+      "medium",
+    ),
+    command(
+      "movement/push-right",
+      "Push Right",
+      "Shove the worker right relative to the camera.",
+      "Movement",
+      [strengthField],
+      {
+        kind: "state-diff",
+        settleMs: 150,
+        assert: 'after.lastPushDirection === "right" && after.lastCommandResult === "ok"',
+      },
+      "hinder",
+      "medium",
+    ),
+    command(
+      "time/slow-motion",
+      "Slow Motion",
+      "Drop the entire run into dramatic slow motion.",
+      "Time",
+      [strengthField, durationField],
+      { kind: "state-diff", settleMs: 250, assert: 'after.slowMotionActive === "true"' },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "physics/bouncy",
+      "Bouncy",
+      "Make every contact rebound like a rubber ball.",
+      "Physics",
+      [strengthField, durationField],
+      { kind: "state-diff", settleMs: 250, assert: 'after.bouncyActive === "true"' },
+      "chaos",
+      "medium",
+    ),
+    command(
+      "physics/low-gravity",
+      "Low Gravity",
+      "Make falls floaty and momentum harder to judge.",
+      "Physics",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.lowGravityActive === "true" && Number(after.lowGravityFactor) < 1',
+      },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "physics/ice-mode",
+      "Icy Mode",
+      "Remove grip and weaken braking and steering.",
+      "Physics",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: "Number(after.iceActivationCount) > Number(before.iceActivationCount)",
+      },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "controls/brake-lock",
+      "Brake Lock",
+      "Seize the controls and brake the worker hard.",
+      "Controls",
+      [shortDurationField],
+      {
+        kind: "state-diff",
+        settleMs: 200,
+        assert: 'after.brakeLockActive === "true" && after.isFreezeControls === "true"',
+      },
+      "hinder",
+      "high",
+      true,
+    ),
+    command(
+      "camera/upside-down",
+      "Upside Down",
+      "Roll the entire game view upside down.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.cameraRollActive === "true" && after.cameraRollMode === "fixed"',
+      },
+      "hinder",
+      "high",
+      true,
+    ),
+    command(
+      "camera/spin",
+      "Camera Spin",
+      "Spin the whole camera through repeated rolls.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.cameraRollActive === "true" && after.cameraRollMode === "spin"',
+      },
+      "chaos",
+      "high",
+      true,
+    ),
+    command(
+      "camera/wobble",
+      "Camera Wobble",
+      "Rock the camera from side to side.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.cameraRollActive === "true" && after.cameraRollMode === "wobble"',
+      },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "camera/turn-around",
+      "Turn Around",
+      "Snap the camera around the worker.",
+      "Camera",
+      [strengthField],
+      {
+        kind: "state-diff",
+        settleMs: 150,
+        assert: "Number(after.lastCameraTurnDegrees) > 0",
+      },
+      "hinder",
+      "medium",
+    ),
+    command(
+      "camera/close-up",
+      "Close Up",
+      "Pull the camera extremely close to the worker.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.cameraDistanceActive === "true" && after.cameraDistanceMode === "close-up"',
+      },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "camera/long-shot",
+      "Long Shot",
+      "Pull the camera far away from the worker.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.cameraDistanceActive === "true" && after.cameraDistanceMode === "long-shot"',
+      },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "camera/fisheye",
+      "Fisheye",
+      "Widen the view into an exaggerated fisheye lens.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: "Number(after.cameraFisheyeCount) > Number(before.cameraFisheyeCount)",
+      },
+      "cosmetic",
+      "low",
+    ),
+    command(
+      "camera/tunnel-vision",
+      "Tunnel Vision",
+      "Narrow the field of view into tunnel vision.",
+      "Camera",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: "Number(after.cameraTunnelVisionCount) > Number(before.cameraTunnelVisionCount)",
+      },
+      "hinder",
+      "medium",
+    ),
+    command(
+      "checkpoint/restart",
+      "Restart Checkpoint",
+      "Restart from the currently active checkpoint.",
+      "Checkpoint",
+      [dryRunField],
+      {
+        kind: "state-diff",
+        settleMs: 200,
+        assert: 'after.lastCheckpointAction === "restart:dry-run" && after.lastCommandResult === "dry-run"',
+      },
+      "challenge",
+      "medium",
+    ),
+    command(
+      "checkpoint/previous",
+      "Previous Checkpoint",
+      "Return to the previous checkpoint already reached.",
+      "Checkpoint",
+      [dryRunField],
+      {
+        kind: "state-diff",
+        settleMs: 200,
+        assert:
+          'String(after.lastCheckpointAction).startsWith("previous:dry-run") && String(after.lastCommandResult).startsWith("dry-run")',
+      },
+      "hinder",
+      "high",
+      true,
+    ),
+    command(
+      "checkpoint/next",
+      "Next Checkpoint",
+      "Move to the next checkpoint in the course.",
+      "Checkpoint",
+      [dryRunField],
+      {
+        kind: "state-diff",
+        settleMs: 200,
+        assert:
+          'String(after.lastCheckpointAction).startsWith("next:dry-run") && String(after.lastCommandResult).startsWith("dry-run")',
+      },
+      "help",
+      "high",
+      true,
+    ),
+    command(
+      "checkpoint/full-reset",
+      "Full Game Reset",
+      "Clear reached checkpoints and return to the course start.",
+      "Checkpoint",
+      [dryRunField],
+      {
+        kind: "state-diff",
+        settleMs: 200,
+        assert: 'after.lastCheckpointAction === "full-reset:dry-run" && after.lastCommandResult === "dry-run"',
+      },
+      "hinder",
+      "high",
+      true,
+    ),
+    command(
+      "visual/glow",
+      "Glow",
+      "Wrap the worker in a pulsing cyan outline.",
+      "Cosmetic",
+      [strengthField, durationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.glowActive === "true" && Number(after.glowWidth) > 0',
+      },
+      "cosmetic",
+      "low",
+    ),
+    command(
+      "cosmetic/dunce-hat",
+      "Dunce Hat",
+      "Put a shipped dunce hat on the office worker.",
+      "Cosmetic",
+      [strengthField, hatDurationField],
+      {
+        kind: "state-diff",
+        settleMs: 250,
+        assert: 'after.dunceHatActive === "true" && Number(after.dunceHatIndex) > 0',
+      },
+      "social",
+      "low",
+    ),
+  ],
+};
+
+export default manifest;

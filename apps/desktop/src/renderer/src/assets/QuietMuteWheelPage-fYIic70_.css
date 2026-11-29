@@ -1,0 +1,1469 @@
+/* Quiet Launcher: the Mute Wheel page (QuietMuteWheelPage, flag `desktop.quiet-launcher`). Same visual system as the
+   banner and Overlays pages (ql-* tokens, Inter, one orange accent, glass panels). One screen at every window size from
+   1100×720 up: the page never scrolls; the editor's tab body scrolls inside itself with a thin hover-only scrollbar.
+   Sizes come from the page's own box (container `qmu`). Every rule is scoped under .qmu, .qmu-sheet or .qmu-guide. */
+
+.qmu {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container: qmu / size;
+  color: var(--ql-text);
+  background: var(--ql-page);
+  --qmu-pad: clamp(16px, 1.25cqw, 24px);
+  --qmu-g: clamp(10px, 1.35cqh, 14px);
+  --qmu-r: 16px;
+  --qmu-glass: rgba(19, 20, 24, 0.86);
+  --qmu-hair: rgba(255, 255, 255, 0.075);
+  --qmu-field: rgba(10, 11, 13, 0.55);
+  --qmu-editW: clamp(392px, 33cqw, 560px);
+}
+.qmu *,
+.qmu *::before,
+.qmu *::after,
+.qmu-sheet *,
+.qmu-guide * {
+  box-sizing: border-box;
+}
+:where(.qmu, .qmu-sheet, .qmu-guide) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.qmu, .qmu-sheet, .qmu-guide) button:disabled {
+  cursor: default;
+}
+:where(.qmu, .qmu-sheet) fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.qmu :focus-visible,
+.qmu-sheet :focus-visible {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+.qmu-i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qmu-i--fill {
+  fill: currentColor;
+  stroke: none;
+}
+.qmu-sp,
+.qmu-sec-sp {
+  flex: 1;
+}
+/* A native radio whose whole tile (its <label>) stands for it: focusable and announced, never drawn. */
+.qmu-rin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qmu-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 18% 0%, rgba(240, 138, 36, 0.09), transparent 70%),
+    radial-gradient(50% 45% at 92% 8%, rgba(91, 91, 214, 0.08), transparent 70%);
+}
+
+/* ── Buttons, switch, chips ─────────────────────────────────────────────────────────────────────────── */
+.qmu-btn,
+.qmu-sheet .qmu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.qmu .qmu-btn--sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  gap: 6px;
+}
+.qmu .qmu-btn--sm .qmu-i {
+  width: 16px;
+  height: 16px;
+}
+.qmu .qmu-btn--sec {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ql-border-strong);
+}
+.qmu .qmu-btn--sec:hover:not(:disabled) {
+  background: var(--ql-hover);
+}
+.qmu .qmu-btn--pri {
+  background: var(--ql-accent);
+  color: var(--ql-on-accent);
+  box-shadow:
+    0 6px 14px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.qmu .qmu-btn--pri:hover:not(:disabled) {
+  background: var(--ql-accent-hover);
+}
+.qmu .qmu-btn--ghost {
+  color: var(--ql-text-2);
+}
+.qmu .qmu-btn--ghost:hover:not(:disabled) {
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+.qmu .qmu-btn:disabled {
+  opacity: 0.5;
+}
+.qmu .qmu-iconbtn,
+.qmu-sheet .qmu-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 8px;
+  color: var(--ql-text-2);
+}
+.qmu .qmu-iconbtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ql-text);
+}
+.qmu .qmu-iconbtn:disabled {
+  opacity: 0.35;
+}
+.qmu .qmu-iconbtn .qmu-i {
+  width: 16px;
+  height: 16px;
+}
+.qmu .qmu-iconbtn--lg {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ql-border-strong);
+}
+.qmu .qmu-iconbtn--lg .qmu-i {
+  width: 18px;
+  height: 18px;
+}
+
+.qmu .qmu-tg {
+  display: block;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  position: relative;
+  flex: none;
+  border: 1.5px solid #7d828c;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.qmu .qmu-tg::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #b4b7be;
+  transition: left 0.15s;
+}
+.qmu .qmu-tg[aria-checked="true"] {
+  background: #e4e5e8;
+  border-color: #e4e5e8;
+}
+.qmu .qmu-tg[aria-checked="true"]::after {
+  left: 19px;
+  background: #18191c;
+}
+.qmu .qmu-tg:disabled {
+  opacity: 0.4;
+}
+
+.qmu .qmu-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: #7d828c;
+}
+.qmu .qmu-dot.is-on {
+  background: var(--ql-success);
+}
+.qmu .qmu-dot.is-warn {
+  background: var(--ql-warning);
+}
+.qmu .qmu-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  min-width: 0;
+  padding: 0 10px 0 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+.qmu .qmu-chip .qmu-i {
+  width: 14px;
+  height: 14px;
+}
+.qmu .qmu-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ql-text);
+}
+.qmu .qmu-spin {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--ql-text-2);
+  animation: qmu-spin 0.9s linear infinite;
+}
+@keyframes qmu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Studio frame ───────────────────────────────────────────────────────────────────────────────────── */
+.qmu-studio {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qmu-g);
+  padding: var(--qmu-g) var(--qmu-pad) var(--qmu-pad);
+}
+.qmu-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 40px;
+}
+.qmu-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px 0 9px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  flex: none;
+  background: rgba(14, 15, 18, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.qmu-back:hover {
+  background: rgba(30, 31, 36, 0.8);
+}
+.qmu-emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  color: var(--ql-accent-text);
+  background: rgba(240, 138, 36, 0.12);
+  border: 1px solid rgba(245, 165, 90, 0.28);
+}
+.qmu-head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.qmu-sub {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ql-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qmu-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  white-space: nowrap;
+}
+.qmu-saved .qmu-i {
+  width: 15px;
+  height: 15px;
+  color: var(--ql-success);
+}
+.qmu-onoff {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 8px 0 13px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.qmu-onoff.is-off {
+  color: var(--ql-text-2);
+}
+
+.qmu-band {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(19, 20, 24, 0.7);
+  border: 1px solid var(--qmu-hair);
+}
+.qmu-chip.is-warn {
+  color: var(--ql-text);
+}
+.qmu-band-hint {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qmu .qmu-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qmu-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--qmu-g);
+  grid-template-columns: minmax(0, 1fr) var(--qmu-editW);
+  grid-template-rows: minmax(0, 1fr);
+}
+.qmu-body--one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.qmu-pnl {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--qmu-hair);
+  border-radius: var(--qmu-r);
+  background: linear-gradient(180deg, rgba(28, 29, 34, 0.86) 0, var(--qmu-glass) 140px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 30px 70px -26px rgba(0, 0, 0, 0.8);
+}
+.qmu-errpnl {
+  justify-content: center;
+}
+
+/* ── Preview ────────────────────────────────────────────────────────────────────────────────────────── */
+.qmu-prev {
+  padding: 12px;
+  gap: 12px;
+}
+.qmu-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  container: qmucv / size;
+  background:
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.025) 75%
+    ),
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.025) 75%
+    ), radial-gradient(90% 80% at 50% 40%, #23252b, #121316);
+  background-size:
+    24px 24px,
+    24px 24px,
+    auto;
+  background-position:
+    0 0,
+    12px 12px,
+    0 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.qmu-frame {
+  position: relative;
+  width: min(calc(100cqw - 40px), calc((100cqh - 40px) * var(--qmu-ar)));
+  aspect-ratio: var(--qmu-ar);
+  border-radius: 8px;
+  outline: 1px dashed rgba(255, 255, 255, 0.22);
+  outline-offset: 0;
+}
+.qmu-stage {
+  position: absolute;
+  inset: 0;
+}
+.qmu-idle {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ql-text-3);
+  pointer-events: none;
+}
+.qmu-idle span:first-child {
+  color: var(--ql-text-2);
+  font-weight: 600;
+}
+.qmu-size {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--ql-text-3);
+}
+.qmu-tests {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+/* "Also show tests on my overlay": the switch row under the Test buttons (is-on = relaying, is-warn = live). */
+.qmu-ovl {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 12px 8px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.qmu-ovl.is-on {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.qmu-ovl.is-warn {
+  background: color-mix(in srgb, var(--ql-warning) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ql-warning) 40%, transparent);
+}
+.qmu-ovl-t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.qmu-ovl-h {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ql-text);
+}
+.qmu-ovl-d {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ql-text-3);
+}
+.qmu-ovl.is-warn .qmu-ovl-d {
+  color: var(--ql-text);
+}
+.qmu-ovl-only {
+  flex: none;
+  margin: 0;
+  padding: 0 2px;
+}
+.qmu-mutenote {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ql-text-2);
+}
+.qmu-mutenote .qmu-i {
+  width: 16px;
+  height: 16px;
+  color: var(--ql-accent-text);
+}
+.qmu-live {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 8px 7px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+}
+.qmu-live.is-live {
+  background: rgba(111, 211, 154, 0.06);
+  border-color: rgba(111, 211, 154, 0.22);
+}
+.qmu-live > * {
+  flex: none;
+}
+.qmu-live > .qmu-sp {
+  flex: 1;
+}
+.qmu-live > .qmu-live-w {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qmu-live-w {
+  min-width: 0;
+  color: var(--ql-text-2);
+  font-weight: 500;
+}
+.qmu-live.is-live .qmu-live-w {
+  color: var(--ql-text);
+}
+.qmu-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.qmu-clock-t {
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.qmu-clock-bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+.qmu-clock-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ql-accent);
+  transition: width 0.25s linear;
+}
+
+/* ── Editor ─────────────────────────────────────────────────────────────────────────────────────────── */
+.qmu-tabs {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  margin: 12px 12px 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.qmu .qmu-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+}
+.qmu .qmu-tab:hover {
+  color: var(--ql-text);
+}
+.qmu .qmu-tab.is-on {
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.qmu-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.qmu-scroll:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.qmu-tabbody {
+  display: flex;
+  flex-direction: column;
+}
+.qmu-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--qmu-hair);
+}
+.qmu-sec:last-child {
+  border-bottom: 0;
+}
+.qmu-sec-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.qmu-sec-h h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.qmu-sec-h > span:not(.qmu-count):not(.qmu-sec-sp) {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ql-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qmu .qmu-lede,
+.qmu-sheet .qmu-lede {
+  margin: -4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ql-text-3);
+}
+.qmu .qmu-lab,
+.qmu-sheet .qmu-lab,
+.qmu-guide .qmu-lab {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+}
+.qmu .qmu-hint,
+.qmu-sheet .qmu-hint,
+.qmu-guide .qmu-hint {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ql-text-3);
+}
+.qmu .qmu-warn {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ql-warning);
+}
+.qmu .qmu-input,
+.qmu-sheet .qmu-input {
+  height: 34px;
+  min-width: 0;
+  width: 100%;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--qmu-field, rgba(10, 11, 13, 0.55));
+  border: 1px solid var(--ql-border-strong);
+  color: var(--ql-text);
+  font: inherit;
+  font-size: 14px;
+}
+.qmu .qmu-input::placeholder {
+  color: var(--ql-text-3);
+}
+.qmu .qmu-input:focus,
+.qmu-sheet .qmu-input:focus {
+  outline: none;
+  border-color: var(--ql-accent);
+}
+.qmu .qmu-num,
+.qmu-sheet .qmu-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.qmu .qmu-num::-webkit-inner-spin-button,
+.qmu-sheet .qmu-num::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
+
+/* Design gallery */
+.qmu-gal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.qmu-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.qmu-tile:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.qmu-tile.is-on {
+  border-color: var(--ql-accent);
+  box-shadow: 0 0 0 1px var(--ql-accent);
+}
+.qmu-tile:has(.qmu-rin:focus-visible) {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+.qmu-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(90% 90% at 50% 40%, #262830, #131417);
+  pointer-events: none;
+}
+.qmu-thumb-stage {
+  position: absolute;
+  inset: 6px;
+}
+.qmu-tile-n {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.qmu-tile-n .qmu-i {
+  width: 15px;
+  height: 15px;
+  color: var(--ql-accent-text);
+}
+
+.qmu-gal + .qmu-hint {
+  margin: 8px 0 0;
+}
+
+/* Lucky themes (the same swatches as the Lucky widgets' style panel) */
+.qmu-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qmu-theme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.15s;
+}
+.qmu-theme:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.qmu-theme.is-on {
+  border-color: var(--ql-accent);
+  box-shadow: 0 0 0 1px var(--ql-accent);
+}
+.qmu-theme:has(.qmu-rin:focus-visible) {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+.qmu-theme-chip {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.qmu-theme-n {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qmu-accent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qmu-linkbtn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ql-accent-text);
+  cursor: pointer;
+}
+.qmu-sw.is-fixed {
+  cursor: default;
+}
+
+/* Colours */
+.qmu-colors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.qmu-color {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+.qmu-color-l {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qmu-color-v {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ql-text-3);
+}
+.qmu .qmu-sw {
+  position: relative;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.qmu .qmu-sw input {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+.qmu .qmu-sw:has(input:focus-visible) {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+.qmu .qmu-sw--sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+.qmu .qmu-sw--add {
+  display: inline-grid;
+  place-items: center;
+  color: var(--ql-text-2);
+  background: rgba(255, 255, 255, 0.05);
+}
+.qmu .qmu-sw--add .qmu-i {
+  width: 14px;
+  height: 14px;
+}
+.qmu-pal {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.qmu-pal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Ranges */
+.qmu-range {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qmu-range-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qmu-range-v {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-text);
+}
+.qmu .qmu-range input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.qmu .qmu-range input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ql-accent) var(--qmu-fill), rgba(255, 255, 255, 0.12) var(--qmu-fill));
+}
+.qmu .qmu-range input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.qmu-row2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.qmu-row2 .qmu-lab {
+  flex: 1;
+}
+.qmu .qmu-sel {
+  min-width: 190px;
+}
+.qmu-fontsample {
+  margin: -2px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.qmu-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.qmu-seg-o {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+  cursor: pointer;
+}
+.qmu-seg-o.is-on {
+  color: var(--ql-text);
+  background: rgba(255, 255, 255, 0.1);
+}
+.qmu-seg-o:has(.qmu-rin:focus-visible) {
+  outline: 2px solid var(--ql-accent);
+}
+.qmu-word {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.qmu-swrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.qmu-swrow-tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Wheels */
+.qmu-seghead,
+.qmu-seg-row {
+  display: grid;
+  grid-template-columns: 24px minmax(64px, 1fr) 62px 100px auto;
+  align-items: center;
+  gap: 6px;
+}
+.qmu-seghead {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ql-text-3);
+  padding: 0 2px;
+}
+.qmu-segs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qmu-seg-row {
+  padding: 5px 4px 5px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.qmu-seg-row.is-zero {
+  opacity: 0.7;
+}
+.qmu-odds {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+.qmu-pct {
+  font-size: 12px;
+  font-weight: 650;
+  text-align: right;
+  color: var(--ql-accent-text);
+}
+.qmu-segact {
+  display: inline-flex;
+  gap: 0;
+}
+.qmu-segact .qmu-iconbtn {
+  width: 24px;
+}
+.qmu-seg-row .qmu-num {
+  padding: 0 6px;
+}
+
+/* Triggers */
+.qmu-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ql-text-3);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+.qmu-empty strong {
+  font-size: 14px;
+  color: var(--ql-text);
+}
+.qmu-empty-ic {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--ql-accent-text);
+  background: rgba(240, 138, 36, 0.1);
+}
+.qmu-trigs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qmu-trig {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.qmu-trig.is-off .qmu-trig-tx {
+  opacity: 0.6;
+}
+.qmu-trig-ic {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ql-text-2);
+}
+.qmu-trig-tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.qmu-trig-n {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qmu-trig-m {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ql-text-3);
+  min-width: 0;
+}
+.qmu-warnw {
+  color: var(--ql-warning);
+}
+.qmu .qmu-act,
+.qmu-sheet .qmu-act {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.qmu .qmu-act--mute,
+.qmu-sheet .qmu-act--mute {
+  color: #ffb4a8;
+  background: rgba(255, 138, 120, 0.12);
+}
+.qmu .qmu-act--demute,
+.qmu-sheet .qmu-act--demute {
+  color: #9fe3c0;
+  background: rgba(111, 211, 154, 0.12);
+}
+.qmu .qmu-act--unmute,
+.qmu-sheet .qmu-act--unmute {
+  color: #b7c7ff;
+  background: rgba(130, 160, 255, 0.13);
+}
+
+/* Settings / sheet cards */
+.qmu .qmu-acts,
+.qmu-sheet .qmu-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qmu .qmu-actcard,
+.qmu-sheet .qmu-actcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.qmu .qmu-actcard.is-on,
+.qmu-sheet .qmu-actcard.is-on {
+  border-color: var(--ql-accent);
+  background: rgba(240, 138, 36, 0.07);
+}
+.qmu .qmu-actcard:has(.qmu-rin:focus-visible),
+.qmu-sheet .qmu-actcard:has(.qmu-rin:focus-visible) {
+  outline: 2px solid var(--ql-accent);
+  outline-offset: 2px;
+}
+.qmu .qmu-actcard-n {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── Trigger sheet ─────────────────────────────────────────────────────────────────────────────────── */
+.qmu-sheet .qmu-sheet-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.qmu-sheet .qmu-sheet-cols {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 0;
+}
+.qmu-sheet .qmu-sheet-pick {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  gap: 16px;
+}
+.qmu-sheet .qmu-sheet-side {
+  flex: 0 0 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.qmu-sheet .qmu-numf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qmu-sheet .qmu-numf .qmu-input {
+  width: 110px;
+}
+.qmu-sheet .qmu-sheet-del {
+  color: var(--ql-live);
+}
+.qmu-sheet .mapping-modal-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: rgba(10, 11, 13, 0.55);
+  border: 1px solid var(--ql-border-strong);
+  color: var(--ql-text);
+  font-size: 14px;
+}
+.qmu-sheet .mapping-modal-select:focus {
+  outline: none;
+  border-color: var(--ql-accent);
+}
+.qmu-sheet .mapping-modal-search {
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(10, 11, 13, 0.55);
+  border: 1px solid var(--ql-border-strong);
+  color: var(--ql-text);
+  font-size: 14px;
+}
+.qmu-sheet .mapping-modal-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-text-2);
+}
+.qmu-sheet .gift-picker-grid {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.qmu-sheet .gift-picker-grid:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+@media (max-width: 900px) {
+  .qmu-sheet .qmu-sheet-cols {
+    flex-direction: column;
+  }
+  .qmu-sheet .qmu-sheet-side {
+    flex: none;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ── Copy guide ─────────────────────────────────────────────────────────────────────────────────────── */
+.qmu-guide .qmu-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.qmu-guide .qmu-guide-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 11px;
+  background: rgba(10, 11, 13, 0.55);
+  border: 1px solid var(--ql-border-strong);
+}
+.qmu-guide .qmu-guide-url {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ql-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+}
+.qmu-guide .qmu-guide-size {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(240, 138, 36, 0.07);
+  border: 1px solid rgba(245, 165, 90, 0.25);
+}
+.qmu-guide .qmu-guide-sizev {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ql-text);
+}
+.qmu-guide .qmu-guide-size .qmu-hint {
+  grid-column: 1 / -1;
+}
+.qmu-guide .qmu-guide-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.qmu-guide .qmu-guide-app {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.qmu-guide .qmu-guide-app h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.qmu-guide .qmu-guide-app ol {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ql-text-2);
+}
+.qmu-guide .qmu-guide-app .qmu-hint {
+  margin: 8px 0 0;
+}
+.qmu-guide .qmu-guide-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ql-text-3);
+}
+.qmu-guide .qmu-guide-tip span {
+  flex: 1;
+}
+
+/* ── Narrow windows (the 1100 px minimum) ───────────────────────────────────────────────────────────── */
+@container qmu (max-width: 1280px) {
+  .qmu-sub {
+    display: none;
+  }
+  .qmu-clock-bar,
+  .qmu-color-v {
+    display: none;
+  }
+}
+@container qmu (max-height: 700px) {
+  .qmu-sec {
+    padding: 11px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qmu .qmu-tg,
+  .qmu .qmu-tg::after,
+  .qmu-tile,
+  .qmu .qmu-btn,
+  .qmu-clock-bar i {
+    transition: none;
+  }
+  .qmu .qmu-spin {
+    animation-duration: 2.4s;
+  }
+}

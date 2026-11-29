@@ -1,0 +1,3342 @@
+/* Quiet Launcher: the Overlays page (.ovl), from the approved ovl-* mocks (list, designs, goal, event, empty).
+   Every rule is scoped under .ovl or a portalled part's own class (.ovl-guide sheet, .qg-pop.ovl-pop menus).
+   No flashing: the only motion is the shared designs' slow sheen and gentle goal-reached effects, all off under
+   prefers-reduced-motion. No visible scrollbars at rest; the page itself never scrolls. */
+
+.ovl,
+.ovl-guide,
+.qg-pop.ovl-pop {
+  --o-text: #f2f3f5;
+  --o-text-2: #c9ccd2;
+  --o-text-3: #afb3ba;
+  --o-accent: #f08a24;
+  --o-accent-hover: #f49b48;
+  --o-on-accent: #1a1206;
+  --o-accent-text: #f5a55a;
+  --o-success: #6fd39a;
+  --o-warning: #f2c46d;
+  --o-danger: #ff8a8e;
+  --o-info: #9fd3f5;
+  --o-border: #2e3036;
+  --o-border-strong: #3a3d44;
+  --o-hover: #2a2c32;
+  font-family: var(--font);
+}
+
+.ovl {
+  --o-pad: clamp(16px, 1.25vw, 24px);
+  --o-gap: clamp(12px, 1.05vw, 20px);
+  --o-gap2: clamp(10px, 1.3vh, 16px);
+  --o-listW: clamp(244px, 17.6vw, 338px);
+  --o-setW: clamp(372px, 36%, 590px);
+  --o-r: 16px;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: var(--o-text);
+  font-size: 14px;
+  line-height: 1.45;
+  background: var(--ql-page, #141518);
+}
+:where(.ovl) *,
+:where(.ovl) *::before,
+:where(.ovl) *::after {
+  box-sizing: border-box;
+}
+:where(.ovl) :where(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+:where(.ovl) :where(button) {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+:where(.ovl) :where(button:disabled) {
+  cursor: default;
+  opacity: 0.55;
+}
+:where(.ovl) :where(h1, h2, h3, h4, p) {
+  margin: 0;
+}
+:where(.ovl) :where(fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.ovl .ovl-i {
+  flex: none;
+}
+.ovl .ovl-if,
+.ovl-guide .ovl-if {
+  fill: currentColor;
+  stroke: none;
+}
+.ovl .ovl-num {
+  font-variant-numeric: tabular-nums;
+}
+.ovl .ovl-sp {
+  flex: 1;
+  min-width: 8px;
+}
+.ovl .ovl-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ambient light from the live game's art */
+.ovl-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ovl-ambient img {
+  position: absolute;
+  left: -15%;
+  top: -30%;
+  width: 130%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+  filter: blur(110px) saturate(1.4);
+  opacity: 0.45;
+}
+.ovl-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 19, 22, 0.25) 0, rgba(18, 19, 22, 0.6) 45%, rgba(18, 19, 22, 0.78) 100%);
+}
+
+/* ── shared controls ── */
+.ovl .ovl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.ovl .ovl-btn-pri {
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+  box-shadow:
+    0 6px 14px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.ovl .ovl-btn-pri:hover:not(:disabled) {
+  background: var(--o-accent-hover);
+}
+.ovl .ovl-btn-sec {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid #474a52;
+}
+.ovl .ovl-btn-sec:hover:not(:disabled) {
+  background: var(--o-hover);
+}
+.ovl .ovl-btn-lg {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.ovl .ovl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  display: inline-block;
+  background: #8a8f99;
+}
+.ovl .ovl-dot.is-ok {
+  background: var(--o-success);
+}
+.ovl .ovl-dot.is-live {
+  background: var(--o-danger);
+  animation: ovl-breathe 2.8s ease-in-out infinite;
+}
+@keyframes ovl-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.ovl .ovl-wip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #f7d9b8;
+  background: rgba(240, 138, 36, 0.1);
+  border: 1px solid rgba(240, 138, 36, 0.32);
+  flex: none;
+}
+.ovl .ovl-wip .ovl-i {
+  width: 14px;
+  height: 14px;
+  color: var(--o-accent-text);
+}
+.ovl .ovl-wip.is-sm {
+  height: 24px;
+  padding: 0 8px 0 7px;
+  gap: 5px;
+}
+.ovl .ovl-wip.is-sm .ovl-i {
+  width: 12px;
+  height: 12px;
+}
+.ovl .ovl-cnt {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--o-text-2);
+  white-space: nowrap;
+}
+.ovl .ovl-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--o-text-3);
+}
+.ovl .ovl-tog {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #4a4e57;
+  flex: none;
+  transition: background 0.15s;
+}
+.ovl .ovl-tog::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: left 0.15s;
+}
+.ovl .ovl-tog[aria-checked="true"] {
+  background: var(--o-accent);
+}
+.ovl .ovl-tog[aria-checked="true"]::after {
+  left: 21px;
+}
+.ovl .ovl-iconbtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--o-text-2);
+  border: 1px solid var(--o-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+.ovl .ovl-iconbtn:hover,
+.ovl .ovl-iconbtn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--o-text);
+}
+.ovl .ovl-iconbtn[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px #5a5e68;
+}
+
+/* ═════════ page ═════════ */
+.ovl-page {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--o-gap2);
+  padding: var(--o-gap2) var(--o-pad) var(--o-pad);
+}
+.ovl-phead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  height: 40px;
+}
+.ovl-phead h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ovl-lede {
+  font-size: 14px;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ovl-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  flex: none;
+  margin-left: auto;
+}
+.ovl-saved .ovl-i {
+  color: var(--o-success);
+}
+.ovl-saved.is-err .ovl-i {
+  color: var(--o-danger);
+}
+.ovl-saved button {
+  color: var(--o-accent-text);
+  font-weight: 600;
+}
+.ovl-spin {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--o-text);
+  animation: ovl-rot 1.1s linear infinite;
+  flex: none;
+}
+@keyframes ovl-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ovl-main {
+  display: grid;
+  grid-template-columns: var(--o-listW) minmax(0, 1fr);
+  gap: var(--o-gap);
+  min-height: 0;
+}
+.ovl-pnl {
+  position: relative;
+  min-height: 0;
+  border-radius: var(--o-r);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(30, 31, 36, 0.9), rgba(22, 23, 27, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 60px -30px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+}
+
+/* ── left: your overlays ── */
+.ovl-list {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 12px;
+}
+.ovl-lhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 12px;
+}
+.ovl-lhead h2 {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-newbtn {
+  margin-left: auto;
+}
+.ovl-orows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ovl-orows:hover {
+  scrollbar-width: thin;
+}
+.ovl-orow {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: clamp(7px, 1vh, 11px) 10px clamp(7px, 1vh, 11px) 9px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s;
+}
+.ovl-orow:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.ovl-orow[aria-current="true"] {
+  background: linear-gradient(90deg, rgba(240, 138, 36, 0.13), rgba(240, 138, 36, 0.04));
+  border-color: rgba(240, 138, 36, 0.42);
+}
+.ovl-othumb {
+  position: relative;
+  width: clamp(64px, 4.6vw, 84px);
+  height: clamp(44px, 5.6vh, 60px);
+  border-radius: 9px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #0d0e11;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.ovl-othumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+.ovl-othumb .ovl-mini {
+  position: relative;
+  width: 78%;
+  display: grid;
+  place-items: center;
+}
+.ovl-oname {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-osub {
+  display: block;
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.ovl-ost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  white-space: nowrap;
+}
+.ovl-ost.is-on {
+  color: #bfebd2;
+}
+.ovl-addcard {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: linear-gradient(170deg, rgba(240, 138, 36, 0.08), rgba(255, 255, 255, 0.02) 50%);
+  border: 1px solid rgba(240, 138, 36, 0.22);
+}
+.ovl-addcard-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 6px;
+}
+.ovl-addcard-h b {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-addcard-h .ovl-wip {
+  margin-left: auto;
+}
+.ovl-arow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  text-align: left;
+}
+.ovl-atile {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--o-text-3);
+}
+.ovl-arow.is-ready {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.ovl-arow.is-ready .ovl-atile {
+  background: linear-gradient(145deg, #ff5c8a, #f59a3c);
+  color: #fff;
+}
+.ovl-atx b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-atx small {
+  display: block;
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-arow.is-soon .ovl-atx b {
+  color: var(--o-text-2);
+}
+.ovl-addb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-on-accent);
+  background: var(--o-accent);
+}
+.ovl-stag {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-3);
+  background: rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+.ovl-amore {
+  font-size: 12px;
+  color: var(--o-text-3);
+  line-height: 1.45;
+  padding: 6px 6px 0;
+}
+.ovl-amore b {
+  color: var(--o-text-2);
+  font-weight: 600;
+}
+.ovl-emptylist {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.ovl-eico {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: var(--o-text-3);
+}
+.ovl-emptylist h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ovl-emptylist p {
+  font-size: 13px;
+  color: var(--o-text-3);
+  max-width: 240px;
+}
+
+/* ── right: the editor ── */
+.ovl-editor {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.ovl-ehead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  min-width: 0;
+  container-type: inline-size;
+}
+.ovl-etile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  background: linear-gradient(145deg, #ff5c8a, #f59a3c);
+  box-shadow:
+    0 8px 22px -10px rgba(255, 92, 138, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.ovl-etitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.ovl-ename {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  min-width: 0;
+}
+.ovl-ename > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-ename button {
+  color: var(--o-text-3);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex: none;
+}
+.ovl-ename button:hover {
+  color: var(--o-text);
+  background: rgba(255, 255, 255, 0.07);
+}
+.ovl-ename input {
+  font-size: 18px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-accent);
+  min-width: 0;
+  width: min(320px, 100%);
+}
+.ovl-emeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ovl-emeta .ovl-gm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+  color: #ffc7d6;
+  background: rgba(255, 92, 138, 0.12);
+  border: 1px solid rgba(255, 92, 138, 0.3);
+}
+.ovl-togrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px 0 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--o-border);
+  white-space: nowrap;
+  flex: none;
+}
+.ovl-togrow .ovl-tl {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ovl-togrow .ovl-tl small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--o-text-3);
+}
+.ovl-linkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 4px 0 12px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--o-border-strong);
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+@container (max-width: 1000px) {
+  .ovl-linkbox {
+    flex: none;
+  }
+}
+.ovl-linkbox > .ovl-btn {
+  flex: none;
+}
+.ovl-linkbox > .ovl-i {
+  color: var(--o-text-3);
+}
+.ovl-linkbox .ovl-u {
+  font-size: 13px;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-linkbox .ovl-u b {
+  color: var(--o-text);
+  font-weight: 600;
+}
+.ovl-howto {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex: none;
+}
+.ovl-howto:hover {
+  color: var(--o-text);
+}
+@container (max-width: 1000px) {
+  .ovl-linkbox .ovl-u {
+    display: none;
+  }
+  .ovl-linkbox {
+    padding-left: 10px;
+  }
+  .ovl-howto {
+    display: none;
+  }
+}
+@container (max-width: 760px) {
+  .ovl-togrow .ovl-tl small {
+    display: none;
+  }
+  .ovl-emeta .ovl-gm {
+    display: none;
+  }
+}
+@container (max-width: 640px) {
+  .ovl-togrow .ovl-tl {
+    display: none;
+  }
+  .ovl-togrow {
+    padding-left: 8px;
+  }
+  .ovl-ename {
+    font-size: 17px;
+  }
+}
+
+/* body: stage + settings */
+.ovl-ebody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--o-setW);
+  min-height: 0;
+}
+.ovl-stagecol {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 16px 18px 18px;
+  min-height: 0;
+  min-width: 0;
+}
+.ovl-shead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 32px;
+}
+.ovl-shead h3 {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-livechip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #ffdadb;
+  background: rgba(255, 138, 142, 0.12);
+  border: 1px solid rgba(255, 138, 142, 0.3);
+}
+.ovl-livechip.is-preview {
+  color: var(--o-text-2);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.ovl-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border);
+  flex: none;
+}
+.ovl-seg button {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ovl-seg button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--o-text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ovl-stage {
+  position: relative;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0c0f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.ovl-scene {
+  position: absolute;
+  inset: 0;
+}
+.ovl-scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% 40%;
+  /* blurred and dimmed so the game's art sets the mood without its title text fighting the overlay;
+     scaled so the blur's soft edges stay outside the stage */
+  filter: blur(14px) saturate(1.1) brightness(0.5);
+  transform: scale(1.08);
+}
+.ovl-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 12, 0.55) 0,
+    rgba(8, 9, 12, 0.08) 34%,
+    rgba(8, 9, 12, 0.12) 70%,
+    rgba(8, 9, 12, 0.5) 100%
+  );
+}
+.ovl-scene.is-checker {
+  background-color: #1a1b1f;
+  background-image:
+    linear-gradient(45deg, #24262b 25%, transparent 25%), linear-gradient(-45deg, #24262b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #24262b 75%), linear-gradient(-45deg, transparent 75%, #24262b 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+}
+.ovl-scene.is-checker::after {
+  display: none;
+}
+.ovl-obsframe {
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+.ovl-placed {
+  position: absolute;
+  left: 50%;
+  top: clamp(26px, 9%, 70px);
+  transform: translateX(-50%);
+  z-index: 3;
+  max-width: calc(100% - 48px);
+  transition: opacity 0.4s;
+}
+.ovl-placed.is-hidden {
+  opacity: 0.35;
+}
+.ovl-scene-tag {
+  position: absolute;
+  bottom: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  background: rgba(12, 13, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-scene-tag.is-l {
+  left: 24px;
+}
+.ovl-scene-tag.is-r {
+  right: 24px;
+  font-weight: 500;
+}
+.ovl-scene-note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  max-width: 380px;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--o-text-2);
+  background: rgba(12, 13, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* summary under the stage */
+.ovl-sumrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: stretch;
+}
+.ovl-sum {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 14px;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ovl-ring {
+  --p: 0;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--c1, #ff5c8a) 0, var(--c2, #f59a3c) calc(var(--p) * 1%), rgba(255, 255, 255, 0.1) 0);
+}
+.ovl-ring::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  background: #1c1d22;
+}
+.ovl-ring span {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ovl-sum-big {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-sum-small {
+  font-size: 13px;
+  color: var(--o-text-2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-sum-small b {
+  color: var(--o-text);
+  font-weight: 600;
+}
+.ovl-try {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+.ovl-try > span {
+  font-size: 12px;
+  color: var(--o-text-3);
+  font-weight: 600;
+}
+
+/* gallery (stage in "see them big") */
+.ovl-gallery {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  background: linear-gradient(180deg, #121317, #0e0f12);
+}
+.ovl-ghead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ovl-ghead b {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-ghead span {
+  font-size: 13px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-scale {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-3);
+  white-space: nowrap;
+}
+.ovl-scale i {
+  display: block;
+  width: clamp(60px, 7vw, 130px);
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4a4e57, #ff5c8a, #f59a3c);
+}
+.ovl-ggrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+.ovl-gtile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #0b0c0f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+.ovl-gart {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 0 5%;
+}
+.ovl-gart img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* same treatment as the stage, scaled down for the tile */
+  filter: blur(6px) saturate(1.1) brightness(0.5);
+  transform: scale(1.1);
+}
+.ovl-gart .ovl-mini {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 21em;
+  display: grid;
+  place-items: center;
+}
+.ovl-gfoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: rgba(20, 21, 25, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ovl-gfoot b {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+.ovl-gfoot .ovl-gd {
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ovl-gfoot .ovl-pick {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ovl-gtile[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--o-accent),
+    0 14px 34px -16px rgba(240, 138, 36, 0.55);
+}
+.ovl-gtile[aria-pressed="true"] .ovl-pick {
+  color: var(--o-accent-text);
+}
+
+/* ── settings column ── */
+.ovl-setcol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.12);
+}
+.ovl-stabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ovl-stab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--o-text-3);
+  white-space: nowrap;
+}
+.ovl-stab[aria-selected="true"] {
+  color: var(--o-text);
+}
+.ovl-stab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--o-accent);
+}
+.ovl-stab .ovl-tg {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--o-text-3);
+}
+.ovl-sbody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--sg, clamp(14px, 2.2vh, 24px));
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ovl-sbody:hover {
+  scrollbar-width: thin;
+}
+.ovl .ovl-goaltab {
+  gap: clamp(10px, 1.5vh, 16px);
+}
+.ovl-fld {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ovl-flab {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-text);
+  white-space: nowrap;
+}
+.ovl-flab .ovl-fv {
+  font-weight: 500;
+  color: var(--o-text-3);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-flab .ovl-fr {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-accent-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* design thumbs */
+.ovl-dgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ovl-dt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 7px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+  text-align: left;
+}
+.ovl-dt[aria-pressed="true"] {
+  border-color: var(--o-accent);
+  background: rgba(240, 138, 36, 0.08);
+  box-shadow: 0 0 0 1px var(--o-accent);
+}
+.ovl-dprev {
+  position: relative;
+  height: var(--dtH, clamp(44px, 7.4vh, 84px));
+  border-radius: 7px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #101115;
+}
+.ovl-dprev img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* same treatment as the stage, scaled down for the tile */
+  filter: blur(5px) saturate(1.1);
+  transform: scale(1.12);
+  opacity: 0.45;
+}
+.ovl-dprev .ovl-mini {
+  position: relative;
+  width: 88%;
+  display: grid;
+  place-items: center;
+}
+.ovl-dn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  padding: 0 2px;
+  white-space: nowrap;
+}
+.ovl-dt[aria-pressed="true"] .ovl-dn {
+  color: var(--o-text);
+}
+.ovl-dn .ovl-lvl {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--o-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-dt .ovl-ck {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px #1d1e22;
+}
+
+/* words */
+.ovl-tpl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border-strong);
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+  cursor: text;
+}
+.ovl-tpl:hover {
+  border-color: #4a4e57;
+}
+.ovl-tk {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffd0a3;
+  background: rgba(240, 138, 36, 0.14);
+  border: 1px solid rgba(240, 138, 36, 0.3);
+  flex: none;
+}
+.ovl-tx {
+  font-size: 14px;
+  color: var(--o-text);
+  white-space: pre;
+}
+.ovl-tpl-input {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-accent);
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+}
+.ovl-tokens {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.ovl-tokens > span {
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+}
+.ovl-tokbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+  flex: none;
+}
+.ovl-tokbtn:hover {
+  color: var(--o-text);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* font + size */
+.ovl-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.ovl .ovl-font {
+  width: 100%;
+  height: 42px;
+  font-size: 16px;
+}
+.ovl-sizes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border);
+  height: 42px;
+}
+.ovl-sizes button {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-text-3);
+}
+.ovl-sizes button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--o-text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* colours */
+.ovl-swrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.ovl-swc {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.ovl-swc[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #1d1e22,
+    0 0 0 4px var(--o-text);
+}
+.ovl-swc.is-custom {
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  color: var(--o-text-2);
+  overflow: hidden;
+}
+.ovl-swc.is-custom.is-set {
+  border-style: solid;
+}
+.ovl-swdiv {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+  flex: none;
+}
+.ovl-colorpick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 6px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--o-border-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+.ovl-colorpick i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.ovl-colorpick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.ovl-colorpick:focus-within {
+  box-shadow: 0 0 0 2px var(--o-accent);
+}
+.ovl-cel {
+  display: flex;
+  gap: 6px;
+}
+.ovl-cel button {
+  flex: 1;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--o-border);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ovl-cel button[aria-pressed="true"] {
+  color: var(--o-text);
+  background: rgba(240, 138, 36, 0.1);
+  border-color: rgba(240, 138, 36, 0.5);
+}
+
+/* ── goal tab ── */
+.ovl-games {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.ovl-gchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px 0 5px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  flex: none;
+  max-width: 220px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--o-border);
+}
+.ovl-gchip[data-ovl-chip] {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.ovl-gchip > span:not(.ovl-gi):not(.ovl-lv) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-gchip .ovl-gart-sm {
+  width: 22px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+  font-size: 12px;
+}
+.ovl-gchip .ovl-gi {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  flex: none;
+}
+.ovl-gchip[aria-pressed="true"] {
+  color: var(--o-text);
+  background: rgba(240, 138, 36, 0.1);
+  border-color: var(--o-accent);
+  box-shadow: 0 0 0 1px var(--o-accent);
+}
+.ovl-gchip .ovl-lv {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #bfebd2;
+  font-weight: 600;
+}
+.ovl-gchip.is-more {
+  padding: 0 12px;
+}
+.ovl-gchip.is-add {
+  padding: 0;
+  width: 40px;
+  justify-content: center;
+  color: var(--o-accent-text);
+  border-style: dashed;
+}
+.ovl-ghelp {
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-ghelp b {
+  color: var(--o-text-2);
+  font-weight: 600;
+}
+.ovl-uses {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--o-border);
+}
+.ovl-uses p {
+  font-size: 13px;
+  color: var(--o-text-2);
+  flex: 1;
+  min-width: 0;
+}
+.ovl-goalrow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+}
+.ovl-stepper {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border-strong);
+}
+.ovl-stepper button {
+  width: 38px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--o-text-2);
+}
+.ovl-stepper input {
+  width: 84px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  border: 0;
+  outline: none;
+  min-width: 0;
+}
+.ovl-stepper .ovl-unit {
+  font-size: 13px;
+  color: var(--o-text-3);
+  padding-right: 4px;
+}
+.ovl-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border-strong);
+  min-width: 0;
+}
+.ovl-input:focus-within {
+  border-color: var(--o-accent);
+}
+.ovl-input input {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  outline: none;
+}
+.ovl-input .ovl-ic {
+  font-size: 12px;
+  color: var(--o-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.ovl-quick {
+  display: flex;
+  gap: 6px;
+}
+.ovl-quick button {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.ovl-quick button[aria-pressed="true"] {
+  color: #ffd0a3;
+  border-color: rgba(240, 138, 36, 0.45);
+  background: rgba(240, 138, 36, 0.1);
+}
+.ovl-done {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.ovl-dopt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--o-border);
+  min-width: 0;
+  text-align: left;
+}
+.ovl-dopt input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ovl-dopt:focus-within {
+  outline: 2px solid var(--o-accent);
+  outline-offset: 2px;
+}
+.ovl-dh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 0;
+}
+.ovl-dh > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-dh .ovl-i {
+  color: var(--o-text-3);
+}
+.ovl-rd {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #5a5e68;
+  flex: none;
+}
+.ovl-dopt.is-on {
+  background: rgba(240, 138, 36, 0.09);
+  border-color: var(--o-accent);
+  box-shadow: 0 0 0 1px var(--o-accent);
+}
+.ovl-dopt.is-on .ovl-dh .ovl-i {
+  color: var(--o-accent-text);
+}
+.ovl-dopt.is-on .ovl-rd {
+  border-color: var(--o-accent);
+  background: radial-gradient(circle, var(--o-accent) 0 4px, transparent 5px);
+}
+.ovl-ladder {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.ovl-ladder b {
+  color: var(--o-text-2);
+  font-weight: 600;
+}
+.ovl-dopt.is-on .ovl-ladder b {
+  color: #ffd0a3;
+}
+.ovl .ovl-src-short {
+  display: none;
+}
+.ovl-ghelp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ovl-ghelp-row .ovl-ghelp {
+  flex: 1;
+  min-width: 0;
+}
+.ovl .ovl-linkbtn {
+  margin-left: auto;
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-accent-text);
+  white-space: nowrap;
+}
+.ovl .ovl-linkbtn:hover {
+  text-decoration: underline;
+}
+.ovl-dopt-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  min-width: 0;
+}
+.ovl-addamt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  min-width: 0;
+}
+.ovl-addamt input {
+  width: 0;
+  flex: 1;
+  min-width: 60px;
+  max-width: 90px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border-strong);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ovl-addamt input:focus {
+  border-color: var(--o-accent);
+  outline: none;
+}
+.ovl-evt {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--o-border);
+}
+.ovl-evhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ovl-evhead > div {
+  min-width: 0;
+}
+.ovl-et {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ovl-es {
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-evhead .ovl-tog {
+  margin-left: auto;
+}
+.ovl-evcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--o-border-strong);
+  min-width: 0;
+}
+.ovl-evcard .ovl-evart {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex: none;
+}
+.ovl-evcard > div {
+  min-width: 0;
+  flex: 1;
+}
+.ovl-en {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-en .ovl-cat {
+  font-size: 12px;
+  color: var(--o-text-2);
+  font-weight: 500;
+}
+.ovl-ed {
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-mstep {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--o-border-strong);
+  flex: none;
+}
+.ovl-mstep button {
+  width: 30px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--o-text-2);
+}
+.ovl-mstep output {
+  min-width: 30px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ovl-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  font-size: 12px;
+  color: #f7dda6;
+  background: rgba(242, 196, 109, 0.08);
+  border: 1px solid rgba(242, 196, 109, 0.3);
+}
+.ovl-warn .ovl-i {
+  color: var(--o-warning);
+  margin-top: 1px;
+}
+.ovl-evfields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ovl-evfield {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  min-width: 0;
+}
+.ovl-pickbtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  color: var(--o-accent-text);
+  font-weight: 600;
+}
+.ovl-srcnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(159, 211, 245, 0.06);
+  border: 1px solid rgba(159, 211, 245, 0.18);
+}
+.ovl-srcnote .ovl-i {
+  color: var(--o-info);
+  margin-top: 2px;
+}
+.ovl-srcnote p {
+  font-size: 13px;
+  color: var(--o-text-2);
+  line-height: 1.42;
+}
+.ovl-srcnote b {
+  color: var(--o-text);
+  font-weight: 600;
+}
+
+/* event picker (opens up from Change, over the tab) */
+.ovl-picker {
+  position: absolute;
+  top: 58px;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(32, 33, 38, 0.995);
+  border: 1px solid #4a4e57;
+  box-shadow:
+    0 30px 70px -20px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.ovl-pk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ovl-pk-head b {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-pk-g {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-pk-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--o-border-strong);
+  color: var(--o-text-3);
+}
+.ovl-pk-search:focus-within {
+  border-color: var(--o-accent);
+  box-shadow: 0 0 0 3px rgba(240, 138, 36, 0.15);
+}
+.ovl-pk-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: 14px;
+  color: var(--o-text);
+}
+.ovl-pk-cats {
+  display: flex;
+  gap: 6px;
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+.ovl-pk-cats button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  flex: none;
+}
+.ovl-pk-cats button[aria-pressed="true"] {
+  color: var(--o-on-accent);
+  background: var(--o-accent);
+  border-color: var(--o-accent);
+}
+.ovl-pk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ovl-pk-list:hover {
+  scrollbar-width: thin;
+}
+.ovl-pk-sec {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--o-text-3);
+  padding: 6px 8px 2px;
+}
+.ovl-pk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  text-align: left;
+  flex: none;
+}
+.ovl-pk-row:hover,
+.ovl-pk-row:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+}
+.ovl-pk-row[aria-pressed="true"] {
+  background: rgba(240, 138, 36, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(240, 138, 36, 0.45);
+}
+.ovl-pk-n {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-pk-d {
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ovl-pk-row .ovl-pk-warn {
+  color: var(--o-warning);
+}
+.ovl-pk-row .ovl-pk-ck {
+  margin-left: auto;
+  color: var(--o-accent-text);
+}
+.ovl-pk-foot {
+  font-size: 12px;
+  color: var(--o-text-3);
+  padding: 2px 4px 0;
+}
+
+/* ── empty: friendly start ── */
+.ovl-start {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.ovl-hero {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ovl-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 35%;
+  filter: brightness(0.7);
+}
+.ovl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(20, 21, 25, 0.97) 0,
+      rgba(20, 21, 25, 0.9) 34%,
+      rgba(20, 21, 25, 0.35) 62%,
+      rgba(20, 21, 25, 0.15) 100%
+    ), linear-gradient(0deg, rgba(20, 21, 25, 0.75), transparent 40%);
+}
+.ovl-hcopy {
+  position: absolute;
+  z-index: 2;
+  left: clamp(22px, 2.4vw, 44px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(560px, 52%);
+}
+.ovl-hcopy h2 {
+  font-size: clamp(24px, 2.1vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin: 10px 0;
+}
+.ovl-hcopy p {
+  font-size: clamp(14px, 0.9vw, 16px);
+  color: var(--o-text-2);
+  line-height: 1.5;
+}
+.ovl-steps {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.ovl-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--o-text-2);
+  white-space: nowrap;
+}
+.ovl-steps i {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--o-accent-text);
+  background: rgba(240, 138, 36, 0.14);
+  border: 1px solid rgba(240, 138, 36, 0.35);
+}
+.ovl-hbar {
+  position: absolute;
+  z-index: 2;
+  right: clamp(24px, 4vw, 80px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ovl-types {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 18px 18px;
+}
+.ovl-tyh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ovl-tyh h3 {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ovl-tgrid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+.ovl-tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--o-border);
+  min-width: 0;
+  min-height: clamp(150px, 19vh, 210px);
+  overflow: hidden;
+}
+.ovl-tic {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--o-text-3);
+  flex: none;
+}
+.ovl-tcard h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.ovl-tcard p {
+  font-size: 13px;
+  color: var(--o-text-3);
+  line-height: 1.4;
+}
+.ovl-tcard .ovl-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--o-text-3);
+  background: rgba(255, 255, 255, 0.06);
+}
+.ovl-tcard.is-ready {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 92, 138, 0.12),
+    rgba(240, 138, 36, 0.08) 60%,
+    rgba(255, 255, 255, 0.02)
+  );
+  border-color: rgba(240, 138, 36, 0.45);
+}
+.ovl-tcard.is-ready .ovl-tic {
+  background: linear-gradient(145deg, #ff5c8a, #f59a3c);
+  color: #fff;
+}
+.ovl-tcard.is-ready p {
+  color: var(--o-text-2);
+}
+.ovl-tcard.is-ready .ovl-tag {
+  color: #bfebd2;
+  background: rgba(111, 211, 154, 0.12);
+}
+.ovl-tcard .ovl-tb {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.ovl-tcard.is-soon {
+  opacity: 0.82;
+}
+
+/* page-level states */
+.ovl-state {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+}
+
+/* menus */
+.qg-pop.ovl-pop {
+  min-width: 270px;
+}
+.qg-pop.ovl-pop .ovl-mi-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--o-text-3);
+  margin-top: 1px;
+}
+
+/* ── the Copy link guide (a QuietSheet) ── */
+.ovl-guide {
+  color: var(--o-text);
+}
+.ovl-guide .ovl-g-size {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(240, 138, 36, 0.08);
+  border: 1px solid rgba(240, 138, 36, 0.3);
+  margin-bottom: 14px;
+}
+.ovl-guide .ovl-g-size b {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ovl-guide .ovl-g-size span {
+  font-size: 13px;
+  color: var(--o-text-2);
+}
+.ovl-guide .ovl-g-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ovl-guide .ovl-g-app {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--o-border);
+}
+.ovl-guide .ovl-g-app h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.ovl-guide .ovl-g-app ol {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--o-text-2);
+}
+.ovl-guide .ovl-g-app ol b {
+  color: var(--o-text);
+  font-weight: 600;
+}
+.ovl-guide .ovl-g-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--o-text-3);
+}
+.ovl-guide .ovl-g-copied {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #bfebd2;
+  margin-bottom: 12px;
+}
+.ovl-guide .ovl-g-copied .ovl-i {
+  color: var(--o-success);
+}
+.ovl-guide .ovl-g-private {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--o-text-3);
+}
+.ovl-guide .ovl-g-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--o-text-2);
+  cursor: pointer;
+  margin-right: auto;
+}
+.ovl-guide .ovl-g-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--o-accent);
+}
+
+/* ── small windows ── */
+@media (max-width: 1700px) {
+  .ovl {
+    --o-setW: clamp(372px, 38%, 560px);
+  }
+  .ovl .ovl-newbtn .ovl-w2,
+  .ovl .ovl-addcard-h .ovl-wip {
+    display: none;
+  }
+}
+@media (max-width: 1600px) {
+  .ovl .ovl-lede {
+    font-size: 13px;
+  }
+  .ovl .ovl-gfoot .ovl-gd {
+    display: none;
+  }
+  .ovl .ovl-sum-big {
+    font-size: 16px;
+  }
+}
+@media (max-height: 900px) {
+  .ovl .ovl-sbody {
+    --sg: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .ovl .ovl-stabs {
+    padding-top: 8px;
+  }
+  .ovl .ovl-stab {
+    height: 38px;
+  }
+  .ovl .ovl-ehead {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .ovl .ovl-dprev {
+    --dtH: 42px;
+  }
+  .ovl .ovl-goaltab {
+    gap: 9px;
+  }
+  .ovl .ovl-ring {
+    width: 46px;
+    height: 46px;
+  }
+  .ovl .ovl-stagecol {
+    padding-top: 12px;
+    padding-bottom: 14px;
+    gap: 10px;
+  }
+  .ovl .ovl-dopt {
+    padding: 8px 10px;
+  }
+  .ovl .ovl-evt {
+    padding: 10px;
+    gap: 8px;
+  }
+  .ovl .ovl-srcnote {
+    padding: 7px 10px;
+  }
+  .ovl .ovl-srcnote p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .ovl .ovl-arow {
+    padding: 5px 6px;
+  }
+  .ovl .ovl-arow.is-soon:nth-of-type(n + 4) {
+    display: none;
+  }
+  .ovl .ovl-quick,
+  .ovl .ovl-srcnote .ovl-sn2,
+  .ovl .ovl-goaltab .ovl-ghelp,
+  .ovl .ovl-goaltab .ovl-srcnote,
+  .ovl .ovl-es {
+    display: none;
+  }
+  .ovl .ovl-dgrid {
+    gap: 6px;
+  }
+  .ovl .ovl-src-short {
+    display: inline;
+  }
+}
+@media (max-width: 1300px) {
+  .ovl {
+    --o-listW: 232px;
+  }
+  .ovl .ovl-ebody {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ovl .ovl-lede,
+  .ovl .ovl-try,
+  .ovl .ovl-scale,
+  .ovl .ovl-ghead span,
+  .ovl .ovl-gfoot .ovl-gd,
+  .ovl .ovl-ed,
+  .ovl .ovl-en .ovl-cat,
+  .ovl .ovl-atx small,
+  .ovl .ovl-seg .ovl-sl,
+  .ovl .ovl-livechip .ovl-lw,
+  .ovl .ovl-gchip .ovl-lt,
+  .ovl .ovl-cel .ovl-i {
+    display: none;
+  }
+  .ovl .ovl-othumb {
+    width: 56px;
+  }
+  .ovl .ovl-newbtn .ovl-w {
+    display: none;
+  }
+  .ovl .ovl-newbtn {
+    width: 34px;
+    padding: 0;
+  }
+  .ovl .ovl-addb .ovl-aw {
+    display: none;
+  }
+  .ovl .ovl-addb {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .ovl .ovl-sumrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ovl .ovl-dopt .ovl-rd,
+  .ovl .ovl-each {
+    display: none;
+  }
+  .ovl .ovl-dopt {
+    padding: 9px 10px;
+  }
+  .ovl .ovl-seg button {
+    padding: 0 9px;
+  }
+  .ovl .ovl-tgrid {
+    grid-template-columns: 1.6fr repeat(2, minmax(0, 1fr));
+  }
+  .ovl .ovl-tgrid .ovl-tcard:nth-child(n + 4) {
+    display: none;
+  }
+  .ovl .ovl-tcard {
+    min-height: 0;
+  }
+  .ovl .ovl-ggrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ovl .ovl-gallery {
+    padding: 10px;
+    gap: 8px;
+  }
+  .ovl .ovl-sum-small {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .ovl-guide .ovl-g-apps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 760px) {
+  .ovl .ovl-ghelp-row .ovl-ghelp {
+    display: none;
+  }
+  .ovl .ovl .ovl-src-short {
+    display: none;
+  }
+  .ovl-ghelp-row {
+    justify-content: flex-end;
+  }
+  .ovl .ovl-evfields {
+    gap: 6px;
+  }
+  .ovl .ovl-warn {
+    padding: 6px 9px;
+  }
+  .ovl .ovl-warn span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ovl .ovl-goaltab .ovl-srcnote {
+    display: none;
+  }
+  .ovl .ovl-sbody {
+    --sg: 8px;
+    padding: 10px 14px 12px;
+  }
+  .ovl .ovl-dprev {
+    --dtH: 34px;
+  }
+  .ovl .ovl-goaltab {
+    gap: 7px;
+  }
+  .ovl .ovl-dt {
+    gap: 4px;
+    padding: 5px;
+  }
+  .ovl .ovl-tpl,
+  .ovl .ovl-font,
+  .ovl .ovl-sizes,
+  .ovl .ovl-tpl-input {
+    min-height: 38px;
+    height: 38px;
+  }
+  .ovl .ovl-tpl {
+    padding: 4px 8px;
+  }
+  .ovl .ovl-swc {
+    width: 30px;
+    height: 30px;
+  }
+  .ovl .ovl-colorpick {
+    height: 30px;
+  }
+  .ovl .ovl-cel button {
+    height: 30px;
+  }
+  .ovl .ovl-tokens,
+  .ovl .ovl-ladder,
+  .ovl .ovl-ghelp,
+  .ovl .ovl-es,
+  .ovl .ovl-scene-tag,
+  .ovl .ovl-tcard p,
+  .ovl .ovl-arow.is-soon {
+    display: none;
+  }
+  .ovl .ovl-stepper,
+  .ovl .ovl-input {
+    height: 40px;
+  }
+  .ovl .ovl-dh {
+    font-size: 13px;
+  }
+  .ovl .ovl-evcard .ovl-evart {
+    width: 34px;
+    height: 34px;
+  }
+  .ovl .ovl-evcard {
+    padding: 6px;
+  }
+  .ovl .ovl-sum {
+    padding: 9px 12px 9px 9px;
+  }
+  .ovl .ovl-sum-small {
+    font-size: 12px;
+  }
+  .ovl .ovl-evt {
+    padding: 9px;
+    gap: 7px;
+  }
+  .ovl .ovl-srcnote p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .ovl .ovl-fld {
+    gap: 6px;
+  }
+  .ovl .ovl-done {
+    gap: 6px;
+  }
+  .ovl .ovl-evfield {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ovl .ovl-tcard {
+    gap: 4px;
+    padding: 12px;
+  }
+  .ovl .ovl-types {
+    padding: 12px 16px 14px;
+    gap: 8px;
+  }
+  .ovl .ovl-gfoot {
+    padding: 7px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ovl .ovl-dot.is-live,
+  .ovl .ovl-spin {
+    animation: none;
+  }
+  .ovl .ovl-placed,
+  .ovl .ovl-tog,
+  .ovl .ovl-tog::after {
+    transition: none;
+  }
+}
+.ovl-picker > :not(.ovl-pk-list) {
+  flex: none;
+}
+.ovl-picker > .ovl-pk-list {
+  flex: 1 1 auto;
+}
+.ovl .ovl-pk-search input:focus-visible,
+.ovl .ovl-stepper input:focus-visible,
+.ovl .ovl-input input:focus-visible {
+  outline: none;
+}
+.ovl .ovl-stepper:focus-within {
+  border-color: var(--o-accent);
+}
+
+/* ── every overlay type (follower alert, tops, gift spots, last viewer, counted goals) ── */
+.ovl .ovl-fit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ovl .ovl-fit-in {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  transform-origin: center;
+}
+.ovl .ovl-kthumb {
+  position: relative;
+  width: 86%;
+  height: 80%;
+  display: grid;
+  place-items: center;
+}
+.ovl-othumb .ovl-kthumb {
+  width: 84%;
+  height: 78%;
+}
+.ovl .ovl-kplaced {
+  left: 24px;
+  right: 24px;
+  top: clamp(20px, 8%, 60px);
+  bottom: 64px;
+  transform: none;
+  max-width: none;
+  display: grid;
+}
+.ovl .ovl-kgrid.is-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ovl .ovl-kgrid.is-5 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.ovl .ovl-kgrid.is-5 > .ovl-dt {
+  grid-column: span 2;
+}
+.ovl .ovl-kgrid.is-5 > .ovl-dt:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.ovl .ovl-kgrid.is-4 .ovl-dprev {
+  height: var(--dtH, clamp(52px, 8.6vh, 96px));
+}
+.ovl .ovl-krow {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.ovl .ovl-krange {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ovl .ovl-krange input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--o-accent);
+}
+.ovl .ovl-kring {
+  background: linear-gradient(145deg, #ff5c8a, #f59a3c);
+  color: #fff;
+}
+.ovl .ovl-kring::after {
+  display: none;
+}
+.ovl .ovl-kring .ovl-i {
+  position: relative;
+  z-index: 1;
+}
+.ovl .ovl-allb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  margin-top: 4px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-accent-text);
+  background: rgba(240, 138, 36, 0.08);
+  border: 1px solid rgba(240, 138, 36, 0.22);
+}
+.ovl .ovl-allb:hover:not(:disabled) {
+  background: rgba(240, 138, 36, 0.14);
+}
+.ovl .ovl-tyh .ovl-tyall {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--o-accent-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* the type picker (a QuietSheet; its own tokens, like the copy guide) */
+.ovl-typepicker {
+  --o-text: #f2f3f5;
+  --o-text-2: #c9ccd2;
+  --o-text-3: #afb3ba;
+  --o-accent: #f08a24;
+  --o-accent-text: #f5a55a;
+}
+.ovl-typepicker .ovl-pk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+/* each group's colour (and its second, for gradients): the chips, headings, card icons and preview tint */
+.ovl-typepicker [data-group] {
+  --g: #ff5c8a;
+  --g2: #ff9a5c;
+}
+.ovl-typepicker [data-group="alerts"] {
+  --g: #4fa3ff;
+  --g2: #7a6bff;
+}
+.ovl-typepicker [data-group="leaders"] {
+  --g: #f5b63a;
+  --g2: #ff8a3a;
+}
+.ovl-typepicker [data-group="recent"] {
+  --g: #35c9a5;
+  --g2: #4fa3ff;
+}
+.ovl-typepicker [data-group="gifts"] {
+  --g: #ffc94d;
+  --g2: #ff6fae;
+}
+.ovl-typepicker .ovl-pk-sw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  flex: none;
+  background: linear-gradient(135deg, var(--g), var(--g2));
+}
+.ovl-typepicker .ovl-pk-cats {
+  flex-wrap: wrap;
+}
+.ovl-typepicker .ovl-pk-cats button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ovl-typepicker .ovl-pk-cnt {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.ovl-typepicker .ovl-pk-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--o-text-3);
+}
+/* a fixed column count, so the cards fill the sheet instead of leaving empty tracks on the right */
+.ovl-typepicker .ovl-pk-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.ovl-typepicker .ovl-pk-grid.is-featured {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1500px) {
+  .ovl-typepicker .ovl-pk-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1050px) {
+  .ovl-typepicker .ovl-pk-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ovl-typepicker .ovl-pk-grid.is-featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ovl-typepicker .ovl-pk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--o-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.ovl-typepicker .ovl-pk-card:hover:not(:disabled),
+.ovl-typepicker .ovl-pk-card:focus-visible {
+  border-color: rgba(240, 138, 36, 0.6);
+  background: rgba(240, 138, 36, 0.07);
+}
+.ovl-typepicker .ovl-pk-card:focus-visible {
+  outline: 2px solid var(--o-accent);
+  outline-offset: 2px;
+}
+.ovl-typepicker .ovl-pk-card:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ovl-typepicker .ovl-pk-prev {
+  position: relative;
+  height: 108px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 8px 10px;
+  background:
+    radial-gradient(circle at 25% 15%, color-mix(in srgb, var(--g) 20%, transparent), transparent 60%),
+    radial-gradient(circle at 85% 95%, color-mix(in srgb, var(--g2) 14%, transparent), transparent 55%), #121317;
+}
+.ovl-typepicker .ovl-pk-card.is-featured .ovl-pk-prev {
+  height: 150px;
+}
+.ovl-typepicker .ovl-pk-card.is-featured .ovl-pk-tx b {
+  font-size: 14px;
+}
+/* the design on show (keyed, so each new one fades in), above the design's name and dots */
+.ovl-typepicker .ovl-pk-sw {
+  position: absolute;
+  inset: 8px 10px 26px;
+  display: block;
+  animation: ovl-pk-in 0.35s ease-out;
+}
+@keyframes ovl-pk-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ovl-typepicker .ovl-pk-sw {
+    animation: none;
+  }
+}
+.ovl-typepicker .ovl-pk-dz {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ovl-typepicker .ovl-pk-dn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--o-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* "Pro": the design on show isn't on the streamer's plan */
+.ovl-typepicker .ovl-pk-pro {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffc27a;
+  background: rgba(240, 138, 36, 0.16);
+  border: 1px solid rgba(240, 138, 36, 0.4);
+}
+.ovl-typepicker .ovl-pk-dots {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+.ovl-typepicker .ovl-pk-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition:
+    background 0.2s,
+    width 0.2s;
+}
+.ovl-typepicker .ovl-pk-dots i.is-on {
+  width: 12px;
+  border-radius: 3px;
+  background: var(--g);
+}
+.ovl-typepicker .ovl-fit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ovl-typepicker .ovl-fit-in {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  transform-origin: center;
+}
+.ovl-typepicker .ovl-pk-tx {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 2px 2px;
+  min-width: 0;
+}
+.ovl-typepicker .ovl-pk-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  background: linear-gradient(145deg, var(--g), var(--g2));
+}
+.ovl-typepicker .ovl-pk-tx b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-typepicker .ovl-pk-tx small {
+  display: block;
+  font-size: 12px;
+  color: var(--o-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovl-typepicker .ovl-i {
+  flex: none;
+}
+@media (max-height: 760px) {
+  .ovl-typepicker .ovl-pk-prev {
+    height: 84px;
+  }
+  .ovl-typepicker .ovl-pk-card.is-featured .ovl-pk-prev {
+    height: 112px;
+  }
+  .ovl-typepicker .ovl-pk-body {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .ovl .ovl-ksum {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ovl .ovl-ktry {
+    display: flex;
+    padding: 8px;
+  }
+  .ovl .ovl-ktry > span {
+    display: none;
+  }
+}
+@media (max-height: 900px) {
+  .ovl .ovl-addcard .ovl-arow.is-ready:nth-of-type(n + 5) {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  .ovl .ovl-addcard .ovl-arow.is-ready:nth-of-type(n + 4) {
+    display: none;
+  }
+}
+
+/* ── plan locks (overlays.designs / overlays.styling / overlays.count): calm, no motion ── */
+.ovl .ovl-lockpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  margin: -2px 0;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--o-accent-text);
+  background: rgba(240, 138, 36, 0.12);
+  border: 1px solid rgba(245, 165, 90, 0.4);
+  cursor: default;
+}
+.ovl button.ovl-lockpill {
+  cursor: pointer;
+}
+.ovl button.ovl-lockpill:hover {
+  background: rgba(240, 138, 36, 0.2);
+}
+.ovl button.ovl-lockpill:focus-visible {
+  outline: 2px solid var(--o-accent);
+  outline-offset: 2px;
+}
+.ovl .ovl-lockic {
+  display: inline-grid;
+  place-items: center;
+  color: var(--o-accent-text);
+}
+.ovl .ovl-dt.is-locked .ovl-dprev > :not(img) {
+  opacity: 0.5;
+}
+.ovl .ovl-dt.is-locked .ovl-dn {
+  color: var(--o-text-3);
+}
+.ovl .ovl-dt.is-locked:hover {
+  border-color: rgba(245, 165, 90, 0.35);
+}
+.ovl .ovl-dt.is-locked:disabled {
+  opacity: 1;
+}
+.ovl .ovl-dt .ovl-ck.is-lock {
+  background: #2a2c32;
+  color: var(--o-accent-text);
+  box-shadow:
+    0 0 0 2px #1d1e22,
+    inset 0 0 0 1px rgba(245, 165, 90, 0.45);
+}
+.ovl .ovl-gtile.is-locked .ovl-gart > :not(img) {
+  opacity: 0.5;
+}
+.ovl .ovl-gtile.is-locked .ovl-pick {
+  color: var(--o-accent-text);
+}
+.ovl .ovl-gtile.is-locked:disabled {
+  opacity: 1;
+}
+.ovl .ovl-colorpick.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ovl .ovl-colorpick.is-disabled input {
+  cursor: default;
+}
+.ovl .ovl-ost.is-locked {
+  color: var(--o-accent-text);
+}
+.ovl .ovl-plannote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 12px;
+  background: rgba(240, 138, 36, 0.07);
+  border: 1px solid rgba(245, 165, 90, 0.28);
+}
+.ovl .ovl-plannote-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  color: var(--o-accent-text);
+  background: rgba(240, 138, 36, 0.14);
+}
+.ovl .ovl-plannote p {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--o-text-2);
+}
+.ovl .ovl-plannote b {
+  color: var(--o-text);
+  font-weight: 600;
+}
+.ovl .ovl-plannote-btn {
+  flex: none;
+  height: 30px;
+}
+/* The note costs a row: the design thumbnails give it back, so the tab still fits without scrolling. */
+.ovl .ovl-sbody:has(> .ovl-plannote) {
+  --dtH: clamp(38px, 6vh, 70px);
+}
+@media (max-height: 900px) {
+  /* Short windows: the locks on each control say it; the note would push the tab into scrolling. */
+  .ovl .ovl-plannote {
+    display: none;
+  }
+}
+
+/* like goal text options (#208) */
+.ovl-sizes.is-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.ovl-lgo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ovl-lgo .ovl-sizes {
+  flex: 1;
+  min-width: 0;
+}

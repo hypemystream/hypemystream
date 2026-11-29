@@ -1,0 +1,38 @@
+[
+  {
+    "id": "40066dff-f562-42c0-8b48-123215dc73ed",
+    "gameId": "0b6bb647-3e6a-4f76-ac97-cd46d70dffb9",
+    "code": "join_blue_team",
+    "name": "Join Blue Team",
+    "description": "This allows the user to join the blue team",
+    "category": null,
+    "enabled": true,
+    "fields": "[{\"name\":\"username\",\"type\":\"both\",\"defaultValue\":\"{nickname}\"}]",
+    "webhookUrl": "http://localhost:5729/joinBlueTeam",
+    "webhookGiftName": null,
+    "bannerImageUrl": null,
+    "bannerImageScale": 1,
+    "bannerImageOffsetX": 0,
+    "bannerImageOffsetY": 0,
+    "updatedAt": "2026-04-13T14:41:52.205Z",
+    "streamerSensitive": false
+  },
+  {
+    "id": "31e2172e-84c6-4a50-b3c7-ee4c4f58f8f8",
+    "gameId": "0b6bb647-3e6a-4f76-ac97-cd46d70dffb9",
+    "code": "join_red_team",
+    "name": "Join Red Team",
+    "description": "This allows the user to join the blue team",
+    "category": null,
+    "enabled": true,
+    "fields": "[{\"name\":\"username\",\"type\":\"both\",\"defaultValue\":\"{nickname}\"}]",
+    "webhookUrl": "http://localhost:5729/joinRedTeam",
+    "webhookGiftName": null,
+    "bannerImageUrl": null,
+    "bannerImageScale": 1,
+    "bannerImageOffsetX": 0,
+    "bannerImageOffsetY": 0,
+    "updatedAt": "2026-04-13T14:42:38.040Z",
+    "streamerSensitive": false
+  }
+]
