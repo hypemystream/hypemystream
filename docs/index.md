@@ -30,7 +30,7 @@ HypeMyStream is a desktop app for streamers. This is the open-source, self-hoste
 - **Everything is unlocked.** No plans, no limits.
 - **It connects straight to TikTok LIVE** from your computer. An offline simulation lets you try everything without
   going live.
-- **It comes with the original game library:** 104 games are offered, 96 of them work in this release. Mods are
+- **It comes with the original game library:** 107 games are offered, 99 of them work in this release. Mods are
   downloaded when you install a game and checked before they are used.
 
 The Windows installer is on [GitHub Releases](https://github.com/hypemystream/hypemystream/releases). You can also

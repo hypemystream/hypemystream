@@ -13,6 +13,7 @@ import {
   initInternalGame,
 } from "./internal-game/game-window";
 import { closeAllRemoteGameWindows, initRemoteGame } from "./internal-game/remote-game-window";
+import { setWebGamesRoot } from "./internal-game/web-games";
 import { registerIpcHandlers } from "./ipc-handlers";
 import {
   getOverlayWindow,
@@ -216,6 +217,8 @@ if (!gotTheLock) {
       // The original game library ships as extraResources (electron-builder.yml) next to the asar.
       const resourcesDir = app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), "resources");
       setLocalCatalogDirectory(path.join(resourcesDir, "catalog"));
+      // Hosted web games are downloaded here on first play and served by the local server at /play/<gameKey>/.
+      setWebGamesRoot(path.join(app.getPath("userData"), "web-games"));
       await startLocalObsServer();
     }
     const uncleanShutdown = hadUncleanShutdown();

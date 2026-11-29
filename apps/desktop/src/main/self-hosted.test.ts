@@ -23,7 +23,7 @@ describe("self-hosted build: no HypeMyStream cloud", () => {
       .map((path) => relative(DESKTOP, path).split("\\").join("/"))
       .sort();
     // api-client: the cloud base (local mode answers in-process); tts-service: the cloud TTS (local mode uses the
-    // OS voices); hms-remote: hosted /play games (refused in local mode).
+    // OS voices); hms-remote: hosted /play games (cloud mode; local mode serves them from 127.0.0.1).
     expect(files).toEqual([
       "src/main/api-client.ts",
       "src/main/engines/hms-remote/handler.ts",

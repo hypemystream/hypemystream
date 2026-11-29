@@ -27,7 +27,7 @@ features listed below as "not available" answer with `SELF_HOSTED_UNAVAILABLE`.
 | Mod downloads (cloud storage) | GitHub Releases `mods-v1`, checked against the original sha256. |
 | TikTok LIVE relay `wss://api.hypemystream.com/ws/live` | Direct connection from the computer (`tiktok-direct-connector.ts`), or offline simulation. |
 | TTS `tts.hypemystream.com` | The computer's own voices (macOS `say`, Windows speech). |
-| Hosted web games `api.hypemystream.com/play` (8 games) | Not listed; launching one is refused: "isn't available in the self-hosted version". |
+| Hosted web games `api.hypemystream.com/play` | Dropper, Strimmer and Leaf Blower: the original files are downloaded from GitHub Releases `web-games-v1` on first launch (sha256 checked), extracted to `web-games/` in the app's data folder and served by the local server at `http://127.0.0.1:39217/play/<game>/`; no session cookie. The other 6 are not listed; launching one is refused: "isn't available in the self-hosted version". |
 | Remote Minecraft servers (`<code>.play.hypemystream.com`), Roblox games (cloud relay) | Listed, but linking and commands answer "isn't available in the self-hosted version". |
 | Auto-updater feed `api.hypemystream.com/api/updates` | Auto-updater off. Builds publish update metadata to GitHub Releases of `hypemystream/hypemystream`; Settings shows "New versions are on GitHub Releases" with a Releases button. |
 | Support tickets, bug reports | Off. Help & support points to GitHub issues and Discord; the floating bug button is hidden. |

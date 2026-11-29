@@ -15,7 +15,7 @@ backend serves it, so nothing is fetched from the old HypeMyStream cloud.
 
 | Path | Content |
 |---|---|
-| `games.json` | The original catalog: 112 games. Ids, names, descriptions, engines, engine configs and versions are unchanged. |
+| `games.json` | The original catalog (112 games) plus HMS - Leaf Blower, which was added to HypeMyStream after 0.3.150. Ids, names, descriptions, engines, engine configs and versions are unchanged. |
 | `commands/<gameId>.json` | The original per-game commands (5,640 in total), copied byte for byte. |
 | `art/<gameId>/{icon,banner,poster}.webp` | The original artwork, resized (icons 256 px, banners 1280 px wide, posters 720 px wide) and re-encoded as WebP (quality 82, transparency kept). 18.6 MB instead of 146 MB. |
 | `gifts/<platform>.json`, `gifts/tiktok/*` | The original gift catalogs: 1,075 TikTok gifts with their icons. YouTube, Twitch and Kick were empty in the original too. |
@@ -64,10 +64,22 @@ Exceptions:
 
 ## Not available in the self-hosted version
 
-- **8 hosted web games** (`engine: "hms-remote"`, `game-hms-*-remote`): Dropper, Strimmer, Let's Build Up,
-  Diamond Hunter, Flapping Frenzy, Hopping Havoc, Planet Blaster and Spiral Drop. They ran on the HypeMyStream
-  cloud, and their files were never part of the desktop app. Their rows stay in `games.json` with
-  `selfHosted: { available: false, reason }`, but the local API leaves them out of `/api/games`.
+- **6 hosted web games** (`engine: "hms-remote"`, `game-hms-*-remote`): Let's Build Up, Diamond Hunter, Flapping
+  Frenzy, Hopping Havoc, Planet Blaster and Spiral Drop. They ran on the HypeMyStream cloud, and their files were
+  never part of the desktop app. Their rows stay in `games.json` with `selfHosted: { available: false, reason }`,
+  but the local API leaves them out of `/api/games`.
+
+## Hosted web games that run locally
+
+Dropper, Strimmer and Leaf Blower (`engine: "hms-remote"`) are the original game files, packaged by
+`tools/package-web-games.py` (each file checked against the capture's sha256 list; deterministic zips with the game
+folder at the zip root) and published on the GitHub release `web-games-v1`. `tools/import-web-games.py` adds a
+`webGame: { url, sha256, size, version }` field to their rows (and imports Leaf Blower's record, WebP artwork and
+43 commands). On first launch the app downloads the zip, checks its size and sha256, extracts it (entries with
+`..`, absolute paths, backslashes or symlinks are refused) into `<userData>/web-games/<gameKey>/<version>/` and
+opens the game window at `http://127.0.0.1:<port>/play/<gameKey>/index.html`. The local server serves only the
+installed version of a listed game; the game window may load nothing but those `/play/` files. Live events reach
+the game as before, through the loopback webhook port in each command's `webhookUrl`.
 - **Roblox games** (4): commands went through the cloud relay (`/api/roblox-dispatch`) to the Roblox servers.
   They stay listed, but commands cannot reach Roblox without that relay.
 - **Minecraft Parkour and Minecraft Dropper**: hosted minigames with no local plugin, as in the original

@@ -817,9 +817,11 @@
       ],
       "modSha256": null,
       "modSize": null,
-      "selfHosted": {
-        "available": false,
-        "reason": "Hosted web game: it ran on the HypeMyStream cloud and its files were never part of the desktop app, so it is not available in the self-hosted version."
+      "webGame": {
+        "url": "https://github.com/hypemystream/hypemystream/releases/download/web-games-v1/dropper-1.0.zip",
+        "sha256": "e6e89ad575a364d2fa1cf5e85bfeb9d4693b430aa9683ae2bbd4dd6d3a208ee8",
+        "size": 385806,
+        "version": "1.0"
       }
     },
     {
@@ -1100,9 +1102,11 @@
       ],
       "modSha256": null,
       "modSize": null,
-      "selfHosted": {
-        "available": false,
-        "reason": "Hosted web game: it ran on the HypeMyStream cloud and its files were never part of the desktop app, so it is not available in the self-hosted version."
+      "webGame": {
+        "url": "https://github.com/hypemystream/hypemystream/releases/download/web-games-v1/strimmer-1.0.zip",
+        "sha256": "8981e7e733a920f00defec30cf4dd64f9fb579364fce258ec288061765e7001d",
+        "size": 36555823,
+        "version": "1.0"
       }
     },
     {
@@ -3843,6 +3847,53 @@
       "selfHosted": {
         "available": false,
         "reason": "Hosted web game: it ran on the HypeMyStream cloud and its files were never part of the desktop app, so it is not available in the self-hosted version."
+      }
+    },
+    {
+      "id": "game-hms-leaf-blower-remote",
+      "name": "HMS - Leaf Blower",
+      "iconUrl": "/catalog/art/game-hms-leaf-blower-remote/icon.webp",
+      "bannerUrl": "/catalog/art/game-hms-leaf-blower-remote/banner.webp",
+      "posterUrl": "/catalog/art/game-hms-leaf-blower-remote/poster.webp",
+      "storeLinks": {},
+      "collections": [],
+      "description": null,
+      "engine": "hms-remote",
+      "gameLocation": null,
+      "modFileUrl": null,
+      "modVersion": "1.0",
+      "modManifest": null,
+      "releaseStatus": "new",
+      "visibility": "hidden",
+      "hmacEnabled": false,
+      "displayOrder": 0,
+      "serverOrigin": null,
+      "modSlug": "hms-leaf-blower-remote",
+      "keyboardGapMs": null,
+      "steamAppId": null,
+      "engineConfig": {
+        "entry": "index.html",
+        "engine": "hms-remote",
+        "window": {
+          "width": 1280,
+          "height": 720
+        },
+        "gameKey": "leaf-blower",
+        "webhookPort": 7325
+      },
+      "createdAt": "2026-11-25T03:28:58.435Z",
+      "updatedAt": "2026-11-25T03:29:14.124Z",
+      "state": "alpha",
+      "providers": [
+        "HypeMyStream"
+      ],
+      "modSha256": null,
+      "modSize": null,
+      "webGame": {
+        "url": "https://github.com/hypemystream/hypemystream/releases/download/web-games-v1/leaf-blower-1.0.zip",
+        "sha256": "29b8f0068ca772742a2dc986ea21b8b0998c6fcf85ce086b5e9aca89a5da024b",
+        "size": 60679102,
+        "version": "1.0"
       }
     },
     {

@@ -61,17 +61,23 @@ More screenshots and step-by-step guides are on the [documentation site](https:/
 
 ## Supported games
 
-The bundled catalog is the original HypeMyStream 0.3.150 library: **112 games, of which 104 are offered in this
-release.** 85 of them use a mod package; those packages are not inside the installer, they are downloaded on demand
-from the GitHub release [`mods-v1`](https://github.com/hypemystream/hypemystream/releases/tag/mods-v1) and checked
-against their sha256 before they are installed. You need your own copy of each game.
+The bundled catalog is the original HypeMyStream 0.3.150 library plus HMS - Leaf Blower: **113 games, of which 107
+are offered in this release.** 85 of them use a mod package; those packages are not inside the installer, they are
+downloaded on demand from the GitHub release [`mods-v1`](https://github.com/hypemystream/hypemystream/releases/tag/mods-v1)
+and checked against their sha256 before they are installed. You need your own copy of each game. The 3 hosted web
+games (HMS - Dropper, HMS - Strimmer, HMS - Leaf Blower) are downloaded from the GitHub release
+[`web-games-v1`](https://github.com/hypemystream/hypemystream/releases/tag/web-games-v1) the first time you launch
+them, checked against their sha256 and run from the app's local server; nothing else is needed.
 
-Not all 104 can be played in this release: **96 work locally, and 8 are listed but do not work without the
+Not all 107 can be played in this release: **99 work locally, and 8 are listed but do not work without the
 HypeMyStream cloud or a missing file** (the 4 Roblox games, Minecraft Parkour, Minecraft Dropper, Rollin' Ravioli and
-Keyboard Game, which has no default mappings; see [Limitations](#limitations-of-the-self-hosted-version)).
+Keyboard Game, which has no default mappings; see [Limitations](#limitations-of-the-self-hosted-version)). Of the 99,
+GameTik: League of Monsters is marked Coming Soon, as in the original, and can't be added yet.
+
+![HMS - Leaf Blower, one of the hosted web games, running from the app's local server](docs/assets/screenshots/web-game-leaf-blower.webp)
 
 <details>
-<summary>All 104 games by engine</summary>
+<summary>All 107 games by engine</summary>
 
 - **Unity** (53): 7 Days to Die, A Difficult Game About Climbing, A Weird Game About Sausage, Blind Box Shop Simulator, Bookshop Simulator, Brick by Brick: Tidy Up the Small Town!, Bunker Tidy Up, Can 'Em All, ClusterTruck, CRACK, Drive UP: Together, Driving Is Hard, Dumb Ways to Build, Egging On, Flipping is Hard, Fluff'n'Roll, Fruit Mountain, Gamble With Your Friends, Get To Work, Getting Over It, GRASS.EXE, Hamster Ballers, How to Fish, Log Riders, Marble Trap, MegaStore Simulator, Megastore: Tidy Up Together, Moon Sweepers, Needle In A Haystack, One Million Coins, Paddle Paddle Paddle, Playrooms, Post Office Tidy Up!, Potato Simulato: Together Co-op, PowerWash Simulator, Punch The Walls, R.E.P.O., Raft, Shelve the Potions!, SHRED A BILLION, Sort Them Ducks, Supermarket Chaos, Supermarket Simulator, TCG Card Shop Simulator, The Classrooms, The Game of Sisyphus, Too Many Balls, Too Many Toys!, Trees Hate You, Unharvest, Valheim, Waterpark Simulator, Wheel Make It Demo
 - **Unreal Engine** (22): Better Mart Simulator, Chained Together, Choo-Choo Charles, Climb With Wheelbarrow, Don't Drop The Cake, Escape the Backrooms, Granny: Escape Together, Handstand Hank, Hogwarts Legacy, I'm a Wizard, But I Dig, Meccha Chameleon, Only Climb: Better Together, Palworld, Paver: Tidy Up Together, Quarantine Zone: The Last Check, Retro Rewind, Return to Moria, Rollin' Ravioli, Scarlet Skips, Shelves and Sorcery, Slackers — Carts of Glory, Sort The Capybaras
@@ -79,6 +85,7 @@ Keyboard Game, which has no default mappings; see [Limitations](#limitations-of-
 - **GTA San Andreas / GTA V** (8): GTA San Andreas: Chaos Mode, GTA San Andreas: Mt Chiliad, GTA V Enhanced: Chaos Mode, GTA V Enhanced: Mt Chiliad, GTA V Enhanced: Mt Chiliad V2, GTA V Legacy: Chaos Mode, GTA V Legacy: Mt Chiliad, GTA V Legacy: Mt Chiliad V2
 - **Roblox** (4): HMS - Backrooms Parkour, HMS - Marble Run, HMS - Tidy Up, Roblox: Parkour
 - **Minecraft** (3): Minecraft - Survival, Minecraft Dropper, Minecraft Parkour
+- **Hosted web games** (3, run by the app itself): HMS - Dropper, HMS - Leaf Blower, HMS - Strimmer
 - **Insomniac** (1): Marvel's Spider-Man Remastered
 - **Call of Duty Zombies** (1): Call of Duty: Black Ops III Zombies
 - **Keyboard input** (1): Keyboard Game
@@ -139,6 +146,7 @@ The repository layout:
 | `apps/desktop/resources/catalog` | The bundled game catalog, commands, artwork and gift catalogs |
 | `packages/*` | Shared `@hms/*` packages: game manifests, mod engines (install/launch logic per engine), overlays, Lucky, Mute Wheel, i18n, API contract, feature flags |
 | `tools/import-original-catalog.py` | Rebuilds `resources/catalog` and the mod release assets from the original asset package |
+| `tools/package-web-games.py`, `tools/import-web-games.py` | Package the hosted web games for the `web-games-v1` release and point the catalog at the zips |
 | `tools/mac-dmg` | Optional helpers for an unsigned macOS DMG built on Linux (not part of the release; you have to put `mkfs.hfsplus`, libdmg-hfsplus and `rcodesign` into `tools/mac-dmg/bin` yourself, that folder is not in git) |
 | `docs/` | Notes on the self-hosted version, TikTok LIVE, the game library and releasing |
 
@@ -198,6 +206,7 @@ Everything stays on your computer, in the app's data folder:
 | `local-unlimited-state.json` | Your setup: games, gift mappings, sounds, jumpscares, overlays, Lucky, Mute Wheel, TTS settings |
 | `local-settings.json` | TikTok LIVE settings, including your sign key |
 | `sessions/` | App logs |
+| `web-games/` | The hosted web games you have launched (downloaded on first launch; safe to delete) |
 
 Uploaded sounds and images are stored inside `local-unlimited-state.json`. Back up the folder to keep your setup;
 delete it to start over. Mods are installed into the game folders of the games themselves.
@@ -206,8 +215,9 @@ delete it to start over. Mods are installed into the game folders of the games t
 
 The original HypeMyStream used a cloud service. Features that only worked through it are off:
 
-- **Hosted web games** (Dropper, Strimmer, Let's Build Up, Diamond Hunter, Flapping Frenzy, Hopping Havoc, Planet
-  Blaster, Spiral Drop) ran on HypeMyStream's servers and are not included.
+- **Hosted web games**: Dropper, Strimmer and Leaf Blower run locally (see above). The other six (Let's Build Up,
+  Diamond Hunter, Flapping Frenzy, Hopping Havoc, Planet Blaster, Spiral Drop) ran on HypeMyStream's servers and are
+  not included.
 - **Roblox games** (4) are listed, but commands cannot reach Roblox without the cloud relay.
 - **Minecraft Parkour and Minecraft Dropper** were hosted servers and are not available. Minecraft – Survival (local
   server) works.
@@ -218,7 +228,8 @@ The original HypeMyStream used a cloud service. Features that only worked throug
 - **YouTube and Twitch** need your own developer credentials (see the environment variables).
 - **No automatic updates, bug reports, support tickets or share codes.** Use GitHub issues instead.
 - Mod downloads (GitHub) and some third-party mod runtimes (UE4SS, CLEO Redux, Ultimate ASI Loader, ScriptHookV,
-  BepInEx) still need the internet when a game is installed.
+  BepInEx) still need the internet when a game is installed. The hosted web games need it once, on their first
+  launch.
 - The installer is not code-signed.
 
 What the app still talks to, and what was switched off: [docs/self-hosted.md](docs/self-hosted.md).
@@ -244,8 +255,9 @@ Issues and pull requests are welcome at https://github.com/hypemystream/hypemyst
 ## License
 
 [MIT](LICENSE) © 2026 HypeMyStream. The MIT license covers the source code only. Game artwork, TikTok gift icons,
-fonts and the mod loaders inside the mod packages (BepInEx and others) belong to their owners and keep their own
-terms: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+fonts, the mod loaders inside the mod packages (BepInEx and others) and the third-party parts of the hosted web games
+(three.js, the Fredoka font, textures) belong to their owners and keep their own terms: see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Third-party npm packages keep their own licenses. `tiktok-live-connector` is pinned to 2.4.0, the last MIT release;
 newer releases are AGPL-3.0.

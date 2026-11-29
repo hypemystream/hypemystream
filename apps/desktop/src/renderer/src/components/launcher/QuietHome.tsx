@@ -8,12 +8,13 @@ import { useGames } from "../../data/games";
 import { useLiveStats, useLiveCapabilities } from "../../data/live";
 import { soundboardOpts, jumpscareOpts, useSetSoundboardEnabled, useSetJumpscareEnabled } from "../../data/mappings";
 import { useChangelogs } from "../../data/media";
-import { useMcRemoteLink, useGameSetupStatus } from "../../data/setup";
+import { useMcRemoteLink, useGameSetupStatus, useInternalGameState } from "../../data/setup";
 import { useStreamOverlays } from "../../data/stream-overlays";
 import { useTtsSettings, useSetTtsEnabled } from "../../data/tts";
 import { useWebhookSettings, useWebhookMappings, useSetWebhookEnabled } from "../../data/webhooks";
 import { useIsGameConnected } from "../../hooks/useGameConnection";
 import { notify } from "../../lib/toast";
+import { isLiveGameCardConnected, usesInternalGameWindow } from "../game-page/useGameConnectionState";
 import { lockCopy } from "../lock-copy";
 import { useLuckyHomeKeys } from "../lucky/LuckyHomeKeys";
 import { useMcPlaySlot, useMcGoLiveNudge, McServerBadge } from "../minecraft/quiet/McPlayCard";
@@ -165,7 +166,10 @@ function RemoteMinecraftClosedCard(props) {
 function LaunchableLiveGameCard(props) {
   const t2 = useT();
   const { game: game2, onOpenGame } = props;
-  const connected = useIsGameConnected(game2.id);
+  const probeConnected = useIsGameConnected(game2.id);
+  // Hosted and built-in web games never connect a mod: they count as running while their game window is open.
+  const { data: internalGameState } = useInternalGameState(game2.id);
+  const connected = isLiveGameCardConnected(game2.engine, probeConnected, internalGameState);
   const { isPending: statusPending } = useGameSetupStatus(game2.id);
   const launch = useLaunchStatus(game2, connected, (message) => notify.error(message));
   const name2 = game2.name;
@@ -229,6 +233,9 @@ function LaunchableLiveGameCard(props) {
         modal,
       };
     }
+  } else if (usesInternalGameWindow(game2.engine)) {
+    // No mod to connect: the card would otherwise read "Game running · mod connected".
+    slot = { status: t2("Game window open"), tone: "ok", editPrimary: true };
   }
   return <LiveGameCardView {...props} launch={slot} />;
 }

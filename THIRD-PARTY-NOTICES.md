@@ -40,6 +40,21 @@ many of them contain third-party mod loaders and libraries:
 The LGPL components are included as unmodified binaries. Their source code is available from the upstream projects
 linked above, and you may replace them with your own builds of the same version.
 
+## In the hosted web games (GitHub release `web-games-v1`)
+
+The three hosted web games (HMS - Dropper, HMS - Strimmer, HMS - Leaf Blower) are the original HypeMyStream game
+builds, unchanged: minified JavaScript, CSS, 3D models (`.glb`), textures and fonts. The zips contain no licence or
+credits files. Third-party parts that can be identified in them:
+
+| Component | Found in | License (upstream) |
+| --- | --- | --- |
+| [three.js](https://github.com/mrdoob/three.js) r184, bundled into `assets/index-*.js` | All three games | MIT |
+| [Fredoka](https://fonts.google.com/specimen/Fredoka) variable font (`assets/fredoka-*-wght-normal-*.woff2`, Hebrew, Latin and Latin Extended subsets) | HMS - Strimmer, HMS - Leaf Blower | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| Poly Haven textures White Planks Clean, Brown Planks 09, Weathered Brown Planks, Roof 09 and Farm Soil (`paintwood-*`, `sleeper-*`, `shiplap-*`, `claytile-*`, `soil-*` `.jpg`) | HMS - Leaf Blower | [CC0](https://polyhaven.com/license) (public domain) |
+
+The Poly Haven entries come from the texture credits that Leaf Blower carries inside its JavaScript bundle. The
+origin of the other textures and of the 3D models is not recorded in the game files.
+
 ## Downloaded at install time
 
 Some games need runtimes that the app downloads from their own publishers when you set up the game: Ultimate ASI

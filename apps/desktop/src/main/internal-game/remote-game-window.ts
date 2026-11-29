@@ -2,9 +2,11 @@ import { session, BrowserWindow } from "electron";
 import * as path from "node:path";
 import { IpcChannels } from "../../shared/ipc-channels";
 import { get } from "../api-client";
+import { getLocalObsOrigin, isLocalUnlimitedEnabled } from "../local-dev-api";
 import { log } from "../log-collector";
 import { startInternalWebhookServer, stopInternalWebhookServer } from "./internal-webhook-server";
 import { parseHmsRemoteEngineConfig } from "@hms/game-manifest";
+import { isAllowedLocalWebGameRequest } from "./web-games";
 
 export const REMOTE_GAME_PARTITION = "persist:hms-remote";
 const PARTITION = REMOTE_GAME_PARTITION;
@@ -72,6 +74,15 @@ export function initRemoteGame(mainWindowGetter) {
   const ses = session.fromPartition(PARTITION);
   ses.setPermissionRequestHandler((_wc, perm, cb) => cb(isRemotePermissionAllowed(perm)));
   ses.setPermissionCheckHandler((_wc, perm) => isRemotePermissionAllowed(perm));
+  // Self-hosted: the games are served by the local server, which also answers the local API on the same origin.
+  // The game window may load its /play/ files and nothing else (no local API, no network).
+  if (isLocalUnlimitedEnabled()) {
+    ses.webRequest.onBeforeRequest((details, callback) => {
+      const allowed = isAllowedLocalWebGameRequest(details.url, getLocalObsOrigin());
+      if (!allowed) log("warn", `remote-game request blocked: ${details.url.slice(0, 200)}`);
+      callback({ cancel: !allowed });
+    });
+  }
 }
 
 export function openRemoteGameWindow(game, baseUrl) {

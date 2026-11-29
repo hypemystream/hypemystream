@@ -112,6 +112,82 @@ Mods are installed into the game's own folder, not into the app's data folder. T
 
 More fixes: [Troubleshooting]({{ '/troubleshooting.html' | relative_url }}).
 
+## Hosted web games
+
+**HMS - Dropper**, **HMS - Strimmer** and **HMS - Leaf Blower** are not games you own and mod. They are browser
+games made for HypeMyStream, and the app opens them in a game window of its own. In the original app they were
+loaded from HypeMyStream's servers; this release runs the original game files from your own computer instead.
+
+| Game | What it is | Commands | Download |
+| --- | --- | --- | --- |
+| **HMS - Dropper** | A falling game: drop down a tunnel, 100 levels. Starts with a photosensitivity warning. | 17 | about 0.4 MB |
+| **HMS - Strimmer** | First person with a strimmer: cut the grass, counted down by **Grass left**. | 37 | about 37 MB |
+| **HMS - Leaf Blower** | First person with a leaf blower: clear the leaves from a manor garden, counted down by **Leaves left**. Added to HypeMyStream after 0.3.150. | 43 | about 61 MB |
+
+![HMS - Strimmer running locally: a tornado and a hot-air balloon sent by viewers, and the Grass left counter]({{ '/assets/screenshots/web-game-strimmer.webp' | relative_url }})
+
+Gifts, likes, follows, shares and chat drive them like any other game: a viewer's gift drops a tornado, a balloon
+or a robot mower into the game, with the viewer's name on screen.
+
+### Play one
+
+1. Add the game in the **Library** and open its page. There is no mod to install and no game folder to pick.
+2. Click **Launch**. The first time, the app downloads the game, so the button stays busy for a moment (a few
+   seconds for Dropper, longer for the two big ones, depending on your connection).
+3. The game opens in its own window and the page shows **Game window open**. In Strimmer and Leaf Blower, click into
+   the window to take control of the mouse.
+4. Pick it for LIVE and set up its gift events as for any other game. To try them without going LIVE, use the
+   offline simulation.
+
+Later launches start straight away and need no internet. Game progress, such as Leaf Blower's **Continue**, is kept
+between restarts.
+
+![HMS - Dropper: the Blur and Shield effects sent by a viewer, with timers]({{ '/assets/screenshots/web-game-dropper.webp' | relative_url }})
+
+![HMS - Leaf Blower: the manor garden full of leaves and the Leaves left counter]({{ '/assets/screenshots/web-game-leaf-blower.webp' | relative_url }})
+
+### Where the games come from
+
+The games are the original HypeMyStream files, unchanged. They are not inside the installer. On the first
+**Launch** the app downloads one zip per game from the GitHub release
+[`web-games-v1`](https://github.com/hypemystream/hypemystream/releases/tag/web-games-v1):
+
+```
+https://github.com/hypemystream/hypemystream/releases/download/web-games-v1/<game>-<version>.zip
+```
+
+As with mods, the catalog carries each zip's size and sha256. A download that doesn't match is deleted and the
+game doesn't start. The message is the same one mods use ("The downloaded mod does not match its published
+checksum…"); just click **Launch** again.
+
+The app unpacks the game into the `web-games` folder in its data folder (see
+[Where your data lives]({{ '/getting-started/install-windows.html' | relative_url }}#where-your-data-lives)):
+
+| Path | Content |
+| --- | --- |
+| `web-games/<game>/<version>/` | The game's files: `index.html` and its `assets` folder |
+| `web-games/<game>/<version>.installed.json` | Written last, when the game is complete. Without it the app downloads the game again. |
+
+`<game>` is `dropper`, `strimmer` or `leaf-blower`. To free the space or force a fresh download, close the app and
+delete the game's folder. When an app update brings a new version of a game, the app downloads it on the next
+launch and removes the old one.
+
+The app's local server then serves the game at `http://127.0.0.1:39217/play/<game>/index.html` (on your own
+computer only; 39217 is the default port), and the game window loads only those files. Live events reach the game
+through a port on `127.0.0.1` (7323 for Dropper, 7324 for Strimmer, 7325 for Leaf Blower). No HypeMyStream account
+or cloud is involved.
+
+Unlike the game mods, the hosted web games are not Windows-only: they also run when you start the app from source on
+macOS.
+
+### The six that are not available
+
+The catalog has nine hosted web games: the eight of HypeMyStream 0.3.150 plus Leaf Blower. Six of them are not in
+this release: **Let's Build Up**, **Diamond Hunter**, **Flapping Frenzy**, **Hopping Havoc**, **Planet Blaster** and
+**Spiral Drop**. Like the other three, they ran on HypeMyStream's servers and were never part of the desktop app,
+but no copy of their files is available for this release, so there is nothing to run locally. They stay in the
+bundled catalog but are hidden from the library.
+
 ## Which games don't work in the self-hosted release
 
 The original HypeMyStream ran part of its library on its own servers. Those parts are gone, so a few games are
@@ -125,9 +201,9 @@ listed but can't be played.
 | **GameTik: League of Monsters** | **Coming Soon**, can't be added. | It was not released in the original either. |
 | **Keyboard Game** | Works, but starts with no gift events. | The cloud's default key mappings were not in the original files. Add your own. |
 
-Eight hosted web games (Dropper, Strimmer, Let's Build Up, Diamond Hunter, Flapping Frenzy, Hopping Havoc,
-Planet Blaster and Spiral Drop) are not listed at all. They ran on the HypeMyStream cloud, so this release hides
-them from the library.
+Six hosted web games (Let's Build Up, Diamond Hunter, Flapping Frenzy, Hopping Havoc, Planet Blaster and
+Spiral Drop) are not listed at all; see [Hosted web games](#hosted-web-games). **HMS - Dropper**, **HMS - Strimmer**
+and **HMS - Leaf Blower** do work: the app runs them itself.
 
 Everything else keeps its original local behaviour: Unity, Unreal, GTA, Marvel's Spider-Man Remastered,
 Call of Duty: Black Ops III Zombies, Minecraft - Survival, the GameTik webhook games and keyboard input.
@@ -140,7 +216,7 @@ mods and keyboard actions don't work there.
 
 Installing a game needs the internet once: the mod comes from GitHub, and some engines download a third-party mod
 loader (UE4SS, BepInEx libraries, CLEO Redux, Ultimate ASI Loader, ScriptHookV). Minecraft - Survival downloads
-its server and Java the first time. After that, the game and its mod talk to HypeMyStream only on your own PC
-(`127.0.0.1`).
+its server and Java the first time. A hosted web game is downloaded from GitHub on its first **Launch**. After
+that, the game and its mod talk to HypeMyStream only on your own PC (`127.0.0.1`).
 
 How the catalog and the mod release are built: [Game library internals]({{ '/self-hosted-game-library.html' | relative_url }}).

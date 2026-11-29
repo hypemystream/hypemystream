@@ -71,8 +71,12 @@ function mimeForFile(fileName, fallback = "application/octet-stream") {
 // resources by tools/import-original-catalog.py. Artwork paths (/catalog/...) are served by local-obs-server.
 const DEFAULT_CATALOG_DIRECTORY = join(__dirname, "../../resources/catalog");
 const GIFT_PLATFORMS = ["tiktok", "youtube", "twitch", "kick"];
-// Hosted web games ran on the HypeMyStream cloud; their files were never part of the desktop app.
-const SELF_HOSTED_HIDDEN_ENGINES = new Set(["hms-remote"]);
+// Hosted web games ran on the HypeMyStream cloud. The ones whose original files were published on the GitHub
+// release "web-games-v1" carry a webGame record: they are downloaded on first play and served by the local server
+// (internal-game/web-games.ts). The others stay hidden.
+function isSelfHostedHidden(game) {
+  return game.engine === "hms-remote" && !game.webGame;
+}
 let catalogDirectory = null;
 let bundledCatalog = null;
 
@@ -121,7 +125,7 @@ function localAssetUrl(value) {
 
 function catalogGames() {
   return loadBundledCatalog()
-    .games.filter((game) => !SELF_HOSTED_HIDDEN_ENGINES.has(game.engine))
+    .games.filter((game) => !isSelfHostedHidden(game))
     .map((game) => ({
       ...game,
       iconUrl: localAssetUrl(game.iconUrl),
@@ -131,7 +135,16 @@ function catalogGames() {
 }
 
 function catalogGame(gameId) {
-  return loadBundledCatalog().games.find((game) => game.id === gameId && !SELF_HOSTED_HIDDEN_ENGINES.has(game.engine));
+  return loadBundledCatalog().games.find((game) => game.id === gameId && !isSelfHostedHidden(game));
+}
+
+/** The catalog record of the hosted web game served at /play/<gameKey>/, or null (unknown, hidden or not a web game). */
+export function getLocalWebGame(gameKey) {
+  if (typeof gameKey !== "string" || gameKey.length === 0) return null;
+  const game = loadBundledCatalog().games.find(
+    (item) => item.engine === "hms-remote" && item.webGame && item.engineConfig?.gameKey === gameKey,
+  );
+  return game ? structuredClone(game) : null;
 }
 
 function commandsFor(gameId) {

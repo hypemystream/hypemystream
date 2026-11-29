@@ -10,6 +10,8 @@ import {
 import { startLocalObsServer, stopLocalObsServer } from "./local-obs-server";
 
 const RELEASE_BASE = "https://github.com/hypemystream/hypemystream/releases/download/mods-v1";
+const WEB_GAMES_BASE = "https://github.com/hypemystream/hypemystream/releases/download/web-games-v1";
+const WEB_GAME_IDS = ["game-hms-dropper-remote", "game-hms-strimmer-remote", "game-hms-leaf-blower-remote"];
 const CATALOG_DIR = join(__dirname, "../../resources/catalog");
 const bundled = JSON.parse(readFileSync(join(CATALOG_DIR, "games.json"), "utf8")).games;
 const bundledById = new Map(bundled.map((game) => [game.id, game]));
@@ -25,17 +27,19 @@ async function games() {
 }
 
 describe("original game library (local catalog)", () => {
-  it("bundles the 112 original games and serves all but the 8 cloud-hosted web games", async () => {
+  it("bundles the 112 original games plus Leaf Blower and hides the 6 hosted web games without files", async () => {
     expect(getLocalCatalogDirectory()).toBe(CATALOG_DIR);
-    expect(bundled).toHaveLength(112);
-    expect(bundled.filter((game) => game.engine === "hms-remote")).toHaveLength(8);
-    expect(bundled.filter((game) => game.engine === "hms-remote").every((g) => g.selfHosted?.available === false)).toBe(
-      true,
-    );
-
+    expect(bundled).toHaveLength(113);
+    const hosted = bundled.filter((game) => game.engine === "hms-remote");
+    expect(hosted).toHaveLength(9);
+    const hidden = hosted.filter((game) => !game.webGame);
+    expect(hidden).toHaveLength(6);
+    expect(hidden.every((game) => game.selfHosted?.available === false)).toBe(true);
+    expect(hosted.filter((game) => game.webGame).map((game) => game.id)).toEqual(WEB_GAME_IDS);
     const served = await games();
-    expect(served).toHaveLength(104);
-    expect(served.some((game) => game.engine === "hms-remote")).toBe(false);
+    expect(served).toHaveLength(107);
+    expect(served.filter((game) => game.engine === "hms-remote").map((game) => game.id)).toEqual(WEB_GAME_IDS);
+    for (const game of hidden) expect(served.some((item) => item.id === game.id)).toBe(false);
     for (const game of served) {
       const original = bundledById.get(game.id);
       expect(original).toBeDefined();
@@ -56,6 +60,48 @@ describe("original game library (local catalog)", () => {
       files.flatMap((file) => [...readFileSync(file, "utf8").matchAll(/https?:\/\/([^/:"\\\s]+)/g)].map((m) => m[1])),
     );
     expect([...hosts].sort()).toEqual(["127.0.0.1", "github.com", "localhost", "www.roblox.com"]);
+    // The project's own release files: mods on mods-v1, hosted web games on web-games-v1.
+    const ownUrls = files.flatMap((file) =>
+      [...readFileSync(file, "utf8").matchAll(/https:\/\/github\.com\/hypemystream\/[^"\\\s]+/g)].map((m) => m[0]),
+    );
+    expect(ownUrls).toHaveLength(85 + WEB_GAME_IDS.length);
+    for (const url of ownUrls) {
+      expect(url).toMatch(/^https:\/\/github\.com\/hypemystream\/hypemystream\/releases\/download\/(mods-v1|web-games-v1)\/[^/]+\.zip$/);
+    }
+    expect(ownUrls.filter((url) => url.startsWith(`${WEB_GAMES_BASE}/`))).toHaveLength(WEB_GAME_IDS.length);
+  });
+
+  it("points the three hosted web games at the web-games-v1 release with sha256, size and version", async () => {
+    for (const id of WEB_GAME_IDS) {
+      const game = bundledById.get(id);
+      expect(game.modFileUrl, id).toBeNull();
+      expect(game.selfHosted, id).toBeUndefined();
+      expect(Object.keys(game.webGame).sort()).toEqual(["sha256", "size", "url", "version"]);
+      expect(game.webGame.url).toBe(`${WEB_GAMES_BASE}/${game.engineConfig.gameKey}-${game.webGame.version}.zip`);
+      expect(game.webGame.sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(game.webGame.size).toBeGreaterThan(100_000);
+      expect(game.engineConfig).toMatchObject({ engine: "hms-remote", entry: "index.html" });
+    }
+    expect(bundledById.get("game-hms-strimmer-remote").engineConfig.gameKey).toBe("strimmer");
+    expect(bundledById.get("game-hms-dropper-remote").engineConfig.gameKey).toBe("dropper");
+    const leafBlower = bundledById.get("game-hms-leaf-blower-remote");
+    expect(leafBlower).toMatchObject({
+      name: "HMS - Leaf Blower",
+      engine: "hms-remote",
+      engineConfig: { gameKey: "leaf-blower", webhookPort: 7325, window: { width: 1280, height: 720 } },
+      iconUrl: "/catalog/art/game-hms-leaf-blower-remote/icon.webp",
+      bannerUrl: "/catalog/art/game-hms-leaf-blower-remote/banner.webp",
+      posterUrl: "/catalog/art/game-hms-leaf-blower-remote/poster.webp",
+    });
+    const commands = commandsOf("game-hms-leaf-blower-remote");
+    expect(commands).toHaveLength(43);
+    expect(commands.every((command) => command.gameId === leafBlower.id)).toBe(true);
+    expect(commands.every((command) => command.webhookUrl.startsWith("http://127.0.0.1:7325/"))).toBe(true);
+    expect(new Set(commands.map((command) => command.code)).size).toBe(43);
+
+    // Each hosted game listens on its own loopback webhook port.
+    const ports = bundled.filter((game) => game.engine === "hms-remote").map((game) => game.engineConfig.webhookPort);
+    expect(new Set(ports).size).toBe(ports.length);
   });
 
   it("resolves artwork to the local server and hides it until the server is up", async () => {

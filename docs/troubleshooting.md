@@ -42,6 +42,23 @@ If the app says the mod isn't installed, open **Help & support** → **Quick fix
 Some games in the library don't work in the self-hosted release (the Roblox games, Minecraft Parkour, Minecraft
 Dropper and Rollin' Ravioli). Keyboard Game works but starts with no gift events; add your own. See [Games and mods]({{ '/usage/games-and-mods.html' | relative_url }}).
 
+## A hosted web game won't start
+
+HMS - Dropper, HMS - Strimmer and HMS - Leaf Blower have no mod. The first **Launch** downloads the game from GitHub
+and checks it; then the game opens in its own window.
+
+| You see | What to do |
+| --- | --- |
+| **Launch** stays busy for a while the first time | The game is downloading (Strimmer about 37 MB, Leaf Blower about 61 MB). Wait for the game window. |
+| "The downloaded mod does not match its published checksum…" | The download was cut off or changed on the way. Click **Launch** again. Hosted web games share this message with mods. |
+| An error that GitHub can't be reached | Check that you're online and that github.com is reachable. The internet is only needed for the first launch. |
+| "Couldn't start … the local server isn't running." | The app's local server (the one that also serves the overlays) didn't start. Restart the app. |
+| The game window opens but gifts do nothing | Check that the game is picked for LIVE and the gift event is **On**. The game receives events on `127.0.0.1` port 7323 (Dropper), 7324 (Strimmer) or 7325 (Leaf Blower); another program on that port blocks them. |
+| The mouse doesn't move the view in Strimmer or Leaf Blower | Click into the game window to take control. |
+
+To force a fresh download, close the app and delete `web-games/<game>` in the app's data folder. More:
+[Hosted web games]({{ '/usage/games-and-mods.html' | relative_url }}#hosted-web-games).
+
 ## A mod won't download or install
 
 Mods are downloaded from GitHub when you install a game, then checked against their sha256. A package that doesn't

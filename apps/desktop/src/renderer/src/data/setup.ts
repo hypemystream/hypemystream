@@ -479,6 +479,8 @@ export const useInternalGameState = (gameId) =>
   useQuery({
     queryKey: setupKeys.internalGameState(gameId),
     queryFn: skipToken,
+    // Only pushed by the main process (window opened/loaded/closed): keep it while no page shows it.
+    gcTime: Number.POSITIVE_INFINITY,
   });
 
 export const useSmartAppControl = (enabled) =>

@@ -1,6 +1,8 @@
 import { post } from "../../api-client";
-import { isLocalUnlimitedEnabled } from "../../local-dev-api";
+import { getLocalObsOrigin, isLocalUnlimitedEnabled } from "../../local-dev-api";
+import { log } from "../../log-collector";
 import { REMOTE_GAME_PARTITION, openRemoteGameWindow } from "../../internal-game/remote-game-window";
+import { getWebGamesRoot, installWebGame, webGamePackage } from "../../internal-game/web-games";
 import { parseHmsRemoteEngineConfig } from "@hms/game-manifest";
 import { getEngineHost } from "@hms/mod-engines";
 
@@ -30,6 +32,23 @@ async function installGameSessionCookie(game, baseUrl) {
   });
 }
 
+async function launchLocalWebGame(game) {
+  const pkg = webGamePackage(game);
+  if (!pkg) throw new Error(`${game.name} is a hosted web game and isn't available in the self-hosted version.`);
+  const origin = getLocalObsOrigin();
+  if (!origin) throw new Error(`Couldn't start ${game.name}: the local server isn't running.`);
+  let reported = -1;
+  await installWebGame(getWebGamesRoot(), pkg, {
+    onProgress: ({ received, total }) => {
+      const percent = total ? Math.floor((received / total) * 10) * 10 : null;
+      if (percent === null || percent === reported) return;
+      reported = percent;
+      log("info", `Downloading ${game.name}: ${percent}% of ${Math.round(total / 1e6)} MB`);
+    },
+  });
+  openRemoteGameWindow(game, `${origin}/play`);
+}
+
 export const hmsRemoteHandler = {
   descriptor: descriptor,
   // No Steam scan / install dir — the bundle is remote. Return a non-disk sentinel so the IPC launch
@@ -38,9 +57,11 @@ export const hmsRemoteHandler = {
     return game.id;
   },
   async launch(_installPath, game) {
-    // Hosted web games are served from the HypeMyStream cloud (/play); the self-hosted build never opens them.
+    // Self-hosted: the original game files come from the GitHub release (downloaded and checked on first play)
+    // and the local server serves them at /play/<gameKey>/. No session cookie: nothing gates the local files.
     if (isLocalUnlimitedEnabled()) {
-      throw new Error(`${game.name} is a hosted web game and isn't available in the self-hosted version.`);
+      await launchLocalWebGame(game);
+      return { success: true };
     }
     const configuredBase = "https://api.hypemystream.com/play";
     const baseUrl = configuredBase;

@@ -67,6 +67,17 @@ export function gamePageEngine(game2) {
   };
 }
 
+/** Games that run in an app window (hms-internal, hms-remote) are connected while that window is open and loaded. */
+export function usesInternalGameWindow(engine) {
+  return engine === "hms-internal" || engine === "hms-remote";
+}
+
+/** The Home live-game card: window games follow their window, the others their mod connection. */
+export function isLiveGameCardConnected(engine, probeConnected, internalGameState) {
+  if (usesInternalGameWindow(engine)) return Boolean(internalGameState?.open && internalGameState?.ready);
+  return probeConnected;
+}
+
 export function useGameConnectionState({ game: game2, liveGame, engine }) {
   const { isRoblox, isHttpWebhook, isHmsInternal, isHmsRemote } = engine;
   const { data: robloxHeartbeatData } = useRobloxHeartbeat(game2.id, isRoblox);

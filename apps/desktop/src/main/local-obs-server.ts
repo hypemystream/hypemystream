@@ -1,6 +1,8 @@
-import { readFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
+import { servedWebGameDir, WEB_GAME_CSP, webGameMimeType } from "./internal-game/web-games";
 import {
   getLocalCatalogDirectory,
   getLocalObsSnapshot,
@@ -87,6 +89,50 @@ async function serveCatalogFile(request, response, parts) {
   return true;
 }
 
+/**
+ * Installed hosted web games (/play/<gameKey>/...): the files of the installed version only, read-only, never a
+ * directory listing. A game that is not installed (or not in the catalog) is a 404.
+ */
+async function serveWebGameFile(request, response, parts) {
+  if (parts.length < 3) return false;
+  const root = servedWebGameDir(parts[1]);
+  if (!root) return false;
+  const filePath = containedFile(path.resolve(root), parts.slice(2));
+  if (!filePath || filePath === path.resolve(root)) return false;
+  let info;
+  try {
+    info = await stat(filePath);
+  } catch {
+    return false;
+  }
+  if (!info.isFile()) return false;
+  const contentType = webGameMimeType(filePath);
+  const headers = {
+    "Content-Type": contentType,
+    "Content-Length": info.size,
+    "Cache-Control": "no-cache",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cross-Origin-Resource-Policy": "same-origin",
+  };
+  if (contentType.startsWith("text/html")) headers["Content-Security-Policy"] = WEB_GAME_CSP;
+  response.writeHead(200, headers);
+  if (request.method === "HEAD") {
+    response.end();
+    return true;
+  }
+  await new Promise((resolve, reject) => {
+    const stream = createReadStream(filePath);
+    stream.on("error", (error) => {
+      response.destroy(error);
+      reject(error);
+    });
+    response.on("close", resolve);
+    stream.pipe(response);
+  });
+  return true;
+}
+
 async function handleRequest(request, response) {
   const host = request.headers.host ?? "";
   if (!/^127\.0\.0\.1:\d+$/.test(host)) {
@@ -122,6 +168,10 @@ async function handleRequest(request, response) {
 
   if ((request.method === "GET" || request.method === "HEAD") && parts[0] === "catalog") {
     if (await serveCatalogFile(request, response, parts)) return;
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && parts[0] === "play") {
+    if (await serveWebGameFile(request, response, parts)) return;
   }
 
   if (request.method === "GET" || request.method === "HEAD") {

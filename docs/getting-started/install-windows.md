@@ -75,6 +75,7 @@ What is inside:
 | `local-unlimited-state.json` | Your setup: games, gift events, sounds, jumpscares, overlays, Lucky Wheel and Cards, Mute Wheel, TTS settings. Uploaded sounds and pictures are stored inside this file. |
 | `local-settings.json` | The TikTok LIVE settings, including your Euler Stream sign key. |
 | `sessions/` | App logs. |
+| `web-games/` | The hosted web games (Dropper, Strimmer, Leaf Blower) you have launched, downloaded on first launch. Safe to delete; they are downloaded again. |
 
 - **Back up:** close HypeMyStream and copy the whole folder.
 - **Start over:** close HypeMyStream and delete (or rename) the folder.

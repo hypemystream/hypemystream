@@ -23,6 +23,7 @@ Only for these:
 - **TikTok LIVE**: the connection to your LIVE, the Euler Stream sign server, and TikTok's pictures (avatars, gift
   icons).
 - **Mod downloads**: mods come from GitHub when you install a game.
+- **Hosted web games**: Dropper, Strimmer and Leaf Blower are downloaded from GitHub the first time you launch them.
 - **Game runtimes**: some games need a mod loader from its own site (for example UE4SS, BepInEx, CLEO Redux,
   ScriptHookV), and Minecraft - Survival downloads its server and Java the first time.
 
@@ -72,6 +73,15 @@ Some games in the library need the original HypeMyStream cloud or a missing file
 the Roblox games, Minecraft Parkour, Minecraft Dropper and Rollin' Ravioli. Keyboard Game works but starts with no
 gift events; add your own. See [Games and mods]({{ '/usage/games-and-mods.html' | relative_url }}). For other games, see
 [Troubleshooting]({{ '/troubleshooting.html' | relative_url }}#the-game-doesnt-react).
+
+## Can I play Dropper, Strimmer and Leaf Blower?
+
+Yes. These hosted web games ran on HypeMyStream's servers in the original app; this release runs the original game
+files on your own computer. The first **Launch** downloads the game from GitHub (Strimmer about 37 MB, Leaf Blower
+about 61 MB); after that it starts without the internet. The six other hosted web games (Let's Build Up, Diamond
+Hunter, Flapping Frenzy, Hopping Havoc, Planet Blaster and Spiral Drop) are not available, because no copy of their
+files exists for this release. See
+[Hosted web games]({{ '/usage/games-and-mods.html' | relative_url }}#hosted-web-games).
 
 ## Is modding safe for my game account?
 
