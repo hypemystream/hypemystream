@@ -1,3 +1,9 @@
+---
+title: "Releasing"
+parent: Development
+nav_order: 3
+---
+
 # Releasing
 
 There are two kinds of GitHub releases in `hypemystream/hypemystream`:

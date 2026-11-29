@@ -187,6 +187,7 @@ export function QuietSupportPage({ ticketId, onOpenTicket, onBack }) {
       version={version?.label ?? null}
       versionCopied={copied === "version"}
       onCopyVersion={() => version && void copy(version.copy, "version")}
+      selfHosted={selfHosted}
     />
   );
   const guide = (

@@ -71,7 +71,7 @@ export function SupportFrame({ view, ambientArt, head, guide, children, onSize }
   );
 }
 
-export function SupportHead({ onBack, version, onCopyVersion, versionCopied }) {
+export function SupportHead({ onBack, version, onCopyVersion, versionCopied, selfHosted = false }) {
   const t = useT();
   return (
     <div className="qsp-head">
@@ -84,7 +84,9 @@ export function SupportHead({ onBack, version, onCopyVersion, versionCopied }) {
       <h1>{t("Help & support")}</h1>
       <span className="qsp-sub">
         <b>{t("How can we help?")}</b>{" "}
-        {t("Chat with the team and other streamers on Discord, or message the team privately here.")}
+        {selfHosted
+          ? "Chat with the team and other streamers on Discord, or report an issue on GitHub."
+          : t("Chat with the team and other streamers on Discord, or message the team privately here.")}
       </span>
       <span className="qsp-sp" />
       {version && (

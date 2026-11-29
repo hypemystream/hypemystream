@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Art, posterArt } from "../art";
 import { QgPopover, QgMenuItem } from "../quiet-game/QgPopover";
-import { Toggle } from "../settings/AccountPanel";
 import { NIcon } from "./NewsIcons";
 import {
   useDates,
@@ -18,6 +17,7 @@ import {
   GameIcon,
   OwnStatus,
   GameAction,
+  Toggle,
 } from "./NewsParts";
 import { shortName } from "./news-format";
 import { keyed, markdownToPlain, isNewGame, parseDay, releaseMatches, postMatches } from "./news-model";

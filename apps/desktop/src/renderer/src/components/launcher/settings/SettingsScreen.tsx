@@ -1,4 +1,4 @@
-import { QsIcon } from "../system/icons";
+import { QsIcon } from "./icons";
 import { AccountPanel } from "./AccountPanel";
 import { DevicePanel } from "./DevicePanel";
 import { Hero } from "./Hero";

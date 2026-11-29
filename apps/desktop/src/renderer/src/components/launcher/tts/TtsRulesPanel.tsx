@@ -1,9 +1,8 @@
 import { useId, useState } from "react";
 import { findVoiceById } from "../../../../../shared/tts-voices";
-import { Switch } from "../entry/fields";
-import { Stepper } from "../mapping-window/controls";
 import { rich } from "../system/rich";
 import { TtsIcon } from "./TtsIcons";
+import { Stepper, Switch } from "./TtsParts";
 import { whoCopy, whoOptions } from "./ttsCopy";
 import { checkMessage, stepStates } from "./ttsRules";
 import { pickRandom, RANDOM_POOL } from "./ttsVoices";

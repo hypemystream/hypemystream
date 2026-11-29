@@ -1,7 +1,7 @@
 import { useState, useDeferredValue, useRef, useMemo } from "react";
 import { useInfiniteCount, useLoadMoreOnScroll } from "../../hooks/useInfiniteList";
 import { isCategoryCollapsed } from "../../lib/category-collapse";
-import { isSensitiveCommand } from "../launcher/overlays/EventPicker";
+import { isSensitiveCommand } from "./lucky-helpers";
 import { LuckyModalFrame, LuckyModalButton } from "./LuckyModalFrame";
 import { useT, useTCatalog, useLocale } from "@hms/i18n/react";
 

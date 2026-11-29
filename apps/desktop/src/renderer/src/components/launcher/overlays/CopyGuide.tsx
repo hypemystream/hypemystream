@@ -1,9 +1,8 @@
 import { useState, useRef } from "react";
-import { setCopyGuideHidden } from "../../../lib/copy-guide-pref";
 import { Rich } from "../banner-editor/text";
 import { QuietSheet, SheetHeader, SheetBody, SheetFooter } from "../popups/QuietSheet";
 import { OvlIcon } from "./icons";
-import { copyGuideHidden } from "./model";
+import { copyGuideHidden, setCopyGuideHidden } from "./model";
 import { useT } from "@hms/i18n/react";
 
 export function CopyGuide({ name, size, copied, onCopy, onClose }) {

@@ -2,7 +2,6 @@ import { useRef, useState, Suspense } from "react";
 import { useUserAudio } from "../../../data/media";
 import { QlSelect } from "../QlSelect";
 import { Rich } from "../banner-editor/text";
-import { UpgradePill } from "../quiet-game/GiftEventsPanel";
 import { FitBox, OverlayDraw } from "./FitBox";
 import { LookFields } from "./LookFields";
 import {
@@ -12,6 +11,7 @@ import {
   useOverlaysDark,
   useShownStyle,
   PlanNote,
+  UpgradePill,
 } from "./access";
 import { OvlIcon } from "./icons";
 import { KIND_DESIGNS, hasTitleField, hasLookFields } from "./kinds-model";

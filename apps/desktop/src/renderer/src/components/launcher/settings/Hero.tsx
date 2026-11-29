@@ -1,9 +1,8 @@
 import { useRef, useState, useCallback, useEffect, useMemo, useLayoutEffect } from "react";
 import { Art } from "../art";
-import { QsIcon } from "../system/icons";
-import { platformLabel } from "../system/runtime";
+import { platformLabel } from "../../../data/live";
 import { CountryPicker } from "./CountryPicker";
-import { YouTubeMark, TikTokMark } from "./icons";
+import { YouTubeMark, TikTokMark, QsIcon } from "./icons";
 import { UsernamePopover } from "./popovers";
 import { tCount } from "@hms/i18n";
 import { useT, useTGift, useLocale } from "@hms/i18n/react";

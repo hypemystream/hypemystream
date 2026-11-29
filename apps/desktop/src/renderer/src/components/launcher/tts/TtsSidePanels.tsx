@@ -1,11 +1,9 @@
 import { useId, useState } from "react";
 import { findVoiceById, voicesForLanguage } from "../../../../../shared/tts-voices";
 import { lockCopy } from "../../lock-copy";
-import { Switch } from "../entry/fields";
-import { Stepper } from "../mapping-window/controls";
 import { rich } from "../system/rich";
 import { TtsIcon } from "./TtsIcons";
-import { KindIcon, useBoxSize, Count, VoiceAvatar } from "./TtsParts";
+import { KindIcon, useBoxSize, Count, VoiceAvatar, Stepper, Switch } from "./TtsParts";
 import { formatSeconds } from "./ttsRules";
 import { hideLockedVoices, pickRandom, RANDOM_POOL, nameTone } from "./ttsVoices";
 import { useT } from "@hms/i18n/react";

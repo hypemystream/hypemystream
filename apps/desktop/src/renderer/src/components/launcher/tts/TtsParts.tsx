@@ -16,7 +16,7 @@ function rich(template, parts) {
   if (last < template.length) out.push(template.slice(last));
   return out;
 }
-function Switch({ on, onChange, label, disabled, className }) {
+export function Switch({ on, onChange, label, disabled, className }) {
   return (
     <button
       type="button"
@@ -29,7 +29,7 @@ function Switch({ on, onChange, label, disabled, className }) {
     />
   );
 }
-function Stepper({
+export function Stepper({
   value,
   display,
   onCommit,

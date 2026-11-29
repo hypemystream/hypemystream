@@ -1,13 +1,12 @@
 import "../../../assets/QuietTtsPage-BorYFcaX.css";
 import { useEffect, useCallback, useMemo, useState, useRef } from "react";
 import { useTiers } from "../../../data/auth";
-import { useActivePlatform, useLiveCapabilities } from "../../../data/live";
+import { useActivePlatform, useLiveCapabilities, platformLabel } from "../../../data/live";
 import { usePaymentsEnabled } from "../../../data/payments";
 import { ttsKeys, useTtsSettings } from "../../../data/tts";
 import { playOnConfiguredAudioOutput } from "../../../lib/audio-output";
 import { useUpgrade } from "../../UpgradeModal";
 import { useLiveGame } from "../LiveGameContext";
-import { platformLabel } from "../system/runtime";
 import { TtsChooser } from "./TtsChooser";
 import { TtsIcon } from "./TtsIcons";
 import { useBoxSize, Count } from "./TtsParts";

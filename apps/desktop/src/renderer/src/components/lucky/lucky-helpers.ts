@@ -28,7 +28,7 @@ function commandDefaultParams(command) {
   } catch {}
   return defaults;
 }
-function isSensitiveCommand(command) {
+export function isSensitiveCommand(command) {
   return command.streamerSensitive === true || isLuckySensitiveCategory(command.category);
 }
 

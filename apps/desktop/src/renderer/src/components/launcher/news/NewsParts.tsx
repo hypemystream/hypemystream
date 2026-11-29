@@ -220,7 +220,7 @@ export function OwnStatus({ game, long = false }) {
   );
 }
 
-function Toggle({ on, onChange, label, title }) {
+export function Toggle({ on, onChange, label, title }) {
   return (
     <button
       type="button"

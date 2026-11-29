@@ -7,6 +7,11 @@ text-to-speech, a Lucky Wheel and more.
 This is the open-source, self-hosted release. It runs entirely on your computer: **no account, no login, no
 subscription and no HypeMyStream cloud.** Everything is unlocked.
 
+![HypeMyStream while LIVE: diamonds this stream, top gifters, stream extras and the live activity feed](docs/assets/screenshots/hero.webp)
+
+**Documentation:** install, first run, going LIVE on TikTok, overlays, troubleshooting and FAQ at
+[hypemystream.github.io/hypemystream](https://hypemystream.github.io/hypemystream/).
+
 ## Features
 
 - **Play** – pick a game, go LIVE, and gifts, likes, follows, shares and chat run that game's commands (spawn
@@ -26,6 +31,33 @@ subscription and no HypeMyStream cloud.** Everything is unlocked.
 - **Webhooks** – send your own HTTP requests when stream events happen.
 - **Offline simulation** – test everything with simulated events, without going LIVE.
 - Interface in English, German, Spanish, French, Italian, Japanese, Korean, Portuguese and Romanian.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/library.webp"><img src="docs/assets/screenshots/library.webp" alt="Library: the original game library, ready to add" width="400"></a><br><sub>Library: the original game library, ready to add</sub></td>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/game-page-gift-events.webp"><img src="docs/assets/screenshots/game-page-gift-events.webp" alt="Gift events: pick which gift does what in the game" width="400"></a><br><sub>Gift events: pick which gift does what in the game</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/overlays-editor.webp"><img src="docs/assets/screenshots/overlays-editor.webp" alt="Overlays for OBS and TikTok LIVE Studio, each with its own link" width="400"></a><br><sub>Overlays for OBS and TikTok LIVE Studio, each with its own link</sub></td>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/banner-editor.webp"><img src="docs/assets/screenshots/banner-editor.webp" alt="Banner overlay: show viewers which gift does what" width="400"></a><br><sub>Banner overlay: show viewers which gift does what</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/sounds-and-scares.webp"><img src="docs/assets/screenshots/sounds-and-scares.webp" alt="Sounds &amp; Scares: gift sounds and jumpscares for your viewers" width="400"></a><br><sub>Sounds &amp; Scares: gift sounds and jumpscares for your viewers</sub></td>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/tts-settings.webp"><img src="docs/assets/screenshots/tts-settings.webp" alt="Text to speech: chat read aloud, with your own rules" width="400"></a><br><sub>Text to speech: chat read aloud, with your own rules</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/lucky-wheel.webp"><img src="docs/assets/screenshots/lucky-wheel.webp" alt="Lucky Wheel: gifts spin a wheel of game events" width="400"></a><br><sub>Lucky Wheel: gifts spin a wheel of game events</sub></td>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/mute-wheel.webp"><img src="docs/assets/screenshots/mute-wheel.webp" alt="Mute Wheel: viewers add to, or take off, a mute timer" width="400"></a><br><sub>Mute Wheel: viewers add to, or take off, a mute timer</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/obs-banner.webp"><img src="docs/assets/screenshots/obs-banner.webp" alt="The gift banner as an OBS browser source" width="400"></a><br><sub>The gift banner as an OBS browser source</sub></td>
+    <td width="50%" valign="top"><a href="docs/assets/screenshots/settings-tiktok-live.webp"><img src="docs/assets/screenshots/settings-tiktok-live.webp" alt="Settings: Euler Stream sign key and offline simulation" width="400"></a><br><sub>Settings: Euler Stream sign key and offline simulation</sub></td>
+  </tr>
+</table>
+
+More screenshots and step-by-step guides are on the [documentation site](https://hypemystream.github.io/hypemystream/).
 
 ## Supported games
 

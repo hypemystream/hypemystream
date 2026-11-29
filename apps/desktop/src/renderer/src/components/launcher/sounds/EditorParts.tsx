@@ -22,7 +22,7 @@ import {
 import { tCount } from "@hms/i18n";
 import { useT, useTGift } from "@hms/i18n/react";
 
-const TRIGGER_ICON = {
+export const TRIGGER_ICON = {
   gift: "gift",
   follower: "follow",
   share: "share",
@@ -62,7 +62,7 @@ export function Ask({ n, title, sub, right }) {
   );
 }
 
-function TriggerPicker({ value, options, onChange }) {
+export function TriggerPicker({ value, options, onChange }) {
   const t = useT();
   const label = useTriggerLabel();
   return (
@@ -76,7 +76,7 @@ function TriggerPicker({ value, options, onChange }) {
   );
 }
 const ANY = "__any__";
-function GiftPicker({ gifts, platform, value, onChange }) {
+export function GiftPicker({ gifts, platform, value, onChange }) {
   const t = useT();
   const tGift = useTGift();
   const [query, setQuery] = useState("");

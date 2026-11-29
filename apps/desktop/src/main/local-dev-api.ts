@@ -848,7 +848,8 @@ async function routeLocalApiRequest(method, path, body = undefined) {
 
   if (route === "/api/tts-user-overrides" && method === "GET") return ok({ overrides: state.ttsUserOverrides });
   if (route === "/api/tts-user-overrides" && method === "POST") {
-    const override = { ...body, id: localId("tts-override"), createdAt: timestamp() };
+    // The renderer sends only the username and voice: a viewer added to Always read starts switched on.
+    const override = { enabled: true, ...body, id: localId("tts-override"), createdAt: timestamp() };
     state.ttsUserOverrides.push(override);
     return ok({ override });
   }

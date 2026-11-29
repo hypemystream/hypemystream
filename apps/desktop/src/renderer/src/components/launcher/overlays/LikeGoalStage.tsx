@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { formatLikeCount } from "../../../../../shared/banner-v2/types";
-import { withSlots } from "../quiet-game/slots";
 import { useOverlayAccess, useDesignAllowed, useOverlaysDark, useShownStyle } from "./access";
 import { DESIGN_COPY } from "./goal-words";
 import { OvlIcon } from "./icons";
-import { LikeGoalDraw } from "./parts";
+import { LikeGoalDraw, withSlots } from "./parts";
 import { useT, useLocale } from "@hms/i18n/react";
 import {
   seedLikeGoalTrack,

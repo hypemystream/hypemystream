@@ -14,7 +14,7 @@ function withNodes(text, nodes) {
   if (!nodes) return [text];
   return text.split(MARK).map((part, i) => (i % 2 === 1 ? (nodes[part] ?? part) : part));
 }
-function Rich({ text, nodes }) {
+export function Rich({ text, nodes }) {
   const parts = text
     .split("**")
     .map((part, i) =>

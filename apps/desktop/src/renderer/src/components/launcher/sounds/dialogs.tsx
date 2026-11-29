@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { TRIGGER_ICON } from "../webhooks/WebhooksPageView";
+import { TRIGGER_ICON } from "./EditorParts";
 import { SIcon } from "./SndIcons";
 import { SndModal } from "./SndModal";
 import { COIN_TIERS, coinRangeShort, usesTotal, mappingName, sizeText } from "./model";

@@ -105,6 +105,18 @@ describe("local unlimited HMS adapter", () => {
     expect(flags.data.flags["payments.pricing"]).toBe(false);
   });
 
+  it("adds an Always read TTS viewer switched on", async () => {
+    const created = await handleLocalApiRequest("POST", "/api/tts-user-overrides", {
+      tiktokUsername: "PixelPanda",
+      voice: "random",
+    });
+    expect(created.data.override.enabled).toBe(true);
+    const off = await handleLocalApiRequest("PATCH", `/api/tts-user-overrides/${created.data.override.id}`, {
+      enabled: false,
+    });
+    expect(off.data.override.enabled).toBe(false);
+  });
+
   it("supports more than twenty fully unlocked stream overlays", async () => {
     for (let index = 0; index < 25; index++) {
       const result = await handleLocalApiRequest("POST", "/api/stream-overlays", {

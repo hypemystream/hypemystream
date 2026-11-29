@@ -1,12 +1,11 @@
 import "../../../assets/QuietMuteWheelPage-fYIic70_.css";
 import { useMemo, useEffect, useCallback, useRef } from "react";
 import { useTiers } from "../../../data/auth";
-import { useActivePlatform } from "../../../data/live";
+import { useActivePlatform, platformLabel } from "../../../data/live";
 import { usePaymentsEnabled } from "../../../data/payments";
 import { useOverlayTests } from "../../../lib/overlay-tests-pref";
 import { notify } from "../../../lib/toast";
 import { useUpgrade } from "../../UpgradeModal";
-import { platformLabel } from "../system/runtime";
 import { MuteWheelPageView } from "./MuteWheelPageView";
 import {
   useMuteWheelQuery,

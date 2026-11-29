@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useId, useMemo } from "react";
 import { tikTokRegionSearchText } from "../../../../../shared/tiktok-region";
 import { giftMarketFlagUrl } from "../../../lib/gift-flags";
-import { QsIcon } from "../system/icons";
+import { QsIcon } from "./icons";
 import { QsPopover } from "./QsPopover";
 import { tCount } from "@hms/i18n";
 import { useT } from "@hms/i18n/react";

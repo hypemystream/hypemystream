@@ -1,6 +1,5 @@
 import { QlSelect } from "../QlSelect";
-import { UpgradePill } from "../quiet-game/GiftEventsPanel";
-import { useOverlayAccess, useOverlayLockCopy, useOverlaysDark } from "./access";
+import { UpgradePill, useOverlayAccess, useOverlayLockCopy, useOverlaysDark } from "./access";
 import { OvlIcon } from "./icons";
 import { useT } from "@hms/i18n/react";
 import {

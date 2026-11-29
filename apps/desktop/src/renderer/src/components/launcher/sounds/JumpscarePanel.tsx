@@ -1,12 +1,11 @@
 import { useState, useCallback, Fragment } from "react";
 import { notify } from "../../../lib/toast";
 import { lockCopy, summaryWithLocked } from "../../lock-copy";
-import { Switch } from "../entry/fields";
 import { QgPopover } from "../quiet-game/QgPopover";
 import { copyText } from "../system/runtime";
 import { SIcon, SPlay } from "./SndIcons";
 import { CapDivider } from "./SoundboardPanel";
-import { Choice, GiftArt } from "./controls";
+import { Choice, GiftArt, Switch } from "./controls";
 import { mappingName, secondsText, waitText } from "./model";
 import { TriggerPill, Wire, RowIcon } from "./rows";
 import { tCount } from "@hms/i18n";

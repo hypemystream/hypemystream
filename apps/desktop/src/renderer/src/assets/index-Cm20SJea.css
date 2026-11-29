@@ -19708,6 +19708,32 @@ button.qpro-pill:focus-visible,
 .qh-actions .ql-btn {
   height: clamp(34px, calc(var(--qh-hudH) * 0.17), 38px);
 }
+/* When the three actions no longer fit the game card, "Switch game" spilled out over the stats card. Compact it to
+   its icon first, then let the row wrap as a last resort. */
+.qh-info {
+  container-type: inline-size;
+  container-name: qhinfo;
+}
+.qh-actions {
+  flex-wrap: wrap;
+  row-gap: 8px;
+  min-width: 0;
+}
+@container qhinfo (max-width: 560px) {
+  .qh-actions > div:last-child > .ql-btn {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 10px;
+  }
+}
+@container qhinfo (max-width: 400px) {
+  .qh-actions {
+    gap: 8px;
+  }
+  .qh-actions .ql-btn {
+    padding-inline: 12px;
+  }
+}
 
 /* Scoreboard. The podium column is exactly the news column's width, so its divider lines up with What's new. */
 .qh-score {

@@ -1,9 +1,8 @@
 import { useMemo, useCallback, useState, useEffect } from "react";
-import { PlatformMark } from "../chrome/icons";
 import { setUpgradeReason } from "../popups/upgrade-reason";
 import { JumpscarePanel } from "./JumpscarePanel";
 import { LibraryPanel } from "./LibraryPanel";
-import { SIcon } from "./SndIcons";
+import { PlatformMark, SIcon } from "./SndIcons";
 import { SoundboardPanel } from "./SoundboardPanel";
 import { GiftSizeSetup, ConfirmDelete, DeleteSoundDialog } from "./dialogs";
 import { uploadErrorText, ScareEditor, SoundEditor } from "./editors";

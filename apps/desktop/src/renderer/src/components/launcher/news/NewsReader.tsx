@@ -4,7 +4,6 @@ import { gameCommandOpts } from "../../../data/mappings";
 import { setupOpts } from "../../../data/setup";
 import { Markdown } from "../../Markdown";
 import { posterArt, Art } from "../art";
-import { Toggle } from "../settings/AccountPanel";
 import { NIcon } from "./NewsIcons";
 import {
   useNewsEnv,
@@ -19,6 +18,7 @@ import {
   Fan,
   BrandMark,
   Entries,
+  Toggle,
 } from "./NewsParts";
 import { fitIndex, fitPosters, fitHistory } from "./news-fit";
 import { shortName } from "./news-format";

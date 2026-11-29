@@ -1,8 +1,7 @@
 import { useRef, useState, useId, useEffect } from "react";
 import { normalizeNickname } from "../../../../../shared/normalize-nickname";
 import { MaskedEmail } from "../../MaskedEmail";
-import { QsIcon } from "../system/icons";
-import { DiscordMark } from "./icons";
+import { DiscordMark, QsIcon } from "./icons";
 import { PaymentHistoryTable, PasswordPopover, PlanPopover } from "./popovers";
 import { TikTokLiveGroup } from "./TikTokLivePanel";
 import { useT } from "@hms/i18n/react";

@@ -13,7 +13,6 @@ import {
 import { createPortal } from "react-dom";
 import { useInfiniteList, useLoadMoreOnScroll } from "../../../hooks/useInfiniteList";
 import { playOnConfiguredAudioOutput } from "../../../lib/audio-output";
-import { Rich } from "../banner-editor/text";
 import { QgDialog, QgPopover, QgMenuItem } from "../quiet-game/QgPopover";
 import { RequestPreview } from "./RequestPreview";
 import { WhConfirm } from "./WhConfirm";
@@ -34,7 +33,7 @@ import {
   splitExt,
   outcomeDetail,
 } from "./model";
-import { slots, plain } from "./rich";
+import { Rich, slots, plain } from "./rich";
 import { tCount } from "@hms/i18n";
 import { useT, useTGift, useLocale } from "@hms/i18n/react";
 

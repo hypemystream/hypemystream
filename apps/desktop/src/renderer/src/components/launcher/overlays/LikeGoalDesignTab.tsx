@@ -1,5 +1,4 @@
 import { useState, useRef } from "react";
-import { UpgradePill } from "../quiet-game/GiftEventsPanel";
 import { SoundFields } from "./KindTabs";
 import { LikeGoalTextFields } from "./LikeGoalTextFields";
 import { LookFields } from "./LookFields";
@@ -10,6 +9,7 @@ import {
   useOverlaysDark,
   useShownStyle,
   PlanNote,
+  UpgradePill,
 } from "./access";
 import { DESIGN_COPY, TOKEN_LABEL, TOKENS, EFFECTS } from "./goal-words";
 import { OvlIcon } from "./icons";

@@ -1,12 +1,11 @@
 import { createElement, Fragment, useState, useCallback, useId } from "react";
 import { lockCopy } from "../../lock-copy";
-import { Rich } from "../banner-editor/text";
 import { QgPopover, QgMenuItem, QgMenuRule } from "../quiet-game/QgPopover";
 import { QsPanelLoading, QsPanelError } from "../system/InlineStates";
 import { RequestPreview, FillIns } from "./RequestPreview";
 import { WhIcon } from "./WhIcons";
 import { outcomeWords, outcomeDetail, describeAddress, formatWait, splitUrlTokens, splitExt, hostLabel } from "./model";
-import { plain, slots } from "./rich";
+import { Rich, plain, slots } from "./rich";
 import { tCount } from "@hms/i18n";
 import { useT, useLocale } from "@hms/i18n/react";
 

@@ -1,3 +1,9 @@
+---
+title: "Self-hosted: what the app talks to"
+parent: Development
+nav_order: 1
+---
+
 # Self-hosted: what the app talks to
 
 The desktop app runs in local mode unless it is started with `HMS_CLOUD=1`. In local mode it sends nothing to the
@@ -14,7 +20,7 @@ features listed below as "not available" answer with `SELF_HOSTED_UNAVAILABLE`.
 | --- | --- |
 | API base `api.hypemystream.com` (`api-client.ts`): auth, `/api/me`, settings, mappings, overlays, uploads… | Answered in-process by `local-dev-api.ts`, saved to `local-unlimited-state.json` in userData. |
 | Login, session cookie, password reset, impersonate deep link | No login. `/api/auth/*` is a no-op; the local user is always signed in. |
-| Presence heartbeat, feature flags, app status / forced update | Local answers: online, all flags on, no maintenance, no minimum version. |
+| Presence heartbeat, feature flags, app status / forced update | Local answers: online, a fixed local flag set (product features on; payments, regional gift catalog and remote Minecraft minigames off), no maintenance, no minimum version. |
 | Telemetry: usage, gift events, domain events, desktop logs, command executions, TTS usage, live-connection events | Accepted and dropped locally. Nothing leaves the computer. There is no Sentry or other crash reporter. |
 | Payments, upgrade, pricing, billing portal | Off: no limits, `paymentsEnabled: false`, payment routes refuse. |
 | Game catalog, commands, gift catalog, artwork | Bundled (`apps/desktop/resources/catalog`), served locally. |

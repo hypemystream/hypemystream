@@ -150,7 +150,9 @@ export function searchGifts(gifts, query, tGift) {
 }
 
 export function pictureName(url) {
-  const file = url?.split(/[?#]/)[0].split("/").pop();
+  // Self-hosted uploads are data: URLs, which carry no file name (the last "/" falls inside the base64).
+  if (!url || url.startsWith("data:")) return null;
+  const file = url.split(/[?#]/)[0].split("/").pop();
   if (!file) return null;
   try {
     return decodeURIComponent(file);
@@ -234,7 +236,7 @@ export function soundDraftOf(m) {
     volume: m.volume,
     likesRequired: m.likesRequired,
     chatCommand: m.chatCommand ?? "",
-    cooldownMs: m.cooldownMs,
+    cooldownMs: m.cooldownMs ?? 0,
     enabled: m.enabled,
     giftMode: byValue ? "value" : "one",
     minCoins: byValue ? (m.minCoins ?? 1) : 100,
@@ -262,7 +264,7 @@ export function scareDraftOf(m) {
     volume: m.volume,
     likesRequired: m.likesRequired,
     chatCommand: m.chatCommand ?? "",
-    cooldownMs: m.cooldownMs,
+    cooldownMs: m.cooldownMs ?? 0,
     enabled: m.enabled,
     giftMode: "one",
     minCoins: 100,

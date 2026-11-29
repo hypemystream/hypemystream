@@ -1,4 +1,13 @@
+---
+title: "TikTok LIVE connection"
+parent: Development
+nav_order: 4
+---
+
 # TikTok LIVE in the self-hosted version
+
+This page is the technical reference. For the step-by-step guide (sign key, connecting, offline simulation and
+what each error means) see [Go LIVE on TikTok]({{ '/usage/go-live-tiktok.html' | relative_url }}).
 
 The original app reached TikTok LIVE through the HypeMyStream cloud relay (`live/tiktok-connector.ts`). In local
 mode the app connects from your computer instead, with `live/tiktok-direct-connector.ts` and the npm package

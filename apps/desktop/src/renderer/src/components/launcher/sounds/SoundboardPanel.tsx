@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { lockCopy, summaryWithLocked } from "../../lock-copy";
-import { Switch } from "../entry/fields";
-import { TRIGGER_ICON } from "../webhooks/WebhooksPageView";
+import { Switch } from "./controls";
+import { TRIGGER_ICON } from "./EditorParts";
 import { SIcon, SPlay } from "./SndIcons";
 import { Progress } from "./editors";
 import { mappingName, waitText, supportedTriggers, priceText } from "./model";

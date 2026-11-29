@@ -84,7 +84,7 @@ export function copyGuideHidden() {
   }
 }
 
-function setCopyGuideHidden(hidden) {
+export function setCopyGuideHidden(hidden) {
   try {
     if (hidden) localStorage.setItem(COPY_GUIDE_KEY, "hidden");
     else localStorage.removeItem(COPY_GUIDE_KEY);

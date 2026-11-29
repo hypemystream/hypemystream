@@ -1,8 +1,4 @@
 import { useState, useId } from "react";
-import { TriggerPicker } from "../../triggers/TriggerPicker";
-import { Switch } from "../entry/fields";
-import { GiftPicker } from "../mapping-window/TriggerEditor";
-import { TRIGGER_ICON } from "../webhooks/WebhooksPageView";
 import {
   SentenceTile,
   useTriggerLabel,
@@ -14,10 +10,13 @@ import {
   LikesPicker,
   ChatWordField,
   TriggerNote,
+  TRIGGER_ICON,
+  TriggerPicker,
+  GiftPicker,
 } from "./EditorParts";
 import { SIcon, SPlay } from "./SndIcons";
 import { SndModal } from "./SndModal";
-import { EscHint, Unit, GiftArt, Choice, Range } from "./controls";
+import { EscHint, Unit, GiftArt, Choice, Range, Switch } from "./controls";
 import {
   waitText,
   soundProblems,

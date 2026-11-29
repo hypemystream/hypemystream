@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState, useEffect } from "react";
-import { QsIcon } from "../system/icons";
+import { QsIcon } from "./icons";
 import { Scope } from "./AccountPanel";
 import { BIG_SLOT, simulateOverlap, TIMELINE_SECONDS } from "./timeline";
 import { useT, useLocale, useTGift } from "@hms/i18n/react";

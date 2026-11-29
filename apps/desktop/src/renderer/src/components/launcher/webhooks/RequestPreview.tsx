@@ -1,6 +1,5 @@
 import { createElement, Fragment, useMemo } from "react";
 import { notify } from "../../../lib/toast";
-import { Rich } from "../banner-editor/text";
 import { copyText } from "../system/runtime";
 import { WhIcon } from "./WhIcons";
 import {
@@ -13,7 +12,7 @@ import {
   splitUrlTokens,
   TOKEN_NAMES,
 } from "./model";
-import { slots } from "./rich";
+import { Rich, slots } from "./rich";
 import { useT } from "@hms/i18n/react";
 
 const JSON_NULL = "null";

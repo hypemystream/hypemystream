@@ -35,7 +35,7 @@ export function useOverlayLockCopy() {
   return lockCopy(t, onUpgrade !== undefined);
 }
 
-function UpgradePill({ label }) {
+export function UpgradePill({ label }) {
   const { onUpgrade } = useOverlayAccess();
   const copy = useOverlayLockCopy();
   const text2 = label ?? copy.customise;

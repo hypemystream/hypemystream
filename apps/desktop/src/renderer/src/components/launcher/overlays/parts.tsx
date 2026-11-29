@@ -19,7 +19,7 @@ function Rich({ text: text2 }) {
     </>
   );
 }
-function withSlots(text2, slots) {
+export function withSlots(text2, slots) {
   const out = [];
   const re = /\{(\w+)\}/g;
   let last = 0;

@@ -1,9 +1,8 @@
 import { useState, Suspense } from "react";
 import { CommandConfigFields } from "../CommandConfigFields";
-import { isSensitiveCommand } from "../launcher/overlays/EventPicker";
 import { LuckyModalFrame, LuckyModalError, LuckyModalButton } from "./LuckyModalFrame";
 import { LuckyNumberInput } from "./LuckyNumberInput";
-import { resolveEntryCommand, newLuckyEntryId } from "./lucky-helpers";
+import { resolveEntryCommand, newLuckyEntryId, isSensitiveCommand } from "./lucky-helpers";
 import { useT, useTCatalog } from "@hms/i18n/react";
 import {
   LUCKY_ENTRY_BOUNDS,

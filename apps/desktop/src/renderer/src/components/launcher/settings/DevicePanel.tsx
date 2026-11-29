@@ -1,8 +1,8 @@
 import { giftMarketFlagUrl } from "../../../lib/gift-flags";
 import { QlSelect } from "../QlSelect";
-import { GITHUB_RELEASES_URL, QsIcon } from "../system/icons";
+import { GITHUB_RELEASES_URL } from "../system/icons";
 import { Scope } from "./AccountPanel";
-import { BrandBolt } from "./icons";
+import { BrandBolt, QsIcon } from "./icons";
 import { LOCALES, tCount } from "@hms/i18n";
 import { useT } from "@hms/i18n/react";
 

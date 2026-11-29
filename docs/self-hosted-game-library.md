@@ -1,3 +1,9 @@
+---
+title: "Game library internals"
+parent: Development
+nav_order: 2
+---
+
 # Game library in the self-hosted version
 
 The self-hosted (local) HypeMyStream ships the original 0.3.150 game library. The app's built-in local

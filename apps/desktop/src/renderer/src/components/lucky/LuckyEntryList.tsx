@@ -1,7 +1,6 @@
 import { useMemo, useRef, useCallback, useState, memo } from "react";
-import { isSensitiveCommand } from "../launcher/overlays/EventPicker";
 import { LuckyNumberInput } from "./LuckyNumberInput";
-import { entryOdds, moveEntry, resolveEntryCommand, oddsPercentText } from "./lucky-helpers";
+import { entryOdds, moveEntry, resolveEntryCommand, oddsPercentText, isSensitiveCommand } from "./lucky-helpers";
 import { useT } from "@hms/i18n/react";
 import { LUCKY_ENTRY_BOUNDS, LUCKY_MAX_ENTRIES, formatLuckyOdds } from "@hms/lucky";
 

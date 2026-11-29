@@ -5,11 +5,10 @@ import { Art, squareArt } from "../art";
 import { Rich } from "../banner-editor/text";
 import { FieldControl } from "../mapping-window/controls";
 import { QgPopover, QgMenuItem } from "../quiet-game/QgPopover";
-import { withSlots } from "../quiet-game/slots";
 import { EventPicker, isSensitiveCommand } from "./EventPicker";
 import { OvlIcon } from "./icons";
 import { sameTarget, OTHER_GAMES, goalStep, shortCount, gamesWithoutGoal } from "./model";
-import { OvlSwitch } from "./parts";
+import { OvlSwitch, withSlots } from "./parts";
 import { useT, useLocale, useTCatalog } from "@hms/i18n/react";
 import { LIKE_GOAL_LIMITS, likeGoalLadder, renderLikeGoalWords } from "@hms/stream-overlays";
 

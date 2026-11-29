@@ -31,7 +31,7 @@ const PATHS = {
   play: "M7 4.8v14.4a1 1 0 0 0 1.5.9l11.3-7.2a1 1 0 0 0 0-1.7L8.5 3.9A1 1 0 0 0 7 4.8z",
 };
 const FILLED = new Set(["play"]);
-function QsIcon({ name, size = 18, className }) {
+export function QsIcon({ name, size = 18, className }) {
   const filled = FILLED.has(name);
   return (
     <svg

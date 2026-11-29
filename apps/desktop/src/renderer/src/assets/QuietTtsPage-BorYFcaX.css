@@ -1295,14 +1295,25 @@
   grid-template-columns: 30px minmax(0, 1fr);
   align-content: center;
 }
+@container qtflow (max-width: 559.98px) {
+  /* its controls sit under the title (and may wrap), so this step takes the height it needs */
+  .qt-step--wide {
+    flex: 0 0 auto;
+    max-height: none;
+    padding-block: 10px;
+  }
+}
 .qt-step--wide .qt-ctl {
   grid-column: 2;
   justify-self: start;
   margin-top: 8px;
   width: min(100%, 420px);
+  /* the who-can-be-read chips and "Always read moderators" don't fit one 420px row: wrap instead of squashing
+     the chips into each other */
+  flex-wrap: wrap;
 }
 .qt-step--wide .qt-seg {
-  flex: 1;
+  flex: 1 1 auto;
 }
 @container qtflow (min-width: 560px) {
   .qt-step--wide {

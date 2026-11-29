@@ -1,8 +1,7 @@
 import { useId, useRef, useState, useEffect } from "react";
-import { QsIcon } from "../system/icons";
-import { platformLabel } from "../system/runtime";
+import { platformLabel } from "../../../data/live";
 import { QsPopover } from "./QsPopover";
-import { YouTubeMark, TikTokMark } from "./icons";
+import { YouTubeMark, TikTokMark, QsIcon } from "./icons";
 import { useT } from "@hms/i18n/react";
 
 function cleanHandle(raw) {

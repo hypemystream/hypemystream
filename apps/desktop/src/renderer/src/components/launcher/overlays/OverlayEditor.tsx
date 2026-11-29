@@ -8,7 +8,7 @@ import {
   deleteStreamOverlayGame,
 } from "../../../data/stream-overlays";
 import { notify } from "../../../lib/toast";
-import { platformLabel } from "../system/runtime";
+import { platformLabel } from "../../../data/live";
 import { EditorHeader } from "./EditorHeader";
 import { playOverlaySound } from "./KindTabs";
 import { LikeGoalDesignTab } from "./LikeGoalDesignTab";

@@ -1,5 +1,4 @@
-import { TRIGGER_ICON } from "../webhooks/WebhooksPageView";
-import { useTriggerLabel } from "./EditorParts";
+import { TRIGGER_ICON, useTriggerLabel } from "./EditorParts";
 import { SIcon } from "./SndIcons";
 import { GiftArt, Unit } from "./controls";
 import { mappingName, isUnavailable, inCoinRange, coinRangeShort, priceText } from "./model";

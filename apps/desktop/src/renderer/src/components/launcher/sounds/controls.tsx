@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { SIcon } from "./SndIcons";
 import { useT } from "@hms/i18n/react";
 
-function Switch({ on, label, onChange, disabled, small, className }) {
+export function Switch({ on, label, onChange, disabled, small, className }) {
   return (
     <button
       type="button"
